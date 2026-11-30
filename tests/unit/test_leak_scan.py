@@ -68,7 +68,7 @@ def test_extra_token_and_path_patterns() -> None:
     assert "token-prefix" in ls.line_hits("HF_" + ("Z" * 10))
     pem = "-----BEGIN " + "RSA PRIVATE KEY-----"
     assert "token-prefix" in ls.line_hits(pem)
-    assert "home-path" in ls.line_hits("/root/" + "x")
+    assert "home-path" in ls.line_hits("/" + "root/" + "x")
     assert "home-path" in ls.line_hits("/home/" + "alice" + " leftover")
     assert "home-path" in ls.line_hits("/home/" + "alice" + ":bind")
 
