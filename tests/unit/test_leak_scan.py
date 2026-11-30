@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -98,17 +99,39 @@ def test_added_line_starting_with_plus_is_scanned() -> None:
     assert ls.added_lines(deleted) == [("/dev/null", " leftover")]
 
 
+def _ensure_git() -> str:
+    found = shutil.which("git")
+    if found:
+        return found
+    env = os.environ.copy()
+    env["DEBIAN_FRONTEND"] = "noninteractive"
+    subprocess.check_call(["apt-get", "update", "-qq"], env=env)
+    subprocess.check_call(
+        ["apt-get", "install", "-y", "-qq", "--no-install-recommends", "git"],
+        env=env,
+    )
+    found = shutil.which("git")
+    if not found:
+        raise FileNotFoundError("git")
+    return found
+
+
+def _git(*args: str, cwd: Path) -> str:
+    git = _ensure_git()
+    return subprocess.check_output([git, *args], cwd=cwd, text=True)
+
+
 def _init_repo(root: Path) -> None:
-    subprocess.check_call(["git", "init"], cwd=root)
-    subprocess.check_call(["git", "config", "user.email", "t@example.test"], cwd=root)
-    subprocess.check_call(["git", "config", "user.name", "t"], cwd=root)
+    _git("init", cwd=root)
+    _git("config", "user.email", "t@example.test", cwd=root)
+    _git("config", "user.name", "t", cwd=root)
     (root / "seed.txt").write_text("seed\n", encoding="utf-8")
-    subprocess.check_call(["git", "add", "seed.txt"], cwd=root)
-    subprocess.check_call(["git", "commit", "-m", "seed"], cwd=root)
+    _git("add", "seed.txt", cwd=root)
+    _git("commit", "-m", "seed", cwd=root)
 
 
 def _rev(root: Path) -> str:
-    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    return _git("rev-parse", "HEAD", cwd=root).strip()
 
 
 def test_live_git_binary_secret_name_fails(tmp_path: Path) -> None:
@@ -117,8 +140,8 @@ def test_live_git_binary_secret_name_fails(tmp_path: Path) -> None:
     _init_repo(repo)
     base = _rev(repo)
     (repo / "id_rsa").write_bytes(b"\x00\xff\xfe\x00 binary")
-    subprocess.check_call(["git", "add", "id_rsa"], cwd=repo)
-    subprocess.check_call(["git", "commit", "-m", "bin"], cwd=repo)
+    _git("add", "id_rsa", cwd=repo)
+    _git("commit", "-m", "bin", cwd=repo)
     head = _rev(repo)
     os.environ["ZK0_ROOT"] = str(repo)
     os.environ["GITHUB_EVENT_NAME"] = "pull_request"
@@ -133,8 +156,8 @@ def test_live_git_binary_png_passes(tmp_path: Path) -> None:
     _init_repo(repo)
     base = _rev(repo)
     (repo / "icon.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\xff\xfe")
-    subprocess.check_call(["git", "add", "icon.png"], cwd=repo)
-    subprocess.check_call(["git", "commit", "-m", "png"], cwd=repo)
+    _git("add", "icon.png", cwd=repo)
+    _git("commit", "-m", "png", cwd=repo)
     head = _rev(repo)
     os.environ["ZK0_ROOT"] = str(repo)
     os.environ["GITHUB_EVENT_NAME"] = "pull_request"
