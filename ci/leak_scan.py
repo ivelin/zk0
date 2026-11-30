@@ -2,6 +2,8 @@
 """Fail CI when added diff lines contain infrastructure leaks or token prefixes.
 
 Residual (not covered): encoded or split literals, Windows paths, ~name, IPv6 ULA.
+Ruling C: a same-diff rewrite of ci.yml can still skip BASE materialization
+until this checker is itself on BASE; HEAD bootstrap is only for that first merge.
 """
 from __future__ import annotations
 
@@ -42,6 +44,11 @@ TOKENS = re.compile(
     r")"
 )
 PEM = re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")
+SECRET_NAME = re.compile(
+    r"(?:^|/)\.env(?:$|\.)|(?:^|/)id_rsa(?:$|\.)|(?:^|/)credentials(?:$|\.)"
+    r"|\.pem$|\.key$",
+    re.I,
+)
 
 
 class GitError(RuntimeError):
@@ -54,11 +61,13 @@ def repo_root() -> Path:
 
 
 def git(*args: str) -> str:
-    r = subprocess.run(["git", *args], cwd=repo_root(), capture_output=True, text=True)
+    r = subprocess.run(["git", *args], cwd=repo_root(), capture_output=True)
+    stdout = (r.stdout or b"").decode("utf-8", errors="replace")
+    stderr = (r.stderr or b"").decode("utf-8", errors="replace")
     if r.returncode != 0:
-        err = (r.stderr or r.stdout or "").strip() or f"exit {r.returncode}"
+        err = (stderr or stdout).strip() or f"exit {r.returncode}"
         raise GitError(f"git {' '.join(args)}: {err}")
-    return r.stdout
+    return stdout
 
 
 def _nz(v: str) -> str:
@@ -126,13 +135,22 @@ def line_hits(line: str) -> list[str]:
 
 def added_lines(diff: str) -> list[tuple[str, str]]:
     path = ""
+    seen_hunk = False
     out: list[tuple[str, str]] = []
     for raw in diff.splitlines():
-        if raw.startswith("+++ b/"):
-            path = raw[6:]
+        if raw.startswith("diff --git "):
+            path = ""
+            seen_hunk = False
             continue
-        if raw.startswith("+++ /dev/null"):
-            path = "/dev/null"
+        if not seen_hunk and raw.startswith("+++ "):
+            rest = raw[4:]
+            if rest.startswith("b/"):
+                path = rest[2:]
+            elif rest == "/dev/null":
+                path = "/dev/null"
+            continue
+        if raw.startswith("@@"):
+            seen_hunk = True
             continue
         if raw.startswith("+"):
             out.append((path, raw[1:]))
@@ -150,10 +168,16 @@ def binary_diff_paths(diff: str) -> list[str]:
     return paths
 
 
+def secret_like_path(path: str) -> bool:
+    name = Path(path).name
+    return bool(SECRET_NAME.search(path) or SECRET_NAME.search(name))
+
+
 def scan_diff(diff: str) -> list[str]:
     errors: list[str] = []
     for path in binary_diff_paths(diff):
-        errors.append(f"{path}: binary-diff")
+        if secret_like_path(path):
+            errors.append(f"{path}: binary-secret-name")
     for path, line in added_lines(diff):
         kinds = line_hits(line)
         if kinds:

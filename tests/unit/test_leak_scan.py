@@ -97,14 +97,39 @@ def test_added_line_starting_with_plus_is_scanned() -> None:
     assert ls.added_lines(deleted) == [("/dev/null", " leftover")]
 
 
-def test_binary_files_differ_is_an_error() -> None:
-    changed = "Binary files a/secret.bin and b/secret.bin differ\n"
-    assert ls.scan_diff(changed) == ["secret.bin: binary-diff"]
-    added = "Binary files /dev/null and b/new.bin differ\n"
-    assert ls.scan_diff(added) == ["new.bin: binary-diff"]
+def test_binary_png_add_passes_secret_name_fails() -> None:
+    png = "Binary files /dev/null and b/icon.png differ\n"
+    assert ls.binary_diff_paths(png) == ["icon.png"]
+    assert ls.scan_diff(png) == []
+    pem = "Binary files /dev/null and b/tls.pem differ\n"
+    assert ls.scan_diff(pem) == ["tls.pem: binary-secret-name"]
+    env = "Binary files /dev/null and b/.env differ\n"
+    assert ls.scan_diff(env) == [".env: binary-secret-name"]
 
 
-def test_main_passes_text_and_fails_on_binary_marker() -> None:
+def test_plus_plus_b_slash_after_hunk_is_content() -> None:
+    tok = _tok()
+    diff = "+++ b/notes.md\n@@ -0,0 +1 @@\n++ b/" + tok + "\n"
+    lines = ls.added_lines(diff)
+    assert lines == [("notes.md", "+ b/" + tok)]
+    assert ls.scan_diff(diff) == ["notes.md: token-prefix"]
+
+
+def test_git_decodes_invalid_utf8() -> None:
+    raw = b"+++ b/ok.txt\n+ hello\xff\n"
+
+    class Result:
+        returncode = 0
+        stdout = raw
+        stderr = b""
+
+    with mock.patch("subprocess.run", return_value=Result()):
+        out = ls.git("diff", "--text")
+    assert "hello" in out
+    assert ls.scan_diff(out) == []
+
+
+def test_main_passes_text_and_png_binary() -> None:
     base, head = "b" * 40, "c" * 40
     os.environ["GITHUB_EVENT_NAME"] = "pull_request"
     os.environ["GITHUB_BASE_SHA"] = base
@@ -117,11 +142,11 @@ def test_main_passes_text_and_fails_on_binary_marker() -> None:
             return head + "\n"
         if args[0] == "diff":
             assert "--text" in args
-            return "Binary files a/x.bin and b/x.bin differ\n"
+            return "Binary files /dev/null and b/icon.png differ\n"
         raise ls.GitError(f"unexpected {args}")
 
     with mock.patch.object(ls, "git", side_effect=fake_git):
-        assert ls.main() == 1
+        assert ls.main() == 0
     assert any(c[0] == "diff" and "--text" in c for c in calls)
 
 

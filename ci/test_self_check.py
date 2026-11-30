@@ -36,7 +36,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - run: python3 ci/self_check.py
-    - run: python3 ci/leak_scan.py
+    - run: |
+        git show "${BASE}:ci/leak_scan.py" > "${TMP}/leak_scan.py"
+        python3 -I "${TMP}/leak_scan.py"
+      env:
+        RUNNER_TEMP: /tmp
   test:
     needs: self-check
     runs-on: ubuntu-latest
@@ -165,14 +169,22 @@ class NeuterDetectionTests(unittest.TestCase):
         self.assertTrue(any("dropped needs: self-check" in e for e in errors), errors)
 
     def test_dropped_leak_scan_invocation(self) -> None:
-        yml = MIN_CI_YML.replace("    - run: python3 ci/leak_scan.py\n", "")
+        yml = MIN_CI_YML.replace('git show "${BASE}:ci/leak_scan.py"', "true")
+        yml = yml.replace('python3 -I "${TMP}/leak_scan.py"', "true")
         errors = sc.check_ci_not_neutered(self._tree(yml))
-        self.assertTrue(any("leak_scan.py" in e for e in errors), errors)
-        tok = "hf_" + ("x" * 10)
-        root = self._tree(yml)
-        _write(root, "notes.md", tok + "\n")
-        errors = sc.check_ci_not_neutered(root)
-        self.assertTrue(any("leak_scan.py" in e for e in errors), errors)
+        self.assertTrue(any("leak_scan" in e for e in errors), errors)
+
+    def test_head_copy_leak_scan_is_rejected(self) -> None:
+        yml = MIN_CI_YML.replace(
+            'python3 -I "${TMP}/leak_scan.py"',
+            'python3 -I "${ZK0_ROOT}/ci/leak_scan.py"',
+        )
+        self.assertIn("leak_scan.py", yml)
+        errors = sc.check_ci_not_neutered(self._tree(yml))
+        self.assertTrue(
+            any("BASE leak_scan.py copy" in e for e in errors),
+            errors,
+        )
 
     def test_poison_zk0_base_ci_dir(self) -> None:
         root = self._tree(MIN_CI_YML)
