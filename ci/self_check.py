@@ -514,6 +514,8 @@ def check_ci_not_neutered(root: Path | None = None) -> list[str]:
             errors.append("ci.yml self-check job is disabled")
         if "self_check.py" not in job_exec:
             errors.append("ci.yml self-check job does not invoke self_check.py")
+        if "leak_scan.py" not in job_exec:
+            errors.append("ci.yml self-check job does not invoke leak_scan.py")
     if re.search(r"(?m)^  test:", raw) and not re.search(r"needs:\s*self-check", raw):
         errors.append("ci.yml dropped needs: self-check")
     if (root / ".zk0-base-ci").exists():

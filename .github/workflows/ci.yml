@@ -64,7 +64,13 @@ jobs:
         fi
         python3 -I "${ZK0_ROOT}/ci/test_self_check.py"
         python3 -I "${ZK0_ROOT}/ci/test_guard_audit.py"
-        python3 -I "${ZK0_ROOT}/ci/leak_scan.py"
+        if git cat-file -e "${BASE}:ci/leak_scan.py"; then
+          git show "${BASE}:ci/leak_scan.py" > "${TMP}/leak_scan.py"
+          (cd "$CWD" && python3 -I "${TMP}/leak_scan.py")
+        else
+          echo "leak-scan: base ${BASE} has no ci/leak_scan.py; running HEAD bootstrap"
+          python3 -I "${ZK0_ROOT}/ci/leak_scan.py"
+        fi
 
   test:
     name: ${{ matrix.test-type }} UnitTests

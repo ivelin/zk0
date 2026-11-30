@@ -36,6 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - run: python3 ci/self_check.py
+    - run: python3 ci/leak_scan.py
   test:
     needs: self-check
     runs-on: ubuntu-latest
@@ -162,6 +163,16 @@ class NeuterDetectionTests(unittest.TestCase):
         yml = MIN_CI_YML.replace("    needs: self-check\n", "")
         errors = sc.check_ci_not_neutered(self._tree(yml))
         self.assertTrue(any("dropped needs: self-check" in e for e in errors), errors)
+
+    def test_dropped_leak_scan_invocation(self) -> None:
+        yml = MIN_CI_YML.replace("    - run: python3 ci/leak_scan.py\n", "")
+        errors = sc.check_ci_not_neutered(self._tree(yml))
+        self.assertTrue(any("leak_scan.py" in e for e in errors), errors)
+        tok = "hf_" + ("x" * 10)
+        root = self._tree(yml)
+        _write(root, "notes.md", tok + "\n")
+        errors = sc.check_ci_not_neutered(root)
+        self.assertTrue(any("leak_scan.py" in e for e in errors), errors)
 
     def test_poison_zk0_base_ci_dir(self) -> None:
         root = self._tree(MIN_CI_YML)

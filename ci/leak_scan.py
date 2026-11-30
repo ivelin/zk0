@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Fail CI when added diff lines contain infrastructure leaks or token prefixes."""
+"""Fail CI when added diff lines contain infrastructure leaks or token prefixes.
+
+Residual (not covered): encoded or split literals, Windows paths, ~name, IPv6 ULA.
+"""
 from __future__ import annotations
 
 import os
@@ -9,14 +12,40 @@ import sys
 from pathlib import Path
 
 ZERO = "0" * 40
-ALLOW_HOME = {"user", "runner", "ubuntu", "USER", "<user>"}
+ALLOW_HOME = {
+    "user",
+    "runner",
+    "ubuntu",
+    "USER",
+    "<user>",
+    "user_zk0",
+    "user_lerobot",
+}
 CGNAT = re.compile(r"\b100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d{1,3}\.\d{1,3}\b")
-TSNET = re.compile(r"\b[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9-]{1,63})*\.ts\.net\b", re.I)
-HOME = re.compile(r"(?:/home|/Users)/([A-Za-z0-9._-]+)(/|$)")
-TOKENS = re.compile(
-    r"\b(?:hf_[A-Za-z0-9]{8,}|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
-    r"|xai-[A-Za-z0-9]{8,}|sk-[A-Za-z0-9]{8,}|AKIA[A-Z0-9]{12,})\b"
+TSNET = re.compile(
+    r"\b[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
+    r"(?:\.[A-Za-z0-9-]{1,63})*\.ts\.net\b",
+    re.I,
 )
+HOME = re.compile(r"(?:/home|/Users)/([A-Za-z0-9._-]+)(?:/|\s|:|$)")
+ROOT = re.compile(r"/root(?:/|\s|:|$)")
+TOKENS = re.compile(
+    r"(?:"
+    r"\b[hH][fF]_[A-Za-z0-9]{8,}\b"
+    r"|\b(?:ghp|ghs|gho|ghu)_[A-Za-z0-9]{20,}\b"
+    r"|\bgithub_pat_[A-Za-z0-9_]{20,}\b"
+    r"|\bxai-[A-Za-z0-9]{8,}\b"
+    r"|\bsk-proj-[A-Za-z0-9-]{8,}\b"
+    r"|\bsk-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+\b"
+    r"|\bsk-[A-Za-z0-9]{8,}\b"
+    r"|\b(?:AKIA|ASIA)[A-Z0-9]{12,}\b"
+    r")"
+)
+PEM = re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----")
+
+
+class GitError(RuntimeError):
+    """A git command failed; the leak-scan must not continue on empty output."""
 
 
 def repo_root() -> Path:
@@ -27,7 +56,8 @@ def repo_root() -> Path:
 def git(*args: str) -> str:
     r = subprocess.run(["git", *args], cwd=repo_root(), capture_output=True, text=True)
     if r.returncode != 0:
-        raise RuntimeError((r.stderr or r.stdout or "").strip() or f"git {' '.join(args)}")
+        err = (r.stderr or r.stdout or "").strip() or f"exit {r.returncode}"
+        raise GitError(f"git {' '.join(args)}: {err}")
     return r.stdout
 
 
@@ -36,18 +66,44 @@ def _nz(v: str) -> str:
     return s if s and s != ZERO else ""
 
 
+def _head_sha() -> str:
+    sha = _nz(os.environ.get("GITHUB_SHA", ""))
+    if sha:
+        return sha
+    return git("rev-parse", "HEAD").strip()
+
+
+def _refuse_self_diff(sha: str) -> str:
+    head = _head_sha()
+    if sha and head and sha == head:
+        raise GitError(
+            f"base SHA {sha} equals HEAD; refusing empty self-diff "
+            "(set GITHUB_BEFORE on push to main, or a PR base SHA)"
+        )
+    return sha
+
+
+def _merge_base() -> str:
+    mb = git("merge-base", "origin/main", "HEAD").strip()
+    if mb:
+        return mb
+    raise GitError("origin/main merge-base is empty")
+
+
 def base_sha() -> str:
     event = os.environ.get("GITHUB_EVENT_NAME", "").strip()
     pr = _nz(os.environ.get("GITHUB_BASE_SHA", ""))
     before = _nz(os.environ.get("GITHUB_BEFORE", ""))
     ref = os.environ.get("GITHUB_REF", "").strip()
-    if event == "pull_request" and pr:
-        return pr
+    if event == "pull_request":
+        if pr:
+            return _refuse_self_diff(pr)
+        return _refuse_self_diff(_merge_base())
     if event == "push" and ref == "refs/heads/main" and before:
-        return before
+        return _refuse_self_diff(before)
     if pr:
-        return pr
-    return git("merge-base", "origin/main", "HEAD").strip()
+        return _refuse_self_diff(pr)
+    return _refuse_self_diff(_merge_base())
 
 
 def line_hits(line: str) -> list[str]:
@@ -56,11 +112,14 @@ def line_hits(line: str) -> list[str]:
         hits.append("cgnat-ip")
     if TSNET.search(line):
         hits.append("tsnet-host")
-    for m in HOME.finditer(line):
-        if m.group(1) not in ALLOW_HOME:
-            hits.append("home-path")
-            break
-    if TOKENS.search(line):
+    if ROOT.search(line):
+        hits.append("home-path")
+    else:
+        for m in HOME.finditer(line):
+            if m.group(1) not in ALLOW_HOME:
+                hits.append("home-path")
+                break
+    if TOKENS.search(line) or PEM.search(line):
         hits.append("token-prefix")
     return hits
 
@@ -72,15 +131,29 @@ def added_lines(diff: str) -> list[tuple[str, str]]:
         if raw.startswith("+++ b/"):
             path = raw[6:]
             continue
-        if raw.startswith("+++"):
+        if raw.startswith("+++ /dev/null"):
+            path = "/dev/null"
             continue
-        if raw.startswith("+") and not raw.startswith("+++"):
+        if raw.startswith("+"):
             out.append((path, raw[1:]))
     return out
 
 
+def binary_diff_paths(diff: str) -> list[str]:
+    paths: list[str] = []
+    for raw in diff.splitlines():
+        if not raw.startswith("Binary files ") or not raw.endswith(" differ"):
+            continue
+        rest = raw[len("Binary files ") : -len(" differ")]
+        right = rest.rsplit(" and ", 1)[-1]
+        paths.append(right[2:] if right.startswith("b/") else right)
+    return paths
+
+
 def scan_diff(diff: str) -> list[str]:
     errors: list[str] = []
+    for path in binary_diff_paths(diff):
+        errors.append(f"{path}: binary-diff")
     for path, line in added_lines(diff):
         kinds = line_hits(line)
         if kinds:
@@ -89,12 +162,13 @@ def scan_diff(diff: str) -> list[str]:
 
 
 def main() -> int:
-    base = base_sha()
-    head = git("rev-parse", "HEAD").strip()
-    if not base or base == head:
-        print("leak-scan: missing or equal base SHA")
+    try:
+        base = base_sha()
+        head = git("rev-parse", "HEAD").strip()
+        diff = git("diff", "--text", "-U0", base, head)
+    except GitError as exc:
+        print(f"CI leak-scan FAILED:\n  - git error: {exc}")
         return 1
-    diff = git("diff", "-U0", base, head)
     errors = scan_diff(diff)
     if errors:
         print("CI leak-scan FAILED (added lines only):")
