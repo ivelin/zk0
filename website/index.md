@@ -37,6 +37,8 @@ Currently focused on SmolVLA with SO-100 manipulation tasks, zk0 aspires to evol
 
 <p>Roadmap: <a href="/docs/ROADMAP.html">zk0 Roadmap: Pool Compute and Data for Physical AI</a> — the phased public roadmap (Prove It, Grow It, Sustain It, Open It Up): tangible wins first, and acceleration as traction earns it, with honest status on what is and is not yet measured. The detailed research behind it stays in private systems.</p>
 
+<p>Results: <a href="https://github.com/ivelin/zk0/blob/main/RESULTS.md">Verify it yourself (RESULTS.md)</a> — one row per published result, with pinned public evidence.</p>
+
 <div class="features">
   <div class="feature-card">
     <h3>🌸 Federated Learning with Flower</h3>

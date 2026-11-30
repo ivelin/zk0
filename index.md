@@ -47,6 +47,7 @@ Decentralize humanoid AI: Train on your data, earn audited, value-weighted contr
 
 ## Explore zk0
 
+- [Results — verify it yourself](https://github.com/ivelin/zk0/blob/main/RESULTS.md)
 - [Project Overview](/README.html)
 - [Architecture](/docs/ARCHITECTURE.html)
 - [Contribute](/CONTRIBUTING.html)
