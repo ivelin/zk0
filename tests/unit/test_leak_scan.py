@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import subprocess
 import sys
 from pathlib import Path
 from unittest import mock
@@ -97,14 +98,49 @@ def test_added_line_starting_with_plus_is_scanned() -> None:
     assert ls.added_lines(deleted) == [("/dev/null", " leftover")]
 
 
-def test_binary_png_add_passes_secret_name_fails() -> None:
-    png = "Binary files /dev/null and b/icon.png differ\n"
-    assert ls.binary_diff_paths(png) == ["icon.png"]
-    assert ls.scan_diff(png) == []
-    pem = "Binary files /dev/null and b/tls.pem differ\n"
-    assert ls.scan_diff(pem) == ["tls.pem: binary-secret-name"]
-    env = "Binary files /dev/null and b/.env differ\n"
-    assert ls.scan_diff(env) == [".env: binary-secret-name"]
+def _init_repo(root: Path) -> None:
+    subprocess.check_call(["git", "init"], cwd=root)
+    subprocess.check_call(["git", "config", "user.email", "t@example.test"], cwd=root)
+    subprocess.check_call(["git", "config", "user.name", "t"], cwd=root)
+    (root / "seed.txt").write_text("seed\n", encoding="utf-8")
+    subprocess.check_call(["git", "add", "seed.txt"], cwd=root)
+    subprocess.check_call(["git", "commit", "-m", "seed"], cwd=root)
+
+
+def _rev(root: Path) -> str:
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+
+
+def test_live_git_binary_secret_name_fails(tmp_path: Path) -> None:
+    repo = tmp_path / "secret"
+    repo.mkdir()
+    _init_repo(repo)
+    base = _rev(repo)
+    (repo / "id_rsa").write_bytes(b"\x00\xff\xfe\x00 binary")
+    subprocess.check_call(["git", "add", "id_rsa"], cwd=repo)
+    subprocess.check_call(["git", "commit", "-m", "bin"], cwd=repo)
+    head = _rev(repo)
+    os.environ["ZK0_ROOT"] = str(repo)
+    os.environ["GITHUB_EVENT_NAME"] = "pull_request"
+    os.environ["GITHUB_BASE_SHA"] = base
+    os.environ["GITHUB_SHA"] = head
+    assert ls.main() == 1
+
+
+def test_live_git_binary_png_passes(tmp_path: Path) -> None:
+    repo = tmp_path / "png"
+    repo.mkdir()
+    _init_repo(repo)
+    base = _rev(repo)
+    (repo / "icon.png").write_bytes(b"\x89PNG\r\n\x1a\n\x00\xff\xfe")
+    subprocess.check_call(["git", "add", "icon.png"], cwd=repo)
+    subprocess.check_call(["git", "commit", "-m", "png"], cwd=repo)
+    head = _rev(repo)
+    os.environ["ZK0_ROOT"] = str(repo)
+    os.environ["GITHUB_EVENT_NAME"] = "pull_request"
+    os.environ["GITHUB_BASE_SHA"] = base
+    os.environ["GITHUB_SHA"] = head
+    assert ls.main() == 0
 
 
 def test_plus_plus_b_slash_after_hunk_is_content() -> None:
@@ -127,27 +163,6 @@ def test_git_decodes_invalid_utf8() -> None:
         out = ls.git("diff", "--text")
     assert "hello" in out
     assert ls.scan_diff(out) == []
-
-
-def test_main_passes_text_and_png_binary() -> None:
-    base, head = "b" * 40, "c" * 40
-    os.environ["GITHUB_EVENT_NAME"] = "pull_request"
-    os.environ["GITHUB_BASE_SHA"] = base
-    os.environ["GITHUB_SHA"] = head
-    calls: list[tuple[str, ...]] = []
-
-    def fake_git(*args: str) -> str:
-        calls.append(args)
-        if args[:2] == ("rev-parse", "HEAD"):
-            return head + "\n"
-        if args[0] == "diff":
-            assert "--text" in args
-            return "Binary files /dev/null and b/icon.png differ\n"
-        raise ls.GitError(f"unexpected {args}")
-
-    with mock.patch.object(ls, "git", side_effect=fake_git):
-        assert ls.main() == 0
-    assert any(c[0] == "diff" and "--text" in c for c in calls)
 
 
 def test_stubbed_head_main_does_not_hide_token() -> None:
@@ -199,6 +214,8 @@ def test_main_clean_diff_ok() -> None:
     def fake_git(*args: str) -> str:
         if args[:2] == ("rev-parse", "HEAD"):
             return head + "\n"
+        if args[0] == "diff" and "--numstat" in args:
+            return ""
         if args[0] == "diff":
             return "+++ b/ok.txt\n+ hello\n"
         raise ls.GitError(f"unexpected {args}")

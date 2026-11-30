@@ -2,6 +2,8 @@
 """Fail CI when added diff lines contain infrastructure leaks or token prefixes.
 
 Residual (not covered): encoded or split literals, Windows paths, ~name, IPv6 ULA.
+The cgnat-ip hits in tools/ci/hygiene_check.sh (that file's own detector regex)
+are a documented known false positive, with no path allowlist.
 Ruling C: a same-diff rewrite of ci.yml can still skip BASE materialization
 until this checker is itself on BASE; HEAD bootstrap is only for that first merge.
 """
@@ -157,14 +159,13 @@ def added_lines(diff: str) -> list[tuple[str, str]]:
     return out
 
 
-def binary_diff_paths(diff: str) -> list[str]:
+def binary_numstat_paths(numstat: str) -> list[str]:
+    """Paths whose --numstat added/deleted counts are '-' (git binary files)."""
     paths: list[str] = []
-    for raw in diff.splitlines():
-        if not raw.startswith("Binary files ") or not raw.endswith(" differ"):
-            continue
-        rest = raw[len("Binary files ") : -len(" differ")]
-        right = rest.rsplit(" and ", 1)[-1]
-        paths.append(right[2:] if right.startswith("b/") else right)
+    for raw in numstat.splitlines():
+        parts = raw.split("\t")
+        if len(parts) >= 3 and parts[0] == "-" and parts[1] == "-":
+            paths.append(parts[2])
     return paths
 
 
@@ -173,9 +174,9 @@ def secret_like_path(path: str) -> bool:
     return bool(SECRET_NAME.search(path) or SECRET_NAME.search(name))
 
 
-def scan_diff(diff: str) -> list[str]:
+def scan_diff(diff: str, numstat: str = "") -> list[str]:
     errors: list[str] = []
-    for path in binary_diff_paths(diff):
+    for path in binary_numstat_paths(numstat):
         if secret_like_path(path):
             errors.append(f"{path}: binary-secret-name")
     for path, line in added_lines(diff):
@@ -190,10 +191,11 @@ def main() -> int:
         base = base_sha()
         head = git("rev-parse", "HEAD").strip()
         diff = git("diff", "--text", "-U0", base, head)
+        numstat = git("diff", "--numstat", base, head)
     except GitError as exc:
         print(f"CI leak-scan FAILED:\n  - git error: {exc}")
         return 1
-    errors = scan_diff(diff)
+    errors = scan_diff(diff, numstat)
     if errors:
         print("CI leak-scan FAILED (added lines only):")
         for item in errors:
