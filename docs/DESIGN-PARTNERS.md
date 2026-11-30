@@ -5,7 +5,7 @@ description: "Founding design partners are the first external labs and operators
 
 # zk0 Founding Design Partners
 
-zk0 pools compute and data from independent nodes into one shared model. The network of nodes is the asset — and the founding design partners are the labs and operators who stand up the first external nodes and shape how the node works while it is still being formed.
+zk0 pools compute, not data, from independent nodes into one shared model. The network of nodes is the asset — and the founding design partners are the labs and operators who stand up the first external nodes and shape how the node works while it is still being formed.
 
 ## Who This Is For
 

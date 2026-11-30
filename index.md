@@ -1,6 +1,6 @@
 ---
 title: zk0 - Decentralized Robotics AI
-description: Open-source federated learning for SmolVLA on SO-101 arms — pooling compute and data into one shared model.
+description: Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.
 permalink: /
 og_image: /docs/images/lerobot_flower_splash.png
 ---
