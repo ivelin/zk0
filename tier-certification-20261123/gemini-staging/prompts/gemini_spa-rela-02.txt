@@ -66,7 +66,7 @@ Judge only from the sheets. Do not open any other file, do not look
 for other verdicts, do not speculate about frames you cannot see.
 
 
-Judge exactly these 25 episodes. Every episode in this run uses Rule B (Relational Placement). For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only, against that episode's own task string. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes. Every episode in this run uses Rule B (Relational Placement). For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only, against that episode's own task string. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep225 — gemini/sheets-all/spa__ep225.png — task: "Place the green pen next to the red block."
 - ep226 — gemini/sheets-all/spa__ep226.png — task: "Put the green pen beside the red block."

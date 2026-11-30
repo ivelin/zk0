@@ -812,72 +812,72 @@
     "--manifest",
     "fl_rerun_study_manifest.json",
     "--split",
-    "/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/split/split.json",
+    "$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/split/split.json",
     "--ckpt",
-    "base=/home/openclaw/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+    "base=$HOME/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
     "--ckpt",
-    "cexp=/home/openclaw/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model",
+    "cexp=$HOME/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model",
     "--ckpt",
-    "spec_block_stack=/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_block_stack/out/checkpoints/003000/pretrained_model",
+    "spec_block_stack=$HOME/muse-work/zk0-study001-20261119/run/train/spec_block_stack/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "spec_eye_drops=/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_eye_drops/out/checkpoints/003000/pretrained_model",
+    "spec_eye_drops=$HOME/muse-work/zk0-study001-20261119/run/train/spec_eye_drops/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "spec_ring_insert=/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_ring_insert/out/checkpoints/003000/pretrained_model",
+    "spec_ring_insert=$HOME/muse-work/zk0-study001-20261119/run/train/spec_ring_insert/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "spec_tool_insert=/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_tool_insert/out/checkpoints/003000/pretrained_model",
+    "spec_tool_insert=$HOME/muse-work/zk0-study001-20261119/run/train/spec_tool_insert/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "spec_cable_clip=/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_cable_clip/out/checkpoints/003000/pretrained_model",
+    "spec_cable_clip=$HOME/muse-work/zk0-study001-20261119/run/train/spec_cable_clip/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "fl_r30_3cam=/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30_3cam",
+    "fl_r30_3cam=$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30_3cam",
     "--ckpt",
-    "fl_r10_3cam=/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_10_3cam",
+    "fl_r10_3cam=$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_10_3cam",
     "--ckpt",
-    "fl_r20_3cam=/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_20_3cam",
+    "fl_r20_3cam=$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_20_3cam",
     "--out",
-    "/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/eval_gate_report.json"
+    "$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/eval_gate_report.json"
   ],
   "overrides": [],
-  "split": "/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/split/split.json",
+  "split": "$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/split/split.json",
   "split_sha256": "a8ca1528774ba8800c5a6ae83629b24ab9aa404c5018c1a1003edeb828f35922",
   "checkpoints": {
     "base": {
-      "path": "/home/openclaw/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
+      "path": "$HOME/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6",
       "config_sha256": "650584b56c104720f7a3c91d1ec6bec9e8de8ac11e60c92ba2fa82d93eda147d"
     },
     "cexp": {
-      "path": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model",
       "config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d"
     },
     "fl_r10_3cam": {
-      "path": "/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_10_3cam",
+      "path": "$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_10_3cam",
       "config_sha256": "c9ca6c4cb09001cd2b3731f3bea4d79fb04cb2d8f840ba2ec113c2886caca7a9"
     },
     "fl_r20_3cam": {
-      "path": "/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_20_3cam",
+      "path": "$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_20_3cam",
       "config_sha256": "c9ca6c4cb09001cd2b3731f3bea4d79fb04cb2d8f840ba2ec113c2886caca7a9"
     },
     "fl_r30_3cam": {
-      "path": "/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30_3cam",
+      "path": "$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30_3cam",
       "config_sha256": "d1c4cce69841536274e1feaf8bab843d46886d04a63ac2d9d424f1bea9395f2d"
     },
     "spec_block_stack": {
-      "path": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_block_stack/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_block_stack/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     },
     "spec_cable_clip": {
-      "path": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_cable_clip/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_cable_clip/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     },
     "spec_eye_drops": {
-      "path": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_eye_drops/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_eye_drops/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     },
     "spec_ring_insert": {
-      "path": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_ring_insert/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_ring_insert/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     },
     "spec_tool_insert": {
-      "path": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_tool_insert/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_tool_insert/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     }
   }

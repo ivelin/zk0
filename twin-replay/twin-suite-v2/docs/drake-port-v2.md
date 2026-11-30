@@ -13,7 +13,7 @@ nominal variant. This is port sanity evidence for §3.2 — it is **not** the
 control checkpoints with bounds set by the §7 Bounds Amendment. No v1.1
 file was modified (frozen suite, param_hash `a4eb3f8c3611894d`).
 
-**Workdir (DGX):** `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/drake/`
+**Workdir (DGX):** `$HOME/muse-work/zk0-study001-twin-v2-20261122/drake/`
 — `drake_port.py` (builder), `drake_replay.py` (kinematic replay + v1.1
 criteria), `mujoco_baseline.py` (MuJoCo re-runner), `compare.py`,
 `results/` (point-contact Drake), `results_hydro/` (hydroelastic Drake),

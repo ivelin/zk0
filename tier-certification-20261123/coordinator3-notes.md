@@ -86,7 +86,7 @@ commit `65f0c39` on `study001/fl-substrate-20261121`, repo path
 
 ## Gemini leg (added 2026-11-23 ~17:50 CT — agy unblocked)
 
-- Tool: `/home/openclaw/.local/bin/agy` v1.5.15 on the DGX, signed in
+- Tool: `$HOME/.local/bin/agy` v1.5.15 on the DGX, signed in
   (founder's account, starter tier). Usage at leg start: Gemini group
   98% weekly remaining (resets 2026-11-30T21:41:45Z); after ~4 calls
   96%. Check `agy -p "/usage"` before each batch; the quota is SHARED

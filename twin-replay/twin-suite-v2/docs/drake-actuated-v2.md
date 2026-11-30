@@ -7,7 +7,7 @@ builder deliverable, NOT a certification).
 `drake-port-v2.md` + `verification-v2-drake-port.md` (CERTIFIED-WITH-
 FINDINGS; F3 = the pose-pin grasp defect); `fingerpad-fix-v2.md`;
 `rollout-harness-v2.md`.
-**Code (DGX):** `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/drake_actuated/`
+**Code (DGX):** `$HOME/muse-work/zk0-study001-twin-v2-20261122/drake_actuated/`
 — `actuated_port.py` (actuated fork of `drake/drake_port.py`; the
 original and every v1.1 file are untouched — verified: no file under
 the v1.1 `code/`, `scenes/`, or `validation/` trees has an mtime after

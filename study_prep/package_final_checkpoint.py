@@ -35,11 +35,11 @@ import sys
 import tempfile
 from pathlib import Path
 
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-20261119/run/scripts")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-20261119/run/scripts")
 
 EXPECTED = "a0455b5ba7d75b9c3d743754828020ca751f29fe93447a106207553b89d7a39d"
 POOLED = Path(
-    "/home/openclaw/muse-work/zk0-study001-fl-20261121/study_assets/pooled_preprocessor"
+    "$HOME/muse-work/zk0-study001-fl-20261121/study_assets/pooled_preprocessor"
 )
 POST_STATE = "policy_postprocessor_step_0_unnormalizer_processor.safetensors"
 

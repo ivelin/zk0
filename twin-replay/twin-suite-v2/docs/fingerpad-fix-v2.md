@@ -7,7 +7,7 @@
 verification-v2-rollout-harness.md §4 (blocker CONFIRMED: jaw closes in a
 downward/backward arc, moving jaw never contacts the cube, closing shoves
 the cube ~14 mm, no pinch-lift without the weld).
-**Code (DGX):** `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/`
+**Code (DGX):** `$HOME/muse-work/zk0-study001-twin-v2-20261122/`
 — `scenes-v2/arm/so101_new_calib_padded.xml` (+ `scenes-v2/arm/assets/`),
 `scenes-v2/block_stack__ep{411,453}{,_v0}.xml`,
 `harness/sim_runner_padded.py`, `harness/fingerpad_probes.py`,
@@ -311,7 +311,7 @@ unchanged in kind.
 ## 7. Notes / caveats
 
 - Guard mirror: `JOB_GUARD_MIRROR_TARGET` was set to the off-box
-  precedent target (`hatch@100.64.115.122:…/guard-mirror-fingerpad`);
+  precedent target (`<user>@<tailnet-ip>:…/guard-mirror-fingerpad`);
   the guard log records MIRROR FAIL rc=255 — ssh to that host is
   connection-refused (the Muse VM currently has no sshd listening /
   no direct tailnet address; it is reached via the runtime proxy).

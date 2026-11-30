@@ -5,7 +5,7 @@ real top-down grasp uses). Then close, lift, hold.
 argv: height_m close_to x_offset_m [place_dx]"""
 import os, sys
 os.environ.setdefault("MUJOCO_GL", "egl")
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/harness")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-v2-20261122/harness")
 import numpy as np, mujoco
 import sim_runner_padded as SR
 HEIGHT = float(sys.argv[1]) if len(sys.argv) > 1 else 0.005

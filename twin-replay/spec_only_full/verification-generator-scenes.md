@@ -31,7 +31,7 @@
 
 ## Claim 4 — Corner values vs frozen envelope-corners-v2.json: **PASS**
 
-Frozen file located at `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/controls_battery/envelope-corners-v2.json`. Its values (pose sigma: block 0.025, ring 0.025, eye 0.035, tool 0.035; global floor 0.5/0.96, mat 0.7/1.08, walls 0.4/0.6; per-task friction and mass tables, incl. block cube low 0.005) match the generator's frozen tables exactly. Exhaustive XML checks on the regenerated files (byte-identical to the desktop suite per Claim 3):
+Frozen file located at `$HOME/muse-work/zk0-study001-twin-v2-20261122/controls_battery/envelope-corners-v2.json`. Its values (pose sigma: block 0.025, ring 0.025, eye 0.035, tool 0.035; global floor 0.5/0.96, mat 0.7/1.08, walls 0.4/0.6; per-task friction and mass tables, incl. block cube low 0.005) match the generator's frozen tables exactly. Exhaustive XML checks on the regenerated files (byte-identical to the desktop suite per Claim 3):
 
 - **Pose corners (k=5..8):** all 320 scene-variants (4 tasks × 20 scenes × 4 corners) checked body-by-body against k=0: every manipulated body (cube_a+cube_b, carton, ring, tool) offset by exactly ±sigma in x or y, z unchanged, and **no non-manipulated body moved** — 0 errors.
 - **Friction corners (k=9/10):** **2,240 geom checks** across all 160 scene-variants, covering every geom emitted in the scene files (floor, mat, all 4 walls, cubes, carton, platform, basket, ring segments, board, peg, tool, tray/slot/rims) — every sliding component equals the frozen absolute low/high value for its class, and torsional/rolling components are unchanged vs k=0 in every case — 0 errors, 0 unclassified geoms.
@@ -48,8 +48,8 @@ Frozen file located at `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/c
 
 ## Claim 6 — Canonical arm include path in every scene file: **PASS**
 
-- All **1,140** regenerated scene files (byte-identical to desktop, Claim 3) contain `<include file="/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/scenes-v2/arm/so101_new_calib_padded.xml"/>` — 0 files missing it.
-- No scene file contains a local/machine-specific path (`/home/ivelin`, `/tmp/`): 0 files. Output is machine-independent as claimed (modulo the documented `SPEC_ARM_INCLUDE` override, not used here).
+- All **1,140** regenerated scene files (byte-identical to desktop, Claim 3) contain `<include file="$HOME/muse-work/zk0-study001-twin-v2-20261122/scenes-v2/arm/so101_new_calib_padded.xml"/>` — 0 files missing it.
+- No scene file contains a local/machine-specific path (`$HOME`, `/tmp/`): 0 files. Output is machine-independent as claimed (modulo the documented `SPEC_ARM_INCLUDE` override, not used here).
 
 ## Overall verdict
 

@@ -1,2 +1,2 @@
 ---
-BUNDLE_PATH: "/home/ivelin/.gem"
+BUNDLE_PATH: "$HOME/.gem"

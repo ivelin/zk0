@@ -1,6 +1,6 @@
 # Twin-Suite v1.1 — MICRO-FIX Report (final freeze)
 
-Workdir: /home/openclaw/muse-work/zk0-study001-twin-20261122/
+Workdir: $HOME/muse-work/zk0-study001-twin-20261122/
 Applied: 2026-11-22, DGX clock — changelog MF-1 stamped 2026-11-22 19:34 CST,
 MF-2 and MF-3 stamped 2026-11-22 19:35 CST, each from a fresh date read taken
 immediately before its append. CPU-only, nice -n 10, DGX training undisturbed.

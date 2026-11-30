@@ -10,8 +10,8 @@ All completion figures are **JUDGED completion (offline replay)**.
 
 | Eval name | Path |
 |---|---|
-| `fl_r10_3cam` | `/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_10_3cam` |
-| `fl_r20_3cam` | `/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_20_3cam` |
+| `fl_r10_3cam` | `$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_10_3cam` |
+| `fl_r20_3cam` | `$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_20_3cam` |
 
 These are repaired copies of the as-saved round checkpoints (originals untouched):
 D-9 pooled packaging + config `input_features` = state[6] + camera1/camera2/camera3
@@ -30,13 +30,13 @@ that report — `eval_traj.py` and `judge_packets.py` will refuse them. Before a
 trajectory pass, re-run:
 
 ```
-cd /home/openclaw/muse-work/zk0-study001-fl-20261121/study_prep
-W=/home/openclaw/muse-work/zk0-study001-20261119
-M=/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models
+cd $HOME/muse-work/zk0-study001-fl-20261121/study_prep
+W=$HOME/muse-work/zk0-study001-20261119
+M=$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models
 ../venv/bin/python eval_gate_check.py \
   --manifest fl_rerun_study_manifest.json \
   --split $W/run/eval-traj-20261122/split/split.json \
-  --ckpt base=/home/openclaw/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6 \
+  --ckpt base=$HOME/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6 \
   --ckpt cexp=$W/run/train/centralized/out/checkpoints/015000/pretrained_model \
   --ckpt spec_block_stack=$W/run/train/spec_block_stack/out/checkpoints/003000/pretrained_model \
   --ckpt spec_eye_drops=$W/run/train/spec_eye_drops/out/checkpoints/003000/pretrained_model \
@@ -66,8 +66,8 @@ check fleet-lock state at run time — after the chain and spec_exp finish, the 
 free and JOB_LOCK stays at its default). Bench venv python, frozen split, records out:
 
 ```
-PY=/home/openclaw/muse-work/zk0-bench-20261117/venv/bin/python
-E=/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122
+PY=$HOME/muse-work/zk0-bench-20261117/venv/bin/python
+E=$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122
 $PY $E/scripts/eval_traj.py --ckpt-name fl_r10_3cam \
     --ckpt-path $M/checkpoint_round_10_3cam \
     --split $E/split/split.json --out $E/records

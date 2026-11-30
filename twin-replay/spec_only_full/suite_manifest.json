@@ -6,7 +6,7 @@
  "generator": "generate_spec_only_full.py (derived from the frozen generate_spec_only.py; changes FULL-1..FULL-5 in its docstring)",
  "specs": "specs/specs.json + specs/*.md",
  "episode_data_used": false,
- "arm_include": "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/scenes-v2/arm/so101_new_calib_padded.xml",
+ "arm_include": "$HOME/muse-work/zk0-study001-twin-v2-20261122/scenes-v2/arm/so101_new_calib_padded.xml",
  "per_scene_seed_derivation": "per_scene_seed = master_seed + global_scene_index, where global_scene_index = task_order_index * 20 + scene_index (task order alphabetical as in TASKS; scene_index 0..19). Recorded identifier only; generation uses the single Random(master_seed) stream.",
  "variant_kinds": {
   "0": "nominal",

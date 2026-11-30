@@ -8,7 +8,7 @@ verifiers, on top of the internal separate-context verification
 re-executions reproduced).
 
 Setup (2026-11-23, DGX): package at
-/home/openclaw/muse-work/spec-v3-20261123/ — register.json, the 55
+$HOME/muse-work/spec-v3-20261123/ — register.json, the 55
 canonical solution records, the 55 canonical scene files, VERIFY.md
 (audit all 55 records against the frozen criteria in v1replay.evaluate;
 re-execute a spot sample of >=10, >=2 per task with solutions; strict

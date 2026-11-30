@@ -3,7 +3,7 @@ recorded frame-130 pose of block_stack ep411 (padded model). Companion to
 grasp_probes_drake.py --padpos. Runs in the sim venv."""
 import json, os, sys
 os.environ.setdefault("MUJOCO_GL", "egl")
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/harness")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-v2-20261122/harness")
 import numpy as np, mujoco
 import sim_runner_padded as SR
 

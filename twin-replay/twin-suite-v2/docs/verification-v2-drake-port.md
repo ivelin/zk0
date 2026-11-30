@@ -20,10 +20,10 @@ that is part 2, not started, and nothing here certifies it.
 Governing inputs: `twin-suite-v2-preregistration-20261122.md` §3.2 +
 Appendix A (development subset: block 411/453/489/498, eye
 1630/1746/1783/1798, ring 7/33/167/195, tool 683/697/852/883).
-Artifacts: DGX `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/drake/`
+Artifacts: DGX `$HOME/muse-work/zk0-study001-twin-v2-20261122/drake/`
 (`drake_port.py`, `drake_replay.py`, `mujoco_baseline.py`, `compare.py`,
 `results/`, `results_hydro/`, `mujoco_results/`); frozen v1.1 tree
-`/home/openclaw/muse-work/zk0-study001-twin-20261122/` (`param_hash`
+`$HOME/muse-work/zk0-study001-twin-20261122/` (`param_hash`
 `a4eb3f8c3611894d`, confirmed in `validation/validation_results_v11.json`).
 
 ---
