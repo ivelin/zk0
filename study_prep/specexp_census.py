@@ -12,8 +12,8 @@ CPU only: the caller forces CUDA_VISIBLE_DEVICES="".
 """
 import sys
 
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-20261119/run/scripts")
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-node-build-20261117/repo/node/src")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-20261119/run/scripts")
+sys.path.insert(0, "$HOME/muse-work/zk0-node-build-20261117/repo/node/src")
 
 import study_cfg  # noqa: E402
 from lerobot.datasets.lerobot_dataset import LeRobotDatasetMetadata  # noqa: E402

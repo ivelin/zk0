@@ -21,11 +21,11 @@ RUN useradd --create-home --shell /bin/bash user_zk0 && chown -R user_zk0:user_z
 
 USER user_zk0
 
-ENV HOME=/home/user_zk0 \
-    HF_HOME=/home/user_zk0/.cache/huggingface \
-    HF_LEROBOT_HOME=/home/user_zk0/.cache/huggingface/lerobot \
-    TORCH_HOME=/home/user_zk0/.cache/torch \
-    TRITON_CACHE_DIR=/home/user_zk0/.cache/triton \
+ENV HOME=/home/user \
+    HF_HOME=/home/user/.cache/huggingface \
+    HF_LEROBOT_HOME=/home/user/.cache/huggingface/lerobot \
+    TORCH_HOME=/home/user/.cache/torch \
+    TRITON_CACHE_DIR=/home/user/.cache/triton \
     PATH=/workspace/.venv/bin:$PATH
 
 RUN uv venv

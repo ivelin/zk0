@@ -19,7 +19,7 @@
 ## D-02 external-input pins (inputs the suite was built/validated against)
 
 Vendored SO-101 arm model (referenced by every scene XML via
-`<include file="/home/openclaw/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"/>`):
+`<include file="$HOME/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"/>`):
 
 - `so101_new_calib.xml` sha256: `d75253eb568e8a7214db9c631ab7bed4217f608a26f7276ebe9a7636cac82580`
 - Mesh files (`sim/model/assets/`, byte-identical to the copies in

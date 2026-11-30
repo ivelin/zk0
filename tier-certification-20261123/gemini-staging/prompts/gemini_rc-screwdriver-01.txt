@@ -43,7 +43,7 @@ Judge only from the sheets. Do not open any other file, do not look
 for other verdicts, do not speculate about frames you cannot see.
 
 
-Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep0 — gemini/sheets-rc/rc-screwdriver__ep0.png — task: "Take the black screwdriver out of the box and place it on the table."
 - ep1 — gemini/sheets-rc/rc-screwdriver__ep1.png — task: "Take the black screwdriver out of the box and place it on the table."

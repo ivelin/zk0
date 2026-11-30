@@ -33,7 +33,7 @@ standard: reproducible from the branch + public Hugging Face alone.
 
 **Overall verdict: NOT CERTIFIED**
 
-Reason in one line: every quantitative claim, checkpoint hash, and disclosure checks out, but a guest cannot reproduce the eval end-to-end from public assets alone — the trajectory-generation script `eval_traj.py` referenced in REPRODUCE-qa.md is not on the branch, and several guest-facing scripts hard-code private `/home/openclaw/...` paths. That fails the stated guest standard ("can reproduce the Q-A training run and its eval end to end. Nothing here points at a private file.").
+Reason in one line: every quantitative claim, checkpoint hash, and disclosure checks out, but a guest cannot reproduce the eval end-to-end from public assets alone — the trajectory-generation script `eval_traj.py` referenced in REPRODUCE-qa.md is not on the branch, and several guest-facing scripts hard-code private `$HOME/...` paths. That fails the stated guest standard ("can reproduce the Q-A training run and its eval end to end. Nothing here points at a private file.").
 
 Verifier context: independent, fresh context; builder's assertions were not trusted — each was re-derived from the artifacts below.
 Sources checked 2026-11-28: anonymous `git clone --depth 1 --branch experiment/qa-adamw-carry-20261125 https://github.com/ivelin/zk0.git` succeeded; HEAD = `3c247950ebd909d905b882f558eed6b14a3ebf16` (matches the stated commit 3c24795). HF checked via `HfApi.repo_info(..., files_metadata=True)` on `zk0bot/smolvla-qa-20261127`.
@@ -47,7 +47,7 @@ Present (verified on the branch, at branch root where REPRODUCE-qa.md says "on t
 - In the package folder: `run_set_manifest.json` ✓, `episode_lists/` (5 files) ✓, `eval/*` ✓ (split.json, canary.json, qa_eval_manifest_90.json, eval_gate_report.json, JUDGE_BRIEF.md, judgments_index_qa.json, completion_table_qa.md/.csv, build_qa_split.py, judge_packets_qa.py, review_sheets_qa.py, generation_driver.sh), `env_lock/*` ✓, `execution/*` ✓ (qa_chain_driver3.sh, chain_done.json, chain_status.json), `checkpoints_manifest.json` ✓
 
 Missing references:
-- **`eval_traj.py` — MISSING everywhere on the branch** (`find` over the whole clone: no match). REPRODUCE-qa.md step Eval-3 says "Generate open-loop trajectories for all 90 held-out episodes × 9 checkpoints (`eval_traj.py`; …)". The only pointer to it is a private absolute path in `eval/generation_driver.sh:10`: `TRAJ=/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/scripts/eval_traj.py` — not a public asset. A guest cannot run the generation step.
+- **`eval_traj.py` — MISSING everywhere on the branch** (`find` over the whole clone: no match). REPRODUCE-qa.md step Eval-3 says "Generate open-loop trajectories for all 90 held-out episodes × 9 checkpoints (`eval_traj.py`; …)". The only pointer to it is a private absolute path in `eval/generation_driver.sh:10`: `TRAJ=$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/scripts/eval_traj.py` — not a public asset. A guest cannot run the generation step.
 - **`checkpoint_verify.sh` — MISSING on the branch** (no match in clone). REPRODUCE-qa.md "Verification status" claims "Every eval checkpoint passed `checkpoint_verify.sh`"; a guest cannot re-run that check from public assets.
 - **`VERIFICATION.md` — absent** from the package folder. REPRODUCE-qa.md phrases it conditionally ("recorded in `VERIFICATION.md` in this folder when it completes"), so this is an open item rather than a false claim, but at verification time it does not exist.
 
@@ -101,9 +101,9 @@ HF README (`zk0bot/smolvla-qa-20261127`):
 Grep over the whole package folder `experiments/qa-adamw-carry-20261125/`:
 - `drive.google`: 0 hits · `docs.google`: 0 hits · `100.1`: 0 hits · `ts.net`: 0 hits
 - **`tailnet`: 1 hit in 1 file** — `RUN_LOG.md` ("dual tailnet + Funnel probes")
-- **`/home/openclaw`: 52 hits in 9 files** — `RUN_LOG.md`, `payload_sha256.txt`, `eval/build_qa_split.py`, `eval/eval_gate_report.json`, `eval/generation_driver.sh`, `eval/judge_packets_qa.py`, `eval/review_sheets_qa.py`, `execution/chain_done.json`, `execution/qa_chain_driver3.sh`
+- **`$HOME`: 52 hits in 9 files** — `RUN_LOG.md`, `payload_sha256.txt`, `eval/build_qa_split.py`, `eval/eval_gate_report.json`, `eval/generation_driver.sh`, `eval/judge_packets_qa.py`, `eval/review_sheets_qa.py`, `execution/chain_done.json`, `execution/qa_chain_driver3.sh`
 
-This is not merely cosmetic in the scripts: `eval/build_qa_split.py` lines 9–13 hard-code five `/home/openclaw/muse-work/...` input paths, `eval/judge_packets_qa.py` hard-codes dataset/manifest paths under `/home/openclaw/...`, and `eval/generation_driver.sh` / `execution/qa_chain_driver3.sh` are built entirely on those paths. A guest running them as-is fails immediately and must rewrite the paths by hand. It also contradicts REPRODUCE-qa.md's own opening claim: "Nothing here points at a private file."
+This is not merely cosmetic in the scripts: `eval/build_qa_split.py` lines 9–13 hard-code five `$HOME/muse-work/...` input paths, `eval/judge_packets_qa.py` hard-codes dataset/manifest paths under `$HOME/...`, and `eval/generation_driver.sh` / `execution/qa_chain_driver3.sh` are built entirely on those paths. A guest running them as-is fails immediately and must rewrite the paths by hand. It also contradicts REPRODUCE-qa.md's own opening claim: "Nothing here points at a private file."
 
 ## Check 6 — Env lockfiles: **PASS**
 
@@ -115,16 +115,16 @@ Both non-trivial (>100 lines) and fully version-pinned.
 
 ## Defects a guest would hit, ordered by severity
 
-1. **BLOCKER — `eval_traj.py` is not public.** REPRODUCE-qa.md's Eval step 3 depends on it; it exists only at a private `/home/openclaw/...` path (per `eval/generation_driver.sh`). The eval cannot be reproduced end-to-end from public assets. Fix: publish the script (branch or HF) and reference that location.
-2. **HIGH — Guest-facing scripts hard-code private paths.** `eval/build_qa_split.py`, `eval/judge_packets_qa.py`, `eval/generation_driver.sh`, `execution/qa_chain_driver3.sh` (and defaults in `review_sheets_qa.py`) use `/home/openclaw/muse-work/...` paths; they fail as-is for any guest and contradict the "nothing points at a private file" claim. Fix: parameterise paths (env var / relative-to-repo defaults, as `judge_packets_qa.py` partially does with `QA_EVAL_TREE`).
-3. **MEDIUM — Hygiene hits in preserved records.** 52× `/home/openclaw` across 9 files and 1× `tailnet` in `RUN_LOG.md`. Historical records (chain_done.json, eval_gate_report.json, payload_sha256.txt) are evidence and arguably should stay verbatim — but then REPRODUCE-qa.md's blanket "Nothing here points at a private file" should be scoped to the reproduction instructions, not the whole folder.
+1. **BLOCKER — `eval_traj.py` is not public.** REPRODUCE-qa.md's Eval step 3 depends on it; it exists only at a private `$HOME/...` path (per `eval/generation_driver.sh`). The eval cannot be reproduced end-to-end from public assets. Fix: publish the script (branch or HF) and reference that location.
+2. **HIGH — Guest-facing scripts hard-code private paths.** `eval/build_qa_split.py`, `eval/judge_packets_qa.py`, `eval/generation_driver.sh`, `execution/qa_chain_driver3.sh` (and defaults in `review_sheets_qa.py`) use `$HOME/muse-work/...` paths; they fail as-is for any guest and contradict the "nothing points at a private file" claim. Fix: parameterise paths (env var / relative-to-repo defaults, as `judge_packets_qa.py` partially does with `QA_EVAL_TREE`).
+3. **MEDIUM — Hygiene hits in preserved records.** 52× `$HOME` across 9 files and 1× `tailnet` in `RUN_LOG.md`. Historical records (chain_done.json, eval_gate_report.json, payload_sha256.txt) are evidence and arguably should stay verbatim — but then REPRODUCE-qa.md's blanket "Nothing here points at a private file" should be scoped to the reproduction instructions, not the whole folder.
 4. **LOW — `checkpoint_verify.sh` not on the branch**, though REPRODUCE-qa.md cites it as the pre-eval verification step; a guest cannot re-run that verification.
 5. **LOW — `VERIFICATION.md` absent** from the package folder at verification time (REPRODUCE-qa.md promises it "when it completes").
 6. **LOW — Table presentation for r10/r20:** `completion_table_qa.md` per-task rows list n=20/10 for fl_qa_r10/r20 although only 8 packets per task were judged; the totals and the reading note are correct, but a guest skimming only the per-task rows could misread the denominators.
 
 ## What would change the verdict
 
-Publish `eval_traj.py` publicly, parameterise the `/home/openclaw` paths in the eval/execution scripts, and scope or fix the "nothing points at a private file" claim. Checks 2, 3, 4 and 6 already pass in full and would not need re-verification beyond the changed files; the numeric/hash core of the package is sound.
+Publish `eval_traj.py` publicly, parameterise the `$HOME` paths in the eval/execution scripts, and scope or fix the "nothing points at a private file" claim. Checks 2, 3, 4 and 6 already pass in full and would not need re-verification beyond the changed files; the numeric/hash core of the package is sound.
 ---
 
 ## Round 2 report — delta re-verification (commit a8f0416)
@@ -142,18 +142,18 @@ CERTIFIED WITH FINDINGS
 
 1. **BLOCKER — eval_traj.py not public: RESOLVED**
    - `eval/eval_traj.py` exists in the package.
-   - Dataset root parameterized: `DS_ROOT = os.environ.get("QA_DATASET_ROOT", "armnetbench_v01_lerobot_so101")`, with a header comment naming HF `zk0bot/armnetbench_v01_lerobot_so101 @ 89eef614`. No `/home/openclaw` (no `/home/` at all) in the file.
+   - Dataset root parameterized: `DS_ROOT = os.environ.get("QA_DATASET_ROOT", "armnetbench_v01_lerobot_so101")`, with a header comment naming HF `zk0bot/armnetbench_v01_lerobot_so101 @ 89eef614`. No `$HOME` (no `/home/` at all) in the file.
    - REPRODUCE-qa.md Eval step 3 points at `eval/eval_traj.py` and tells the guest to download the dataset snapshot `zk0bot/armnetbench_v01_lerobot_so101 @ 89eef614` and point `QA_DATASET_ROOT` at it.
 
-2. **HIGH — guest scripts hard-code /home/openclaw: RESOLVED (on its defined criteria; see New Defects for two path-layout bugs found in the same scripts)**
-   - `grep "/home/openclaw"` in `eval/build_qa_split.py`, `eval/judge_packets_qa.py`, `eval/review_sheets_qa.py`, `eval/generation_driver.sh` (also checked `eval/eval_traj.py`, `eval/checkpoint_verify.sh`): **ZERO hits**.
+2. **HIGH — guest scripts hard-code $HOME: RESOLVED (on its defined criteria; see New Defects for two path-layout bugs found in the same scripts)**
+   - `grep "$HOME"` in `eval/build_qa_split.py`, `eval/judge_packets_qa.py`, `eval/review_sheets_qa.py`, `eval/generation_driver.sh` (also checked `eval/eval_traj.py`, `eval/checkpoint_verify.sh`): **ZERO hits**.
    - Shipped reference files exist and are the files the scripts read: `eval/study001_split.json` (build_qa_split via `Path(__file__).with_name(...)`), `eval/qa_gate_manifest_239_20261125.json` (same), `eval/subsets_manifest.json` (judge_packets_qa via `with_name`).
    - Training lists referenced package-relatively: build_qa_split uses `Path(__file__).resolve().parent.parent / "episode_lists"`; generation_driver.sh defaults `E` to its own folder, `W3` to `$HOME/zk0-qa-run`, python/trajectory/split all env-overridable (`QA_EVAL_TREE`, `QA_RUN_HOME`, `QA_EVAL_PYTHON`, `QA_TRAJ_SCRIPT`, `QA_SPLIT`).
    - Compile/syntax execution checks not performed — see Method note.
 
 3. **MEDIUM — hygiene / blanket "Nothing here points at a private file" claim: RESOLVED**
    - The blanket claim is gone (no occurrence package-wide). REPRODUCE-qa.md now opens with the scoped claim: reproduction instructions and guest-facing scripts in `eval/` use only public assets and parameterized paths; preserved execution records retain the build machine's paths as as-run evidence — records, not instructions. That scoping is honest and sufficient.
-   - Remaining `/home/openclaw` hits are ONLY in preserved records: `RUN_LOG.md` (2), `payload_sha256.txt` (5), `eval/eval_gate_report.json` (19), `execution/qa_chain_driver3.sh` (4), `execution/chain_done.json` (8, under `execution/`). Zero hits anywhere else.
+   - Remaining `$HOME` hits are ONLY in preserved records: `RUN_LOG.md` (2), `payload_sha256.txt` (5), `eval/eval_gate_report.json` (19), `execution/qa_chain_driver3.sh` (4), `execution/chain_done.json` (8, under `execution/`). Zero hits anywhere else.
    - `execution/qa_chain_driver3.sh` is described in REPRODUCE-qa.md (Train step 2) as "preserved … an as-run record carrying the build machine's paths".
 
 4. **LOW — checkpoint_verify.sh not on branch: RESOLVED**

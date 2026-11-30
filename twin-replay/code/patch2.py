@@ -1,5 +1,5 @@
 import numpy as np, json
-W="/home/openclaw/muse-work/zk0-study001-twin-20261122"; OUT=W+"/scenes"
+W="$HOME/muse-work/zk0-study001-twin-20261122"; OUT=W+"/scenes"
 cal=json.load(open(OUT+"/calibration_v2.json")); H=np.array(cal["H_pixel_to_matlocal"])
 def p2w(px):
     p=H@np.array([px[0],px[1],1.0]); return [round(float(p[0]/p[2]+0.05),4), round(float(p[1]/p[2]-0.155),4)]

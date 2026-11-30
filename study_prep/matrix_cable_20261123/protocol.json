@@ -1,6 +1,6 @@
 {
  "job": "full closed-loop matrix: 16 checkpoints x 5 tasks (founder directive 2026-11-23 09:45 CT)",
- "workdir": "/home/openclaw/muse-work/zk0-study001-matrix-20261123",
+ "workdir": "$HOME/muse-work/zk0-study001-matrix-20261123",
  "scene_sets": {
   "cable_clip": {
    "status": "CERTIFIED twin-suite v1.1 (param_hash a4eb3f8c3611894d)",

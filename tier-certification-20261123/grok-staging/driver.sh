@@ -1,5 +1,5 @@
 #!/bin/bash
-cd /home/openclaw/muse-work/zk0-tier10h-cert-20261123 || exit 1
+cd $HOME/muse-work/zk0-tier10h-cert-20261123 || exit 1
 mkdir -p grok/out
 run_batch() {
   b="$1"

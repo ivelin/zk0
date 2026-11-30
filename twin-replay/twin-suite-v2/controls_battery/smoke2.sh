@@ -1,6 +1,6 @@
 #!/bin/bash
 set -u
-cd /home/openclaw/muse-work/zk0-study001-twin-v2-20261122/controls_battery
+cd $HOME/muse-work/zk0-study001-twin-v2-20261122/controls_battery
 python3 - <<'PY'
 import battery, json
 units=[json.loads(l) for l in open('worklist.jsonl')]

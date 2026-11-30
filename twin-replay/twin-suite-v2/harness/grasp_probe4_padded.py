@@ -6,7 +6,7 @@ grasp-pose world frame -> offset x -0.010). Closes slowly to CLOSE_TO,
 lifts, holds >=2 s. Three descent heights via argv."""
 import os, sys
 os.environ.setdefault("MUJOCO_GL", "egl")
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/harness")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-v2-20261122/harness")
 import numpy as np, mujoco
 import sim_runner_padded as SR
 

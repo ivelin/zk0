@@ -42,7 +42,7 @@ for other verdicts, do not speculate about frames you cannot see.
 
 Judge exactly these 2 episodes. For each one, open the contact-sheet
 image with your image/file reading tool and judge from the sheet
-only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep859 — sheets/spa__ep859.png — task: "Adjust the bowl so that it contains two objects."
 - ep573 — gemini/sheets-heldout/block_stack__ep573.png — task: block_stack

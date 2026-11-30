@@ -45,7 +45,7 @@ Judge only from the sheets. Do not open any other file, do not look
 for other verdicts, do not speculate about frames you cannot see.
 
 
-Judge exactly these 25 episodes of the ArmnetBench held-out tasks (group: unclip). For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only, against that episode's own task string. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes of the ArmnetBench held-out tasks (group: unclip). For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only, against that episode's own task string. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep2474 — sheets/armnetbench-heldout__ep2474.jpg — task: "Remove the power cable from cable holder"
 - ep2475 — sheets/armnetbench-heldout__ep2475.jpg — task: "Remove the power cable from cable holder"

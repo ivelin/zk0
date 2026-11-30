@@ -10,10 +10,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import pandas as pd
 
-DS = Path("/home/openclaw/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101")
-EVAL = Path("/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122")
-OUT = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122/frames")
-FFMPEG = "/home/openclaw/muse-work/zk0-sim-v01-20261115/.venv/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-aarch64-v9.0.2"
+DS = Path("$HOME/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101")
+EVAL = Path("$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122")
+OUT = Path("$HOME/muse-work/zk0-study001-twin-20261122/frames")
+FFMPEG = "$HOME/muse-work/zk0-sim-v01-20261115/.venv/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-aarch64-v9.0.2"
 FPS = 20
 ep = pd.read_parquet(DS / "meta/episodes/chunk-000/file-000.parquet").set_index("episode_index")
 

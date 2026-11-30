@@ -52,7 +52,7 @@ for other verdicts, do not speculate about frames you cannot see.
 Judge exactly these 15 episodes. For each one, open the contact-sheet
 image with your image/file reading tool and judge from the sheet
 only, against that episode's task definition above. Working
-directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep11 — gemini/sheets-heldout/ring_insert__ep11.png — task: ring_insert
 - ep489 — gemini/sheets-heldout/block_stack__ep489.png — task: block_stack

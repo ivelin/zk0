@@ -3,7 +3,7 @@
 **Verifier:** independent subagent, separate context, raw artifacts only.
 **Builder's report:** `controls-battery-prep-v2.md` (same folder).
 **Governing:** pre-reg `twin-suite-v2-preregistration-20261122.md` §3.2–§3.4, §4, §6; union ruling in `verification-v2-solvability.md` §R5.
-**Artifacts:** DGX `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/` (`reference/results-env-frozen/`, `reference/results-env-rev21/`, `controls/controls-manifest.json`, guard rundirs `runs/solvability-env-frozen/`, `runs/solvability-env-rev21/`); verifier re-runs at DGX `/home/openclaw/muse-work/verify-controls-prep-20261123/` (rundir `runs/verify-controls-prep/`, guard exit_code 0).
+**Artifacts:** DGX `$HOME/muse-work/zk0-study001-twin-v2-20261122/` (`reference/results-env-frozen/`, `reference/results-env-rev21/`, `controls/controls-manifest.json`, guard rundirs `runs/solvability-env-frozen/`, `runs/solvability-env-rev21/`); verifier re-runs at DGX `$HOME/muse-work/verify-controls-prep-20261123/` (rundir `runs/verify-controls-prep/`, guard exit_code 0).
 **Date:** 2026-11-23.
 
 ## VERDICT: CERTIFIED
@@ -75,7 +75,7 @@ Nominal gate denominator (§2 of the pre-reg) is 96 (block 20, eye 20, ring 20, 
 
 ## 6. Scope discipline — CONFIRMED
 
-- **No v1.1 file modified:** the v1.1 workdir (`/home/openclaw/muse-work/zk0-study001-twin-20261122/`) contains **zero files with mtimes on 2026-11-23**; the envelope scene copies live in the v2 workdir's `scenes-v2/`, as reported.
+- **No v1.1 file modified:** the v1.1 workdir (`$HOME/muse-work/zk0-study001-twin-20261122/`) contains **zero files with mtimes on 2026-11-23**; the envelope scene copies live in the v2 workdir's `scenes-v2/`, as reported.
 - **No policy rollout ran in Part A:** after 03:30 CT on 2026-11-23 the only new files in the v2 workdir are the envelope batch records/logs, the two guard rundirs, the `scenes-v2/` copies, and `controls/controls-manifest.json` (04:35 CT). No rollout output, recording, or control-run directory exists; the manifest itself asserts no control run has been executed under it.
 
 ## Standing note (not a finding against Part A)

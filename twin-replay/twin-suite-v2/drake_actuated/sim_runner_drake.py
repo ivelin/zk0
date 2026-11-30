@@ -29,8 +29,8 @@ import numpy as np
 os.environ.setdefault("DK_CONTACT", "hydro")
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/drake")
-V1 = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-v2-20261122/drake")
+V1 = Path("$HOME/muse-work/zk0-study001-twin-20261122")
 sys.path.insert(0, str(V1 / "code"))
 import twin_params as P
 import actuated_port as AP
@@ -41,8 +41,8 @@ from pydrake.geometry import (RenderCameraCore, ColorRenderCamera, ClippingRange
 from pydrake.systems.sensors import CameraInfo  # this Drake build: sensors, not geometry
 from pydrake.math import RigidTransform, RotationMatrix
 
-FL_PY = "/home/openclaw/muse-work/zk0-study001-fl-20261121/venv/bin/python"
-POLICY_SERVICE = "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/harness/policy_service.py"
+FL_PY = "$HOME/muse-work/zk0-study001-fl-20261121/venv/bin/python"
+POLICY_SERVICE = "$HOME/muse-work/zk0-study001-twin-v2-20261122/harness/policy_service.py"
 RECORDS = P.RECORDS
 FPS = 20.0
 CHUNK = 50

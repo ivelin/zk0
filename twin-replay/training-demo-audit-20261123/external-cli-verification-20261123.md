@@ -13,16 +13,16 @@ this stage was run with it. The agy leg remains outstanding (§6).
 ## 1. Tool location
 
 - **Grok Build CLI — FOUND on the DGX Spark:**
-  `/home/openclaw/.local/bin/grok` → `/home/openclaw/.grok/bin/grok`,
+  `$HOME/.local/bin/grok` → `$HOME/.grok/bin/grok`,
   version `grok 1.0.88 (2fe3608f7398) [stable]`, exit code 0 on
   `--version` and on a headless single-turn smoke prompt (`READY`).
   The earlier search missed it because it did not cover the openclaw
   login user's `~/.local/bin` / `~/.grok` on the DGX.
 - **agy / Antigravity CLI — NOT FOUND on the DGX.** Wide net, all
   read-only: login-shell PATH of the openclaw user; `~/.local/bin`,
-  `~/bin`, `~/tools`, `~/fleet`, `/home/openclaw/fleet/bin`;
+  `~/bin`, `~/tools`, `~/fleet`, `$HOME/fleet/bin`;
   `/usr/local/bin`; `/opt`; `~/snap/bin`; linuxbrew bin
-  (`/home/linuxbrew/.linuxbrew/bin`); npm globals (`~/.npm-global`);
+  (`$HOME/.linuxbrew/bin`); npm globals (`~/.npm-global`);
   `find` over `/home`, `/usr/local`, `/opt` (maxdepth 5) for
   `agy` / `antigravity*` / `*antigrav*`; the other readable homes
   (zk0bot, username). Only unrelated hits: an openclaw extension
@@ -37,7 +37,7 @@ Blind, same evidence, same criteria as the audit. The Grok CLI was
 given, per episode, the audit's own contact sheet (front + top cameras,
 6 timepoints; the exact sheets preserved in
 `training-demo-audit-20261123/frames/`, copied to the DGX workdir
-`/home/openclaw/muse-work/zk0-extverify-20261123/`) and the audit's
+`$HOME/muse-work/zk0-extverify-20261123/`) and the audit's
 frozen judging brief (`JUDGING_BRIEF.md` — Study 001 frozen per-task
 completion criteria, 2026-11-20) with an episode list appended. The
 audit's verdicts were never present in the Grok workdir or prompts.
