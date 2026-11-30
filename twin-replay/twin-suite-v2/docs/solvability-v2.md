@@ -12,7 +12,7 @@ skill.
 - **Scope:** development subsets only (pre-reg Appendix A), nominal
   variant, 4 scenes per task × 5 tasks = 20 scenes. The full 96-scene
   validation runs later with the controls battery, controllers unchanged.
-- **Code:** DGX `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/reference/`
+- **Code:** DGX `$HOME/muse-work/zk0-study001-twin-v2-20261122/reference/`
   — `refcore.py` (md5 `96aa928072e5487b1fe1f077be293132`),
   `run_reference.py` (md5 `a9d29bdb8f07c8b55181d10295f6d457`),
   `batch_dev.sh`, probe scripts `probe1–36.py` (diagnostic evidence),
@@ -326,7 +326,7 @@ it cannot validate is excluded-and-logged the same way.
   (rundir `runs/solvability-batch1/`, logonly mode, CPU-only,
   `JOB_LOCK=0`). **Mirror: `JOB_GUARD_MIRROR_TARGET` was set** to the
   precedent off-box target
-  (`hatch@100.64.115.122:…/guard-mirror-solvability`); the guard log
+  (`<user>@<tailnet-ip>:…/guard-mirror-solvability`); the guard log
   records **MIRROR FAIL rc=255** on every attempt (ssh connection
   refused — the Muse VM exposes no sshd), so telemetry is on-box
   only in the rundir's `guard/` folder. **No no-mirror override flag
@@ -569,7 +569,7 @@ response to findings F1–F4 of `verification-v2-solvability.md`. No
 original text in §§1–11 has been edited, and §11 (Revision 2) is
 untouched. Each correction below was re-checked against the raw
 batch-1 records on the DGX
-(`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/reference/results/`)
+(`$HOME/muse-work/zk0-study001-twin-v2-20261122/reference/results/`)
 before writing. None of these corrections changes any verdict, any
 count, the validated denominators, or the ring_insert no-gate
 consequence; the exclusions themselves all stand.**

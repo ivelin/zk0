@@ -2,8 +2,8 @@ import numpy as np, json, glob, os
 from PIL import Image, ImageDraw
 from scipy import ndimage
 from matplotlib.path import Path
-FR="/home/openclaw/muse-work/zk0-study001-twin-20261122/frames"
-OUT="/home/openclaw/muse-work/zk0-study001-twin-20261122/scenes"
+FR="$HOME/muse-work/zk0-study001-twin-20261122/frames"
+OUT="$HOME/muse-work/zk0-study001-twin-20261122/scenes"
 OVL=OUT+"/overlays"; os.makedirs(OVL,exist_ok=True)
 CORNERS=np.array([[42,498],[858,508],[928,148],[338,64]],float)
 yy,xx=np.mgrid[0:576,0:1024]

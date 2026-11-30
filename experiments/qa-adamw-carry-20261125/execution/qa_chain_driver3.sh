@@ -17,12 +17,12 @@
 # failure aborts the chain loudly: chain_failed.json + nonzero exit, no
 # downstream arm starts. Launched via launch_dgx_job.sh only.
 set -uo pipefail
-W3=/home/openclaw/muse-work/zk0-qa-resume-20261126
-W1=/home/openclaw/muse-work/zk0-qa-relaunch-20261125
+W3=$HOME/muse-work/zk0-qa-resume-20261126
+W1=$HOME/muse-work/zk0-qa-relaunch-20261125
 R=$W1/repo
 SEG1=$R/outputs/2026-11-25_15-16-28
 CKPT11=$SEG1/models/checkpoint_round_11
-FLV=/home/openclaw/muse-work/zk0-study001-fl-20261121/venv/bin
+FLV=$HOME/muse-work/zk0-study001-fl-20261121/venv/bin
 LOG=$W3/logs/chain_log.txt
 mkdir -p "$W3/logs" "$W3/runs" "$W3/runs/fl"
 exec >> "$LOG" 2>&1
@@ -84,7 +84,7 @@ for i in 0 1 2 3 4; do
 done
 # Short RAY_TMPDIR (AF_UNIX 107-byte socket cap); symlinked into the run
 # home so logs stay on-disk + findable (SSOT S2.4.16).
-export RAY_TMPDIR=/home/openclaw/rt-qa3/fl
+export RAY_TMPDIR=$HOME/rt-qa3/fl
 mkdir -p "$RAY_TMPDIR"
 ln -sfn "$RAY_TMPDIR" "$W3/runs/fl/ray_tmp"
 if [ "${QA_CHAIN_FROM:-fl}" = "centralized" ]; then

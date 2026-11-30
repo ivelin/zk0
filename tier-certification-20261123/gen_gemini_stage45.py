@@ -12,7 +12,7 @@ import csv, os
 BASE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(BASE, "gemini-staging", "prompts")
 os.makedirs(OUT, exist_ok=True)
-WD = "/home/openclaw/muse-work/zk0-tier10h-cert-20261123"
+WD = "$HOME/muse-work/zk0-tier10h-cert-20261123"
 
 def brief(name):
     t = open(os.path.join(BASE, name)).read().rstrip()

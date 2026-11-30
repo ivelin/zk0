@@ -1,8 +1,8 @@
 #!/bin/bash
 set -u
-cd /home/openclaw/muse-work/zk0-study001-twin-v2-20261122/drake_actuated
-DK=/home/openclaw/muse-work/zk0-sim-eval2-20261115/drake/venv/bin/python3
-CKPT=/home/openclaw/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6
+cd $HOME/muse-work/zk0-study001-twin-v2-20261122/drake_actuated
+DK=$HOME/muse-work/zk0-sim-eval2-20261115/drake/venv/bin/python3
+CKPT=$HOME/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6
 echo "== RENDER PROOF (fixed camera + visuals, ep411 frame0 + frame130)"
 DK_CONTACT=hydro nice -n 19 $DK render_proof.py 2>&1 | tail -n 20
 echo "== RE-SMOKE base ep411 nominal (fixed renders, fresh out dir)"

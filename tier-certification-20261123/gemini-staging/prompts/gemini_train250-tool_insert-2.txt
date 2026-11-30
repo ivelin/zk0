@@ -53,7 +53,7 @@ Judge only from the sheet. Do not speculate about frames you cannot
 see. Do not consult any other file or verdict.
 
 
-Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep935 — gemini/sheets-train250/tool_insert__ep935.png — task: tool_insert
 - ep936 — gemini/sheets-train250/tool_insert__ep936.png — task: tool_insert

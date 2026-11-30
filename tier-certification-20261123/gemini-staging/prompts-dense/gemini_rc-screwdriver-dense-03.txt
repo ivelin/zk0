@@ -57,7 +57,7 @@ BINDING INPUT + STANDARD NOTES (supersede any sheet description above):
   final gripper state in your one-line evidence.
 
 
-Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep50 — gemini/sheets-dense/rc-screwdriver__ep50.png — task: "Take the black screwdriver out of the box and place it on the table."
 - ep51 — gemini/sheets-dense/rc-screwdriver__ep51.png — task: "Take the black screwdriver out of the box and place it on the table."

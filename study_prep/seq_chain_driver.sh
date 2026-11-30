@@ -5,14 +5,14 @@
 # launch_dgx_job.sh job_guard (mirror on) for the chain launch (D-11 run). Blocks are resumable:
 # re-running this script skips DONE blocks and resumes an interrupted
 # block from its latest complete checkpoint.
-W=/home/openclaw/muse-work/zk0-study001-20261119
+W=$HOME/muse-work/zk0-study001-20261119
 S=$W/run/scripts
 T=$W/run/train
-PYB=/home/openclaw/muse-work/zk0-bench-20261117/venv/bin/python
-PYN=/home/openclaw/muse-work/zk0-node-build-20261117/repo/node/runtime/venv/bin/python
-export HF_HOME=/home/openclaw/muse-work/zk0-bench-20261117/hf
-LOCK=/home/openclaw/fleet/bin/fleet-lock
-GUARD=/home/openclaw/muse-work/zk0-onarm-20261117/ft/scripts/job_guard.sh
+PYB=$HOME/muse-work/zk0-bench-20261117/venv/bin/python
+PYN=$HOME/muse-work/zk0-node-build-20261117/repo/node/runtime/venv/bin/python
+export HF_HOME=$HOME/muse-work/zk0-bench-20261117/hf
+LOCK=$HOME/fleet/bin/fleet-lock
+GUARD=$HOME/muse-work/zk0-onarm-20261117/ft/scripts/job_guard.sh
 mkdir -p $T
 log(){ echo "[seq $(date -u +%FT%TZ)] $*" >> $T/sequence.log; echo "[seq] $*"; }
 st(){ $PYB $S/seq_status.py "$1" "$2" $3 >> $T/sequence.log 2>&1; }

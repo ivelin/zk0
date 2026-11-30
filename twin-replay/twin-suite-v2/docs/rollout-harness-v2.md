@@ -3,7 +3,7 @@
 **Date:** 2026-11-22 · **Builder:** Muse subagent (Stage 1.4 part 1) ·
 **Governing docs:** twin-suite-v2-preregistration-20261122.md §4 (frozen,
 commit bb11d20), sim-gate-design-memo-20261122.md, builder1-v11-harness.md.
-**Code:** DGX `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/harness/`
+**Code:** DGX `$HOME/muse-work/zk0-study001-twin-v2-20261122/harness/`
 (`sim_runner.py`, `policy_service.py`, `run_smoke.sh`, grasp probes).
 No v1.1 file was modified (frozen, param_hash a4eb3f8c3611894d).
 

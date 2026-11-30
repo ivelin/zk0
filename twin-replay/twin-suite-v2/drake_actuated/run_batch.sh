@@ -1,9 +1,9 @@
 #!/bin/bash
 set -u
-cd /home/openclaw/muse-work/zk0-study001-twin-v2-20261122/drake_actuated
-DK=/home/openclaw/muse-work/zk0-sim-eval2-20261115/drake/venv/bin/python3
-MJ=/home/openclaw/muse-work/zk0-sim-v01-20261115/.venv/bin/python3
-CKPT=/home/openclaw/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6
+cd $HOME/muse-work/zk0-study001-twin-v2-20261122/drake_actuated
+DK=$HOME/muse-work/zk0-sim-eval2-20261115/drake/venv/bin/python3
+MJ=$HOME/muse-work/zk0-sim-v01-20261115/.venv/bin/python3
+CKPT=$HOME/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6
 echo "== DRAKE PROBES (hydro)"
 DK_CONTACT=hydro nice -n 19 $DK grasp_probes_drake.py results/probe_results_hydro.json 2>&1 | tail -n 12
 echo "== MUJOCO FINGERPAP PROBES (re-run, padded model, xoff -0.020)"

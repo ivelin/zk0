@@ -15,7 +15,7 @@ recommendations are made here; this is the fact base only.
 Dataset: `armnet/armnetbench_v01_lerobot_so101` at pinned revision
 `1db69c82b589c7172ee31a6b8f7ef58d1fc2c663` (Apache-2.0), LeRobot v3.0,
 20 fps; on-disk root on the DGX Spark:
-`/home/openclaw/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101`
+`$HOME/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101`
 (the root named in the study's own P0 manifest). Selection filter, as
 consumed by every Study 001 arm: `policy_type == "teleoperated"` AND
 task ∈ {block_stack, eye_drops_to_basket, ring_insert, tool_insert,
@@ -402,7 +402,7 @@ is reported, never silently skipped.
 performed 2026-11-23 ~14:31–14:40 CT: `PATH` (`which grok`, `which
 agy`), `~/.local/bin`, `/usr/local/bin`, `/opt/hatch/bin`, npm global
 packages, `~/.grok` / `~/.antigravity` directories, and home-directory
-scans (this VM: `/home/hatch` to depth 4; DGX: `/home/openclaw` to
+scans (this VM: `$HOME` to depth 4; DGX: `$HOME` to
 depth 3 plus `~/bin`) found no `grok`, `agy`, or `antigravity`
 executable on either machine. The stage was therefore **not run** —
 this section is the explicit report the rule requires. The sets the

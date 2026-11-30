@@ -8,7 +8,7 @@
 # telemetry mirrored). Run manifest:
 # ~/muse-work/zk0-study001-20261119/run/fl-substrate-20261121/run_manifest.json
 set -uo pipefail
-cd /home/openclaw/muse-work/zk0-study001-fl-20261121
-export JOB_GUARD_MIRROR_TARGET=/home/openclaw/muse-work/zk0-study001-20261119/run/fl-substrate-20261121/mirror
+cd $HOME/muse-work/zk0-study001-fl-20261121
+export JOB_GUARD_MIRROR_TARGET=$HOME/muse-work/zk0-study001-20261119/run/fl-substrate-20261121/mirror
 export JOB_GUARD_MIRROR_EVERY_SEC=60
-exec /home/openclaw/muse-work/tools/launch_dgx_job.sh /home/openclaw/muse-work/zk0-study001-20261119/run/fl-substrate-20261121/prod fl-study001-prod active -- /usr/bin/env PATH=/home/openclaw/muse-work/zk0-study001-fl-20261121/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin /home/openclaw/muse-work/zk0-study001-fl-20261121/venv/bin/flwr run . local-simulation-serialized-gpu --run-config "use-wandb=false"
+exec $HOME/muse-work/tools/launch_dgx_job.sh $HOME/muse-work/zk0-study001-20261119/run/fl-substrate-20261121/prod fl-study001-prod active -- /usr/bin/env PATH=$HOME/muse-work/zk0-study001-fl-20261121/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin $HOME/muse-work/zk0-study001-fl-20261121/venv/bin/flwr run . local-simulation-serialized-gpu --run-config "use-wandb=false"

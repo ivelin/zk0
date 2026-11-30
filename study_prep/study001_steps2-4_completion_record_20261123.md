@@ -11,7 +11,7 @@ internally verified (recomputed from the FINAL judgment files) but are NOT
 independently certified; independent verification is a separate step before
 the founder is quoted them as certified.
 
-DGX workdir: `W=/home/openclaw/muse-work/zk0-study001-20261119`
+DGX workdir: `W=$HOME/muse-work/zk0-study001-20261119`
 Eval dir: `E=$W/run/eval-traj-20261122`
 
 ## Step 2 — Sequential chain resumed and completed
@@ -57,7 +57,7 @@ Eval dir: `E=$W/run/eval-traj-20261122`
 
 ### Eval gate
 - `study_prep/eval_gate_check.py` (in the FL clone
-  `/home/openclaw/muse-work/zk0-study001-fl-20261121`) over the full
+  `$HOME/muse-work/zk0-study001-fl-20261121`) over the full
   14-checkpoint set (base, spec×5 full-FT, cexp, fl_r30_3cam, sequential,
   spec_exp×5) against the frozen split: **GATE VERDICT: PASS (49 PASS,
   0 DIFF-WAIVED, 0 DIFF-FAIL)**, exit 0. Report: `$E/eval_gate_report.json`.
@@ -137,7 +137,7 @@ spec_exp rows 40.74–58.23 · full-FT specialists 40.69–51.15 · base 99.99.
 
 ## Where every record lives
 
-- DGX eval dir: `/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/`
+- DGX eval dir: `$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/`
   — `records/` (1,400 `.npz` + 14 summaries), `judgments/` (1,400 FINAL
   JSONs), `judgments/review_step4/` (19 sheets, borderline_list.json,
   decisions.csv), `judgments/review/` (canonical 142-entry borderline list,

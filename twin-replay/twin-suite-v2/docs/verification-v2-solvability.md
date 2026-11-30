@@ -5,9 +5,9 @@
 **Governing:** `twin-suite-v2-preregistration-20261122.md` §A2.2 (in
 `../twin-suite-v2-preregistration-20261122.md` relative to the notes root:
 `~/workspace/research_notes/zk0-bench003-design-20261119/`).
-**Artifacts:** DGX `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/reference/`,
+**Artifacts:** DGX `$HOME/muse-work/zk0-study001-twin-v2-20261122/reference/`,
 batch rundir `../runs/solvability-batch1/`; verifier scratch copy + re-runs at
-DGX `/home/openclaw/muse-work/verify-solvability-20261123/` (rundir
+DGX `$HOME/muse-work/verify-solvability-20261123/` (rundir
 `runs/verify-batch1/`, guard exit_code 0).
 **Date:** 2026-11-23.
 
@@ -239,10 +239,10 @@ verification of §1–§10 and are unaltered).
 rev2.1 register (§11.5), the ring pendulum finding (§11.4.1), the
 tool ep683 regression (§11.4.2), guard discipline, and the register
 question under Amendment 2 §A2.2.
-**Artifacts:** DGX `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/reference/`
+**Artifacts:** DGX `$HOME/muse-work/zk0-study001-twin-v2-20261122/reference/`
 (`results/`, `results2-canonical/`, `results3-canonical/`; guard logs in
 `../runs/solvability-batch2/`, `../runs/solvability-batch3/`); verifier
-re-runs at DGX `/home/openclaw/muse-work/verify-rev21-20261123/`
+re-runs at DGX `$HOME/muse-work/verify-rev21-20261123/`
 (rundir `runs/verify-rev21/`, guard exit_code 0).
 **Date:** 2026-11-23.
 
@@ -468,7 +468,7 @@ Revision 2 verification, and are unaltered).
 (RF1/RF2 + register ruling) of `solvability-v2.md`, and the D2 erratum
 paragraph appended to `fingerpad-fix-v2.md`.
 **Artifacts:** local docs in this folder; DGX raw records at
-`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/reference/`
+`$HOME/muse-work/zk0-study001-twin-v2-20261122/reference/`
 (`results/`, `results2-canonical/`, `results3-canonical/`), read-only
 via `dgx.sh`.
 **Date:** 2026-11-23.

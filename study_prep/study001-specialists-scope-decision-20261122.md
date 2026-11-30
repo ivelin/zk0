@@ -26,7 +26,7 @@ the same fairness to the per-task specialist baselines.
 | Census (verified pre-launch, per task, CPU) | Trainable = certified subset exactly: **155 tensors / 99,880,992 params**; total 450,046,176. `SPECEXP_CENSUS_RESULT PASS` (`run/p1/specexp/census.log`, script `run/scripts/specexp_census.py`) |
 | Steps / batch | 3,000 steps each, batch 32, save-freq 375 |
 | Recipe | The study recipe via `study_cfg.build` (identical code path to C-exp): AdamW lr 1e-4, betas (0.9, 0.95), wd 1e-10, grad-clip 10, cosine decay, warmup 100, decay to 2.5e-6 at step 3,000, seed 1000, `push_to_hub=false`, video backend pyav, pooled-stats handling as in the study machinery |
-| Outputs | `$W/run/train/spec_exp_<task>/out/checkpoints/003000/pretrained_model` (W = `/home/openclaw/muse-work/zk0-study001-20261119`); done-markers `$W/run/train/spec_exp_<task>.done`; run manifests carry amendment tag `SPEC-EXP-20261122` |
+| Outputs | `$W/run/train/spec_exp_<task>/out/checkpoints/003000/pretrained_model` (W = `$HOME/muse-work/zk0-study001-20261119`); done-markers `$W/run/train/spec_exp_<task>.done`; run manifests carry amendment tag `SPEC-EXP-20261122` |
 | Expected duration | ~1.7 h per run at the expert-only rate → ~8.5 h for five |
 
 ## Code change
@@ -83,11 +83,11 @@ branch `study001/fl-substrate-20261121`.
 
 | Task | Final training loss | Wall time (s) | Checkpoint |
 |---|---|---|---|
-| block_stack | 0.100 | 6086.1 | /home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_exp_block_stack/out/checkpoints/003000/pretrained_model |
-| eye_drops_to_basket | 0.088 | 6066.1 | /home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_exp_eye_drops/out/checkpoints/003000/pretrained_model |
-| ring_insert | 0.077 | 6224.5 | /home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_exp_ring_insert/out/checkpoints/003000/pretrained_model |
-| tool_insert | 0.118 | 6092.8 | /home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_exp_tool_insert/out/checkpoints/003000/pretrained_model |
-| cable_clip | 0.142 | 6231.2 | /home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_exp_cable_clip/out/checkpoints/003000/pretrained_model |
+| block_stack | 0.100 | 6086.1 | $HOME/muse-work/zk0-study001-20261119/run/train/spec_exp_block_stack/out/checkpoints/003000/pretrained_model |
+| eye_drops_to_basket | 0.088 | 6066.1 | $HOME/muse-work/zk0-study001-20261119/run/train/spec_exp_eye_drops/out/checkpoints/003000/pretrained_model |
+| ring_insert | 0.077 | 6224.5 | $HOME/muse-work/zk0-study001-20261119/run/train/spec_exp_ring_insert/out/checkpoints/003000/pretrained_model |
+| tool_insert | 0.118 | 6092.8 | $HOME/muse-work/zk0-study001-20261119/run/train/spec_exp_tool_insert/out/checkpoints/003000/pretrained_model |
+| cable_clip | 0.142 | 6231.2 | $HOME/muse-work/zk0-study001-20261119/run/train/spec_exp_cable_clip/out/checkpoints/003000/pretrained_model |
 
 Final losses are the last loss logged per job in spec_exp_guard2/guard/command.out (no trainer_state.json is produced at the 003000 training_state path; training_state holds optimizer/scheduler/rng state only).
 

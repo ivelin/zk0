@@ -76,7 +76,7 @@ discrepancy is flagged in the final report.
 4. **Blind re-judging.** Seeded 20% sample (seed **20261123**), judged in
    separate contexts without the primary verdicts; agreement rate and
    named disagreements reported.
-5. **Grok leg.** Grok Build CLI (`/home/openclaw/.local/bin/grok` on the
+5. **Grok leg.** Grok Build CLI (`$HOME/.local/bin/grok` on the
    DGX, v1.0.88) blind pass over the full fresh set; per-episode
    comparison; contested episodes listed, never silently resolved.
 6. **Register + review pack.** `register.csv` carries every episode:

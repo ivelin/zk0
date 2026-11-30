@@ -9,7 +9,7 @@ import json, sys
 from pathlib import Path
 import numpy as np
 
-V1 = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
+V1 = Path("$HOME/muse-work/zk0-study001-twin-20261122")
 sys.path.insert(0, str(V1 / "code"))
 import replay as R
 

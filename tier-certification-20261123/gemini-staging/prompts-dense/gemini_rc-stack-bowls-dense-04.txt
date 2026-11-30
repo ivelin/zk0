@@ -57,7 +57,7 @@ BINDING INPUT + STANDARD NOTES (supersede any sheet description above):
   final gripper state in your one-line evidence.
 
 
-Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep75 — gemini/sheets-dense/rc-stack-bowls__ep75.png — task: "Pick up the white plastic bowl on the right and stack it on top of the white plastic bowl on the left."
 - ep76 — gemini/sheets-dense/rc-stack-bowls__ep76.png — task: "Pick up the white plastic bowl on the right and stack it on top of the white plastic bowl on the left."

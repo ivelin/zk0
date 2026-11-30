@@ -1,6 +1,6 @@
 {
  "label": "JUDGED completion (offline replay)",
- "generated_from": "/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/judgments",
+ "generated_from": "$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/judgments",
  "checkpoints": {
   "base": {
    "count": 100,

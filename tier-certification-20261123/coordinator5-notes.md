@@ -36,7 +36,7 @@ merging and building the review packs.")
   GROK_RC2_DONE absent. Register grok columns for all four sources
   are empty (not yet merged).
 - DOWNLOADS on the DGX (workdir
-  /home/openclaw/muse-work/zk0-tier10h-cert-20261123):
+  $HOME/muse-work/zk0-tier10h-cert-20261123):
   - rc-upright-bottle: 316 MB on disk, 12 .incomplete files, two hf
     processes alive (PIDs 57925/58012, started 19:12 CT) — one each
     from download.sh (guard rundir-download) and download-small.sh

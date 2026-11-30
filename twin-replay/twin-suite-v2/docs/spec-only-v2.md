@@ -1,7 +1,7 @@
 # Twin-Suite v2 — Stage 1 (Amendment 2 §A2.1): Spec-Only Scene Generator + Demonstration Set
 
 **Date:** 2026-11-22 · **Tier:** C (spec only) · **Workdir (DGX):**
-`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/spec_only/`
+`$HOME/muse-work/zk0-study001-twin-v2-20261122/spec_only/`
 **Governing text:** twin-suite v2 pre-registration, Amendment 2 §A2.1.
 **No v1.1 file was modified. No held-out episode pose, split entry, or
 recording-derived per-episode data was used anywhere in generation** —

@@ -825,7 +825,7 @@
   "manifest_version": "1.1",
   "tree_hash": "2affb7d06f20095adc24c43df3bfe951bafc3c1ba4e6f3f7943cd93fcb3ab9d2",
   "invocation": [
-    "/home/openclaw/muse-work/zk0-qa-relaunch-20261125/repo/study_prep/eval_gate_check.py",
+    "$HOME/muse-work/zk0-qa-relaunch-20261125/repo/study_prep/eval_gate_check.py",
     "--manifest",
     "qa_eval_manifest_90.json",
     "--split",
@@ -835,23 +835,23 @@
     "--waive",
     "eval.split.per_task_counts=W-cable-resplit-counts",
     "--ckpt",
-    "fl_qa_r30=/home/openclaw/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r30",
+    "fl_qa_r30=$HOME/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r30",
     "--ckpt",
-    "fl_qa_r20=/home/openclaw/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r20",
+    "fl_qa_r20=$HOME/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r20",
     "--ckpt",
-    "fl_qa_r10=/home/openclaw/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r10",
+    "fl_qa_r10=$HOME/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r10",
     "--ckpt",
-    "centralized_qa=/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/centralized/out/checkpoints/015000/pretrained_model",
+    "centralized_qa=$HOME/muse-work/zk0-qa-resume-20261126/runs/centralized/out/checkpoints/015000/pretrained_model",
     "--ckpt",
-    "spec_block_stack=/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_block_stack/out/checkpoints/003000/pretrained_model",
+    "spec_block_stack=$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_block_stack/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "spec_eye_drops_to_basket=/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_eye_drops_to_basket/out/checkpoints/003000/pretrained_model",
+    "spec_eye_drops_to_basket=$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_eye_drops_to_basket/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "spec_ring_insert=/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_ring_insert/out/checkpoints/003000/pretrained_model",
+    "spec_ring_insert=$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_ring_insert/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "spec_tool_insert=/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_tool_insert/out/checkpoints/003000/pretrained_model",
+    "spec_tool_insert=$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_tool_insert/out/checkpoints/003000/pretrained_model",
     "--ckpt",
-    "spec_cable_clip=/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_cable_clip/out/checkpoints/003000/pretrained_model"
+    "spec_cable_clip=$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_cable_clip/out/checkpoints/003000/pretrained_model"
   ],
   "overrides": [
     "--waive=eval.split.per_task_counts=W-cable-resplit-counts"
@@ -860,39 +860,39 @@
   "split_sha256": "0011150575e087f1b8e7262b76f3eea4b134a1d80bbf3982f3e03584bcdfabc8",
   "checkpoints": {
     "centralized_qa": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/centralized/out/checkpoints/015000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/runs/centralized/out/checkpoints/015000/pretrained_model",
       "config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d"
     },
     "fl_qa_r10": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r10",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r10",
       "config_sha256": "3fe43fdcdc757bacd1220e7e0385c63b208fc89f83fafea93eaac93c32eeabba"
     },
     "fl_qa_r20": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r20",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r20",
       "config_sha256": "3fe43fdcdc757bacd1220e7e0385c63b208fc89f83fafea93eaac93c32eeabba"
     },
     "fl_qa_r30": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r30",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/eval/packaged/fl_qa_r30",
       "config_sha256": "3fe43fdcdc757bacd1220e7e0385c63b208fc89f83fafea93eaac93c32eeabba"
     },
     "spec_block_stack": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_block_stack/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_block_stack/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     },
     "spec_cable_clip": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_cable_clip/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_cable_clip/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     },
     "spec_eye_drops_to_basket": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_eye_drops_to_basket/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_eye_drops_to_basket/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     },
     "spec_ring_insert": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_ring_insert/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_ring_insert/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     },
     "spec_tool_insert": {
-      "path": "/home/openclaw/muse-work/zk0-qa-resume-20261126/runs/specialist_tool_insert/out/checkpoints/003000/pretrained_model",
+      "path": "$HOME/muse-work/zk0-qa-resume-20261126/runs/specialist_tool_insert/out/checkpoints/003000/pretrained_model",
       "config_sha256": "530d6b42ff005654baaf8afa2d00334a0e171e69db5cf2d0ff8acc1be20e1c9b"
     }
   }
