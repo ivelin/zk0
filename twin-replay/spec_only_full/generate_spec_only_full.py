@@ -53,7 +53,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 V2 = HERE.parent
 # FULL-4: canonical arm include string (machine-independent output).
-CANONICAL_ARM = "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/scenes-v2/arm/so101_new_calib_padded.xml"
+CANONICAL_ARM = "$HOME/muse-work/zk0-study001-twin-v2-20261122/scenes-v2/arm/so101_new_calib_padded.xml"
 ARM_INCLUDE = os.environ.get("SPEC_ARM_INCLUDE", CANONICAL_ARM)
 SPECS = json.loads((HERE / "specs" / "specs.json").read_text())
 MASTER_SEED = SPECS["master_seed"]

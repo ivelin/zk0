@@ -37,7 +37,7 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-20261119/run/scripts")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-20261119/run/scripts")
 import study_cfg  # noqa: E402
 
 

@@ -66,7 +66,7 @@ Judge only from the sheets. Do not open any other file, do not look
 for other verdicts, do not speculate about frames you cannot see.
 
 
-Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep1151 — gemini/sheets-spa/spa__ep1151.png — task: "Pick up the crushed Pepsi can and place it in the bowl."
 - ep1152 — gemini/sheets-spa/spa__ep1152.png — task: "Move the crushed Pepsi can into the bowl."

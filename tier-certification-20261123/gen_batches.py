@@ -71,7 +71,7 @@ def main():
                      f"Judge exactly these {len(chunk)} episodes of {label} (group: {gname}). "
                      f"For each one, open the contact-sheet image with your image/file reading tool "
                      f"and judge from the sheet only, against that episode's own task string. "
-                     f"Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123", ""]
+                     f"Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123", ""]
             for r in chunk:
                 lines.append(f"- ep{r['episode_index']} — sheets/{a.sheet_prefix}__ep{r['episode_index']}.jpg — task: \"{r['task_string']}\"")
             lines += ["", f"Output ONLY the {len(chunk)} verdict lines in the format specified above, one per episode, in the order listed. No preamble, no summary, no other text."]

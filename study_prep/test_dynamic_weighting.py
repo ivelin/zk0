@@ -10,13 +10,13 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-20261119/run/scripts")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-20261119/run/scripts")
 
 import fl_driver
 from zk0_node.fl.common import arrays_hash
 from zk0_node.identity import NodeKey
 
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-fl-20261121")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-fl-20261121")
 from src.server.strategy import dynamic_weighted_average
 
 rng = np.random.default_rng(7)

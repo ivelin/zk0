@@ -133,7 +133,7 @@ if [ "$USE_DOCKER" = true ]; then
     DOCKER_CMD="$DOCKER_CMD -v $(pwd):/workspace"
     DOCKER_CMD="$DOCKER_CMD -v /tmp:/tmp"
     # Mount Hugging Face cache directory for model persistence
-    DOCKER_CMD="$DOCKER_CMD -v $HOME/.cache/huggingface:/home/user_zk0/.cache/huggingface"
+    DOCKER_CMD="$DOCKER_CMD -v $HOME/.cache/huggingface:$HOME/.cache/huggingface"
     DOCKER_CMD="$DOCKER_CMD -w /workspace"
     # Pass Ray environment variables to Docker container (must be set before ray.init())
     DOCKER_CMD="$DOCKER_CMD -e RAY_LOGGING_CONFIG_LOG_LEVEL=INFO"

@@ -57,13 +57,13 @@ import math, re, sys
 from pathlib import Path
 import numpy as np
 
-V1 = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
+V1 = Path("$HOME/muse-work/zk0-study001-twin-20261122")
 sys.path.insert(0, str(V1 / "code"))
 import twin_params as P
 import build_scenes as B
 
-URDF = "/home/openclaw/muse-work/zk0-sim-eval2-20261115/assets/SO101/so101_drake.urdf"
-ASSETS_OBJ = "/home/openclaw/muse-work/zk0-sim-eval2-20261115/assets/SO101/assets"
+URDF = "$HOME/muse-work/zk0-sim-eval2-20261115/assets/SO101/so101_drake.urdf"
+ASSETS_OBJ = "$HOME/muse-work/zk0-sim-eval2-20261115/assets/SO101/assets"
 JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
 
 from pydrake.geometry import (Box, Capsule, Cylinder, HalfSpace, ProximityProperties,

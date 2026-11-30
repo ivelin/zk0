@@ -85,4 +85,4 @@ Suite identity: **param_hash_v2 `311adc26fe06c3b5`** (`suite_manifest_v2.json`, 
 - No HF publication of anything v2 (certified-only rule).
 - No changes to any frozen standard, criterion, or threshold at any point — every failure above is reported against the standard as registered.
 
-*Evidence base: `twin-suite-v2-docs/` in this folder (23 documents: pre-registration verifications, per-component reports and verifications, solvability report + errata, controls prep/battery + verifications, suite manifest) and the DGX v2 workdir `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/`. Study-branch record: commit `d277750`.*
+*Evidence base: `twin-suite-v2-docs/` in this folder (23 documents: pre-registration verifications, per-component reports and verifications, solvability report + errata, controls prep/battery + verifications, suite manifest) and the DGX v2 workdir `$HOME/muse-work/zk0-study001-twin-v2-20261122/`. Study-branch record: commit `d277750`.*

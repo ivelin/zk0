@@ -1,6 +1,6 @@
 import numpy as np, mujoco, glob, os, json
-MODEL="/home/openclaw/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"
-REC="/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/records"
+MODEL="$HOME/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"
+REC="$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/records"
 m=mujoco.MjModel.from_xml_path(MODEL); d=mujoco.MjData(m)
 jn=["shoulder_pan","shoulder_lift","elbow_flex","wrist_flex","wrist_roll","gripper"]
 qadr=[m.joint(n).qposadr[0] for n in jn]
@@ -16,6 +16,6 @@ for f in sorted(glob.glob(REC+"/base__*.npz")):
         mujoco.mj_forward(m,d)
         row[tag]={"gripper_xyz":d.xpos[gid].tolist(),"wrist_xyz":d.xpos[wid].tolist(),"q_deg":gt[idx].tolist()}
     out[ep]=row
-json.dump(out,open("/home/openclaw/muse-work/zk0-study001-twin-20261122/scenes/fk_tiepoints.json","w"),indent=1)
+json.dump(out,open("$HOME/muse-work/zk0-study001-twin-20261122/scenes/fk_tiepoints.json","w"),indent=1)
 print("episodes",len(out))
 for k in list(out)[:3]: print(k,out[k]["first"]["gripper_xyz"],out[k]["final"]["gripper_xyz"])

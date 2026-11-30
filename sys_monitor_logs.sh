@@ -3,7 +3,7 @@
 # monitor_logs.sh - Script to monitor GPU and system metrics during zk0 training sessions
 # Logs nvidia-smi output to gpu_monitor.log and system sensors/temps to system_temps.log
 # Run this before starting a tiny training session to capture data for post-restart analysis
-# Files are appended to in the current directory (/home/ivelin/zk0) and survive restarts
+# Files are appended to in the current directory ($HOME/zk0) and survive restarts
 
 set -e  # Exit on any error
 

@@ -128,14 +128,14 @@ Consequences, stated plainly:
 ## 3. Controls manifest (pinned before any control run)
 
 Created on the DGX at
-`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/controls/controls-manifest.json`
+`$HOME/muse-work/zk0-study001-twin-v2-20261122/controls/controls-manifest.json`
 (schema `twin-suite-v2/stage1-controls-manifest/1`). Contents:
 
 | Control | Identity | Weights SHA-256 |
 |---|---|---|
-| **Base** | `lerobot/smolvla_base`, pinned revision **`5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6`** (full hash from the local HF snapshot record; local snapshot `/home/openclaw/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6`; the Study 001 init copy under `zk0-bench-20261117/hf/hub/…` is the same revision) | `model.safetensors`: **7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb** (hashed on the DGX 2026-11-23; equals the HF blob id). Config: `650584b56c104720f7a3c91d1ec6bec9e8de8ac11e60c92ba2fa82d93eda147d` |
-| **FL round-30** | `checkpoint_round_30_a5repair` at `/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30_a5repair` (3-camera A5-repaired package) | `model.safetensors`: **5b1cbf290b8b4beeeb9a77473f0d03c0e3ffce8c038b7aab56bc6795fc7a84b4** — **VERIFIED by hashing the actual file; identical to the pre-reg §6 pin.** Config: `4e91d29996fd38aad9b228f9ddeab6bf2bbf258ba66b63fae6441af3c97e7328` |
-| **C-exp** | `/home/openclaw/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model` — **step count 15,000**, expert-only (`train_expert_only: true` in the run manifest; `checkpoints/last` → `015000`) | `model.safetensors`: **8f6807ed65d997f2820ff68205431c60cf40d5b35f56da1127b8179f65d48379** (hashed on the DGX 2026-11-23). Config: `2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d` |
+| **Base** | `lerobot/smolvla_base`, pinned revision **`5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6`** (full hash from the local HF snapshot record; local snapshot `$HOME/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6`; the Study 001 init copy under `zk0-bench-20261117/hf/hub/…` is the same revision) | `model.safetensors`: **7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb** (hashed on the DGX 2026-11-23; equals the HF blob id). Config: `650584b56c104720f7a3c91d1ec6bec9e8de8ac11e60c92ba2fa82d93eda147d` |
+| **FL round-30** | `checkpoint_round_30_a5repair` at `$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30_a5repair` (3-camera A5-repaired package) | `model.safetensors`: **5b1cbf290b8b4beeeb9a77473f0d03c0e3ffce8c038b7aab56bc6795fc7a84b4** — **VERIFIED by hashing the actual file; identical to the pre-reg §6 pin.** Config: `4e91d29996fd38aad9b228f9ddeab6bf2bbf258ba66b63fae6441af3c97e7328` |
+| **C-exp** | `$HOME/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model` — **step count 15,000**, expert-only (`train_expert_only: true` in the run manifest; `checkpoints/last` → `015000`) | `model.safetensors`: **8f6807ed65d997f2820ff68205431c60cf40d5b35f56da1127b8179f65d48379** (hashed on the DGX 2026-11-23). Config: `2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d` |
 
 **C-exp identification is unambiguous** (no substitution was made):
 the Study 001 eval plan (`run/eval-traj-20261122/eval-plan.md`,

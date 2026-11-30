@@ -9,7 +9,7 @@ are INVALIDATED: excluded and flagged, per the task brief."""
 import json, math
 from pathlib import Path
 
-BAT = Path("/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/controls_battery")
+BAT = Path("$HOME/muse-work/zk0-study001-twin-v2-20261122/controls_battery")
 TASKS = ["block_stack", "eye_drops_to_basket", "tool_insert", "cable_clip", "ring_insert"]
 CKPTS = ["base", "fl_round_30_a5repair", "c_exp"]
 CORNERS = ["pose_+x", "pose_-x", "pose_+y", "pose_-y", "friction_low", "friction_high",

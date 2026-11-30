@@ -26,7 +26,7 @@ All grasp targeting is in the PINCH-CENTRE frame (refcore). Joint limits
 are the model's own; IK solutions outside them are rejected.
 """
 import sys, json, math
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/reference")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-v2-20261122/reference")
 import numpy as np
 from refcore2 import Ref, Rz, Ry, Rx, SR, B
 import twin_params as P

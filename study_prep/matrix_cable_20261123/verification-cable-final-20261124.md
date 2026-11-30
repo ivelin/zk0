@@ -1,10 +1,10 @@
 # Independent Verification — zk0 Study 001 Closed-Loop CABLE Matrix, Final Frozen State
 
 - Verifier: independent subagent, separate context (Muse). Builder/shepherd numbers not trusted; all counts recomputed from raw record JSONs with a verifier-written script (`/tmp/verify_cable.py` on the DGX, run 2026-11-24).
-- Scope: `cells.cable_clip` of `/home/openclaw/muse-work/zk0-study001-matrix-20261123/aggregate.json` (generated 2026-11-24T06:32:27-06:00; file mtime 2026-11-24 06:32:27 CT, verified).
+- Scope: `cells.cable_clip` of `$HOME/muse-work/zk0-study001-matrix-20261123/aggregate.json` (generated 2026-11-24T06:32:27-06:00; file mtime 2026-11-24 06:32:27 CT, verified).
 - Sources recomputed:
-  - phase6: `/home/openclaw/muse-work/zk0-study001-phase6-20261123/out/records/*.json`
-  - matrix: `/home/openclaw/muse-work/zk0-study001-matrix-20261123/cable/out/records/*.json`
+  - phase6: `$HOME/muse-work/zk0-study001-phase6-20261123/out/records/*.json`
+  - matrix: `$HOME/muse-work/zk0-study001-matrix-20261123/cable/out/records/*.json`
 - Grok was not used for anything (founder ruling 2026-11-23, trust suspended). No records were modified; no rollouts were run.
 - Counting rule applied independently (matching the frozen aggregator's stated rule, re-derived from the records): a record is *excluded* iff top-level `solver_failure` is true; `total` = non-excluded records; `pass` = non-excluded records with `sim_success` true.
 
@@ -67,7 +67,7 @@ Frozen v1.1 criterion (from the frozen scorer `replay.evaluate` in the twin suit
 
 Confirmed:
 - All **1,117 / 1,117** records in both sources carry `suite_version: "twin-suite-v1.1"` and `task: "cable_clip"` (full-set scan, no exceptions). Both sources cover the identical episode set (the same 20 held-out cable episodes: 1896, 1903, 1905, 1939, 1959, 1960, 1968, 1969, 2020, 2032, 2042, 2046, 2059, 2068, 2085, 2092, 2101, 2125, 2130, 2146).
-- Harness scene source: `phase6_worker.py` inserts `/home/openclaw/muse-work/zk0-study001-twin-20261122/code` on `sys.path`, imports `twin_params` / `build_scenes` / `replay` from the frozen suite, and loads scenes as `P.TWIN / "scenes" / cable_clip__ep{epi}_v{variant}.xml` where `P.TWIN = /home/openclaw/muse-work/zk0-study001-twin-20261122`. The matrix driver (`matrix_cable_driver.py`) invokes that same Phase 6 worker unchanged — one harness, one scene set, both sources.
+- Harness scene source: `phase6_worker.py` inserts `$HOME/muse-work/zk0-study001-twin-20261122/code` on `sys.path`, imports `twin_params` / `build_scenes` / `replay` from the frozen suite, and loads scenes as `P.TWIN / "scenes" / cable_clip__ep{epi}_v{variant}.xml` where `P.TWIN = $HOME/muse-work/zk0-study001-twin-20261122`. The matrix driver (`matrix_cable_driver.py`) invokes that same Phase 6 worker unchanged — one harness, one scene set, both sources.
 - Hash: I recomputed the suite's own `param_table_hash()` live against the current twin directory — it returns **`a4eb3f8c3611894d`**, identical to the frozen value. The same hash is stamped in `validation/validation_results_v11.json` (`suite_version: twin-suite-v1.1`, `param_hash: a4eb3f8c3611894d`) and in **120 / 120** cable scene XML headers under `scenes/cable_clip__ep*.xml`.
 
 Finding (minor, provenance only): the record JSONs themselves do **not** carry a `param_hash` field (full key scan of all 1,117 records: no such key). Per-record scene identity therefore rests on `suite_version` plus the harness/scene stamps above, not on a per-record hash. This does not affect any count, but a future harness revision should embed the hash per record.
@@ -96,7 +96,7 @@ Exactly **416** record files. Per-checkpoint recount matches the brief exactly:
 
 ## Item 7 — Gemini agy CLI availability on the DGX — REPORTED (present)
 
-- `which agy` (with `~/.local/bin` on PATH): `/home/openclaw/.local/bin/agy` (257,774,256 bytes, dated Nov 23 22:18).
+- `which agy` (with `~/.local/bin` on PATH): `$HOME/.local/bin/agy` (257,774,256 bytes, dated Nov 23 22:18).
 - Version (bounded check, `agy --version`): **1.5.16**.
 - No installs performed. agy was not otherwise used in this verification; the recount above is my own script's.
 

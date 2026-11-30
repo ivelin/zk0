@@ -7,12 +7,12 @@ from pathlib import Path
 import numpy as np
 import mujoco
 
-W = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
+W = Path("$HOME/muse-work/zk0-study001-twin-20261122")
 sys.path.insert(0, str(W / "code"))
 import build_scenes as B  # _affine_px, _det_px, correct_xy, EYE_CARTON_OFFSET, _parallax
 
-REC = Path("/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/records")
-MODEL = "/home/openclaw/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"
+REC = Path("$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/records")
+MODEL = "$HOME/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"
 SC = W / "scenes"
 JN = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
 

@@ -6,7 +6,7 @@ deliverable, NOT a certification by the verifier).
 **Governing:** `twin-suite-v2-preregistration-20261122.md` (FROZEN,
 incl. Amendments 1–2), especially §3.1–§3.4, §4, §5, §7, §8.
 **Inputs (raw only):** DGX
-`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/controls_battery/`
+`$HOME/muse-work/zk0-study001-twin-v2-20261122/controls_battery/`
 — `out/{L1,L2,L3}/{base,fl_round_30_a5repair,c_exp}/rollouts.jsonl` +
 `traj_*.npz`, `completion-manifest.json` (435/435, all guard exit
 codes 0), `worklist.jsonl` (the registered 435-unit matrix),

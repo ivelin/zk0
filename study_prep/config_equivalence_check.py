@@ -63,7 +63,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 DEFAULT_P0_MANIFEST = Path(
-    "/home/openclaw/muse-work/zk0-study001-20261119/manifest.json"
+    "$HOME/muse-work/zk0-study001-20261119/manifest.json"
 )
 DEFAULT_CHECKPOINT_CONFIG = (
     REPO

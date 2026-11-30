@@ -15,11 +15,11 @@ import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-fl-20261121")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-fl-20261121")
 
 PINNED_SNAPSHOT = "5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"
 PINNED_MODEL_SHA256 = "7cd549ac2351fb069c0ddb3c34ad2d09cfc92b56a15dccdfc2e41467aaca01eb"
-W = Path("/home/openclaw/muse-work/zk0-study001-20261119")
+W = Path("$HOME/muse-work/zk0-study001-20261119")
 
 # ---- Gate 1: snapshot resolution ----
 from huggingface_hub import snapshot_download

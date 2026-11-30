@@ -53,7 +53,7 @@ Judge only from the sheet. Do not speculate about frames you cannot
 see. Do not consult any other file or verdict.
 
 
-Judge exactly these 20 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 20 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep1896 — gemini/sheets-heldout/cable_clip__ep1896.png — task: cable_clip
 - ep1903 — gemini/sheets-heldout/cable_clip__ep1903.png — task: cable_clip

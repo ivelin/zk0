@@ -4,7 +4,7 @@ Date: 2026-11-24. Task: cable_clip. Criterion: PASS = at the end of the rollout 
 
 ## Worklist construction (seeded, reproducible)
 
-- Sources: Phase 6 records `/home/openclaw/muse-work/zk0-study001-phase6-20261123/out/records/` (416 files) + matrix records `/home/openclaw/muse-work/zk0-study001-matrix-20261123/cable/out/records/` (701 files) = 1,117 files.
+- Sources: Phase 6 records `$HOME/muse-work/zk0-study001-phase6-20261123/out/records/` (416 files) + matrix records `$HOME/muse-work/zk0-study001-matrix-20261123/cable/out/records/` (701 files) = 1,117 files.
 - Excluded: 1 solver-failure record (matrix, spec_eye_drops, ep1903 v1) → 1,116 counted records.
 - Mechanical PASS in counted set: 2. secondary_pass=true: 0.
 - Worklist = all 2 mechanical PASS + seeded 10% random sample of the 1,114 counted FAIL records (seed 20261122, stratified proportionally: matrix 700→70, phase6 414→41) = **113 items**.

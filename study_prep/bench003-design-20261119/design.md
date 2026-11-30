@@ -17,7 +17,7 @@ The FT re-run completed 2026-11-19 (both cells 10,000/10,000 steps, both
 post-run verify verdicts PASS — manifest integrity, 500/500 tensors load,
 forward pass finite, action shape [1, 50, 6]; zero crashes, zero resumes;
 one logged deviation A-8 in each manifest). Checkpoints and manifests:
-DGX `/home/openclaw/muse-work/zk0-onarm-20261117/ft/outputs/` (`ft_base`,
+DGX `$HOME/muse-work/zk0-onarm-20261117/ft/outputs/` (`ft_base`,
 `ft_zk0`; `logs/*_run_manifest.json`).
 
 | Policy | What it is | Final train loss |

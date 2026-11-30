@@ -11,7 +11,7 @@ after the previous attempt stopped at an execution-risk check. All figures are
 
 - The spec_exp completion commit `2043154` (six study_prep files) was rebased
   onto the gap-closure merge `a136886` in the clean worktree
-  `/home/openclaw/muse-work/zk0-step4-merge-20261123` (cherry-pick, no
+  `$HOME/muse-work/zk0-step4-merge-20261123` (cherry-pick, no
   conflicts) and pushed via DGX git: origin `study001/fl-substrate-20261121`
   `a136886..a6b323f`. New commit: **`a6b323f074637f1ca44676622ce8553833825e99`**
   (ls-remote verified).

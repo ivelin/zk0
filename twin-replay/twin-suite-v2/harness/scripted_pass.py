@@ -7,8 +7,8 @@ read-only import). No welds (asserted inactive by construction: scene
 welds ship active=false and nothing activates them)."""
 import os, sys, json
 os.environ.setdefault("MUJOCO_GL", "egl")
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/harness")
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-20261122/code")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-v2-20261122/harness")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-20261122/code")
 import numpy as np, mujoco
 import sim_runner_padded as SR
 import replay as v1replay

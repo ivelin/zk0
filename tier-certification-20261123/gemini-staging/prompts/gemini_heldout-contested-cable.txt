@@ -39,7 +39,7 @@ for other verdicts, do not speculate about frames you cannot see.
 
 Judge exactly these 5 episodes. For each one, open the contact-sheet
 image with your image/file reading tool and judge from the sheet
-only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep2020 — gemini/sheets-heldout/cable_clip__ep2020.png — task: "Push the Displayport cable into the cable holder on the white block"
 - ep2042 — gemini/sheets-heldout/cable_clip__ep2042.png — task: "Push the Displayport cable into the cable holder on the white block"

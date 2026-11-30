@@ -22,7 +22,7 @@ for task, idxs in tasks.items():
     lines = [brief, "", "",
              f"Judge exactly these {len(idxs)} episodes. For each one, open the contact-sheet "
              f"image with your image/file reading tool and judge from the sheet only. "
-             f"Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123", ""]
+             f"Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123", ""]
     for i in idxs:
         lines.append(f"- ep{i} — gemini/sheets-heldout/{task}__ep{i}.png — task: {task}")
     lines += ["", f"Output ONLY the {len(idxs)} verdict lines in the format specified above, one per episode, in the order listed. No preamble, no summary, no other text."]

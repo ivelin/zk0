@@ -4,7 +4,7 @@
 **Subject:** `controls-battery-v2.md` (builder's report) — 435 control
 rollouts (L1 300 / L2 120 / L3 15) on the three Part A manifest
 checkpoints, DGX workdir
-`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/controls_battery/`.
+`$HOME/muse-work/zk0-study001-twin-v2-20261122/controls_battery/`.
 **Method:** raw artifacts only — all 435 `rollouts.jsonl` records
 re-aggregated from scratch (independent Wilson/§5 implementation),
 checkpoint files re-hashed, harness code diffed against the certified
