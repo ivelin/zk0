@@ -22,7 +22,8 @@ def _tok() -> str:
 
 def test_cgnat_and_tsnet_and_home_and_token() -> None:
     assert "cgnat-ip" in ls.line_hits("host " + _ip())
-    assert "tsnet-host" in ls.line_hits("box." + "example.ts.net")
+    host = "box." + "ex" + "ample." + "ts" + ".net"
+    assert "tsnet-host" in ls.line_hits(host)
     assert "home-path" in ls.line_hits(_home())
     assert "home-path" not in ls.line_hits("/home/user/app")
     assert "home-path" not in ls.line_hits("/Users/runner/work")
