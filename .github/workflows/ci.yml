@@ -64,6 +64,7 @@ jobs:
         fi
         python3 -I "${ZK0_ROOT}/ci/test_self_check.py"
         python3 -I "${ZK0_ROOT}/ci/test_guard_audit.py"
+        python3 -I "${ZK0_ROOT}/ci/leak_scan.py"
 
   test:
     name: ${{ matrix.test-type }} UnitTests
