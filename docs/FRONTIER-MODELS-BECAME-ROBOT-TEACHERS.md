@@ -1,6 +1,6 @@
 ---
 title: "Frontier Models Became Robot Teachers"
-description: "I tested whether AI models can judge robot task videos, solve physics sims, and teleoperate an arm. Local models failed as judges. Two frontier models learned to judge; one learned to solve, and to teach the others."
+description: "I tested whether AI models can judge robot task videos, solve physics sims, and pilot a simulated arm. Local models failed as judges. Two frontier models learned to judge; one learned to solve, and to teach the others."
 permalink: /frontier-models-became-robot-teachers/
 og_image: /docs/images/ep453-f0393_frontcam.png
 ---

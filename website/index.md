@@ -27,7 +27,7 @@ permalink: /
 
 Currently focused on SmolVLA with SO-100 manipulation tasks, zk0 aspires to evolve with the latest open-source ML models and advanced humanoid embodiments as they become available, enabling broader decentralized robotics AI development.</p>
 
-<p>New: <a href="/frontier-models-became-robot-teachers/">Frontier Models Became Robot Teachers</a> — I tested whether AI models can judge robot task videos, solve physics sims, and teleoperate an arm. Local models failed as judges; two frontier models learned to judge, and one learned to solve — then started teaching the others.</p>
+<p>New: <a href="/frontier-models-became-robot-teachers/">Frontier Models Became Robot Teachers</a> — I tested whether AI models can judge robot task videos, solve physics sims, and pilot a simulated arm. Local models failed as judges; two frontier models learned to judge, and one learned to solve — then started teaching the others.</p>
 
 <p>Also: <a href="/the-week-our-training-box-died-three-times/">The Week Our Training Box Died Three Times</a> — three times in four days, our training machine froze dead; the full record of what killed it, how we found out, and what fixed it.</p>
 
@@ -36,6 +36,8 @@ Currently focused on SmolVLA with SO-100 manipulation tasks, zk0 aspires to evol
 <p>Also: <a href="/docs/DATA-BEATS-PARAMETERS.html">Data Beats Parameters: why we train a 450M model — and who we're recruiting</a> — the published evidence behind our data-first bet, and how to join as a data or compute contributor.</p>
 
 <p>Roadmap: <a href="/docs/ROADMAP.html">zk0 Roadmap: Pool Compute and Data for Physical AI</a> — the phased public roadmap (Prove It, Grow It, Sustain It, Open It Up): tangible wins first, and acceleration as traction earns it, with honest status on what is and is not yet measured. The detailed research behind it stays in private systems.</p>
+
+<p>Results: <a href="https://github.com/ivelin/zk0/blob/main/RESULTS.md">Verify it yourself (RESULTS.md)</a> — one row per published result, with pinned public evidence.</p>
 
 <div class="features">
   <div class="feature-card">
