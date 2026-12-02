@@ -1,0 +1,31 @@
+# Experiment PRIM-001 — Subtask Primitive Optimization
+
+**Branch:** `experiment/prim-001-20261202` (this branch is the experiment's public record home — every experiment gets a dedicated branch; the records live here. This branch is not a PR.)
+**Base:** `main` (see the branch's first commit for the exact base SHA).
+
+## The experiment
+
+PRIM-001 searches for the smallest set of task-agnostic subtask primitives — and the subgoal wording/packaging for each — that lets the existing checkpoints (centralized + federated) execute whole tasks reliably as chained single-subgoal runs under the plan–navigator–driver loop. The search runs on the checkpoints that already exist, before any training or architecture change is considered (founder directive, registered in `PREREGISTRATION.md`). Founder reliability bar (decision D1, provisional): **80% success on the full chained task**. The founder decision set D1–D8 was completed on 2026-12-02 and is registered as amendments in `PREREGISTRATION.md` and aligned notes in `DESIGN.md`.
+
+## Records in this folder
+
+- `PREREGISTRATION.md` — the pre-registration, including the founder decision set D1–D8 as dated amendments (the decisions of record)
+- `DESIGN.md` — the experiment design, aligned to the D1–D8 rulings
+- `EXPERT_VERIFICATION.md` — independent expert verification of the design (verdict: sound as revised, not as stated)
+- `P0-P2_SCOPING.md` — scoping of the precondition probes: P0 subgoal-addressability, P1 determinism/serving pin, P2 measured pilot (which derives the lockbox size, kill-criteria margins, and trial counts for founder ratification)
+- `P1_PIN_RECORD.md` — P1 pin `P1-PIN-20261202-01` (DGX seat, CPU serving): checkpoint/harness hashes, serving configuration, and the determinism demonstration result
+- `P1_PIN_RECORD_POPOS.md` — P1 pin extension for the popos! seat (CPU + GPU serving configurations), filed before the first popos! run
+- `P0_T1_RUN_RECORD.md` — the P0-T1 probe run record (DGX, throttled alongside live FL training)
+- `RECORD_SCHEMA_V1.md` — the record schema every run is filed under (complete-reproducibility + training-data-usability standards)
+- `runs/INDEX.jsonl`, `runs/*.case.json` — the per-run index and case records for the P0-T1 runs
+
+## Status (2026-12-02)
+
+- Decision set D1–D8: **complete** (all ruled 2026-12-02).
+- P0-T1: **executed** on the DGX seat — CKPT-B (centralized) × `eye.spec.spec00` × three subgoal strings, 4/4 runs complete (see `P0_T1_RUN_RECORD.md` and `runs/`).
+- P1 determinism demonstration on the DGX CPU-serving pin: **FAILED** — the identical seeded pair diverged from frame 0 and straddled the PASS end-state, so the pin stands as **pinned-but-nondeterministic** and no P0 verdict is issued from single runs under it. The P0-T1 measurements are provisional observations. (See `P1_PIN_RECORD.md` for the evidence and the filed follow-ups.)
+- Derived quantities (D4 lockbox size, D7 kill-criteria margins, D1 trial counts) are **not yet numbers**: they are derived from the P2 pilot and ratified by the founder at pre-registration finalization.
+
+## What is not in this folder
+
+The lane's internal progress log and internal placement/hand-off notes are not published: they contain personal-machine administration detail and internal board mechanics that are not part of the reproducibility package. Every claim a visitor needs to verify — the design, the decisions, the pins, the run records — is in the files above.

@@ -1,0 +1,84 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "p0t1_B_eye.spec.spec00_sg2",
+ "probe": "P0",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-01",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-P0",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "DGX spark-9045 / zk0-sim-seat-20261127"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/openclaw/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget for eye (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Grasp and lift the eye drops",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 213,
+   "outcome": "end-state recorded; panel judging not part of P0-T1 (telemetry read only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10215,
+    "carton_z_rest": 0.10209,
+    "carton_end": [
+     0.324,
+     0.00043,
+     0.10209
+    ],
+    "carton_xy_displacement_m": 0.07324843343034716,
+    "carton_xy_inside_basket_aabb_end": true,
+    "carton_contacts_end": [
+     "platform"
+    ],
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.0943,
+    "grip_closedness_end": 0.2672,
+    "gripper_joint_rad_end": 0.873711863234755
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in P0 isolated mode",
+   "subgoal_fed": "Grasp and lift the eye drops"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "fbb2aa4b1700444dad72b883b38efd7af8de22902c5077ea37693bb5bc279afc",
+  "replay_grid_mp4_sha256": "79f4b7812ed96f79d4495b69c78225b2f92691e99add50a810dd6b50107006d7",
+  "manifest_json_sha256": "7cd68390dccfbddc29765b9328440b5eb2792247d11716b42e797a1a67250597",
+  "dgx_run_dir": "/home/openclaw/muse-work/prim001-probes-20261202/runs/B_eye.spec.spec00_sg2"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "cpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": []
+}
