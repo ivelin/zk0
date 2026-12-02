@@ -26,6 +26,7 @@ Open-source federated learning platform for SmolVLA models on SO-100 datasets us
 | 💬 **Community** | [Discord](https://discord.gg/dhMnEne7RP) · [GitHub Discussions](https://github.com/ivelin/zk0/discussions) |
 | 🦾 **Node operators** | [Become a node operator](#node-operators) |
 | ✅ **Results (verify it yourself)** | [RESULTS.md](RESULTS.md) — one row per published result, with pinned evidence |
+| 🧪 **Experiment PRIM-001** | [Subtask Primitive Optimization — public records](https://github.com/ivelin/zk0/tree/731bf4013edd513d5f565d3fb1a7122559ac2822/experiments/prim-001-20261202) on branch `experiment/prim-001-20261202`: preregistration, design, founder decisions D1–D8, serving pins, run records · HF pointer: [zk0bot/prim-001-20261202](https://huggingface.co/datasets/zk0bot/prim-001-20261202) |
 | 🛠️ **For AI assistants** | [AGENTS.md](AGENTS.md) — the operating contract for assistants working on this repo |
 
 ## See it

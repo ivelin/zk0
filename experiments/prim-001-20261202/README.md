@@ -1,7 +1,8 @@
 # Experiment PRIM-001 — Subtask Primitive Optimization
 
 **Branch:** `experiment/prim-001-20261202` (this branch is the experiment's public record home — every experiment gets a dedicated branch; the records live here. This branch is not a PR.)
-**Base:** `main` (see the branch's first commit for the exact base SHA).
+**Base:** `main` @ `0a3ce1827a0b6a50ecb19b64bc61c307493032d3`.
+**HF pointer:** [zk0bot/prim-001-20261202](https://huggingface.co/datasets/zk0bot/prim-001-20261202) @ [`b5bab46d`](https://huggingface.co/datasets/zk0bot/prim-001-20261202/tree/b5bab46d8980d61dc5ba077713debcdae1c43ccd) — a link-only pointer card on Hugging Face; the records live only on this branch (one canonical public home per record).
 
 ## The experiment
 
