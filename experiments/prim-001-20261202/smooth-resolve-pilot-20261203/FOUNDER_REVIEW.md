@@ -1,0 +1,10 @@
+# Founder viewing — smooth re-solve pilot (2026-12-03)
+- eye.spec.spec00.texvar1 A (de-paused re-solve): FOUNDER PASS — "Very clean. No unnecessary motion." (2026-12-03 13:06 CT)
+- eye.spec.spec00.texvar1 B: FOUNDER PASS — "Smooth." (2026-12-03 13:07 CT)
+- eye.spec.spec00.texvar1 AD (A + terminal dwell): FOUNDER PASS — "Very smooth." Asked whether it is the same scene as the previous two — yes, all four eye variants are scene eye.spec.spec00. (2026-12-03 13:08 CT)
+- eye.spec.spec00.texvar1 BD (B + terminal dwell): FOUNDER PASS — "Smooth but looks the same as the previous ones." Founder noted he expected multiple different scenes; explained: pilot had 4 scenes, 10 certified packages = 5 completers x (plain + dwell). (2026-12-03 13:09 CT)
+- block.spec.spec03.texvar1 A (de-paused re-solve): FOUNDER PASS with note — "Smooth but still a long pause before the final stacking motion." Matches postmortem PM-1's corpus warning (spec03 A carries a long visible suspended hold the still-time metric does not register). (2026-12-03 13:11 CT)
+- block.spec.spec03.texvar1 B2 (hinted re-plan): FOUNDER PASS — "Smoother. Less pause before final stack." (contrasts with A on the same scene) (2026-12-03 13:12 CT)
+- block.spec.spec03.texvar1 AD (A + terminal dwell): FOUNDER PASS with note — "Hard to tell the difference. Still a small pause before final stack." (2026-12-03 13:12 CT)
+- cable.spec.spec19 A (de-paused re-solve): FOUNDER DISPUTE UPHELD — "I can see why this one is disputed. The jaws appear to still support the cable at the end instead of disengaging completely." (2026-12-03 13:14 CT) — conflicts with the panel's PASS under the founder's jaw-disengagement standard (no PASS unless jaws clearly disengage with a contact-free tail); logged as a founder-QC disputed certification for the pilot record.
+- cable.spec.spec19 AD (A + terminal dwell): FOUNDER — smooth, but post-completion defect observed: "after seating the cable and disengaging, the jaws lift up and accidentally catch the cable which may count as fail after complete." (2026-12-03 13:16 CT) — second cable package founder-disputed; both cable certifications now in question.

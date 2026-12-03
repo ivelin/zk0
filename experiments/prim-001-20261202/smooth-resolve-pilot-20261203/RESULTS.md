@@ -165,3 +165,7 @@ frame 441); the route note above applies verbatim.
 **Panel status:** the five D-variants are packaged in `panel-queue/`
 alongside their parents (10 packages total), all **QUEUED, none judged**.
 The dwell is the final 0.60 s of each D-variant's video.
+
+## Founder review (2026-12-03 13:06–13:16 CT) — full verdicts in `FOUNDER_REVIEW.md`
+
+The founder viewed all 10 packages (full multiview). Verdicts: eye A / B / AD / BD — PASS; block A / B2 / AD — PASS (A: long pause before the final stack; B2 smoother than A; AD: small pause remains); cable A — DISPUTED (jaws appear to still support the cable at the end instead of disengaging completely); cable AD — DISPUTED (smooth, but after seating and disengaging the jaws lift and catch the cable — possible fail-after-complete). Block B2D was not founder-reviewed in this session. Founder decision D-A (2026-12-03 ~13:22 CT): cable A and AD are re-issued as DISPUTED — the panel's 10/10 PASS stands as the panel's record, with 2 packages founder-disputed under the jaw-disengagement standard. Headline: 10/10 panel PASS, 2 founder-disputed.

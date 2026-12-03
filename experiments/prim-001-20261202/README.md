@@ -52,3 +52,11 @@ The lane's internal progress log and internal placement/hand-off notes are not p
 - `smooth-resolve-pilot-20261203/PILOT_DESIGN.md` — smooth re-solve pilot design (certified trajectory as solver hint; Pareto dominance over each scene own certified baseline; terminal dwell ruled: actively simulated settles only, 12 frames = 0.60 s derived from the pooled still-run median).
 - `smooth-resolve-pilot-20261203/RESULTS.md` — pilot results: 5 of 11 attempts completed + dominate on 3 of 4 scenes; 5 dwell variants all held; 10 packages queued for the two-judge sandboxed panel, none judged yet.
 - `smooth-resolve-pilot-20261203/runs/RUN_MANIFEST.md` — run manifest for the pilot batches.
+
+## Records update — 2026-12-03 15:43 CT pass
+
+- Smooth re-solve pilot panel: panel-results/LEG_A_VERDICTS.md + LEG_BPRIME_VERDICTS.md (10/10 PASS both legs) and panel-results/FOUNDER_REVIEW_20261203.md (cable A / cable AD re-issued DISPUTED by the founder); updated smooth-resolve-pilot-20261203/RESULTS.md + FOUNDER_REVIEW.md.
+- Postmortem panel: postmortem-panel-20261203/ (3 expert postmortems + RECONCILIATION.md).
+- Smoothing-skill review: smoothing-skill-review-20261203/EXPERT_1_CLAUDE.md (+ duration addendum), EXPERT_3_GROK.md (+ duration addendum). The agy expert files are held this pass (private machine paths), named in the staging manifest.
+- Founder-eye postmortem: founder-eye-postmortem-20261203/ (3 experts + RECONCILIATION.md).
+- Criteria measurement pass: criteria-measurement-pass-20261203/REPORT.md (+ PHASE1_INVENTORY.md, RUN_LOG.md) — candidates derived, no thresholds set.
