@@ -27,7 +27,7 @@ permalink: /
 
 Currently focused on SmolVLA with SO-100 manipulation tasks, zk0 aspires to evolve with the latest open-source ML models and advanced humanoid embodiments as they become available, enabling broader decentralized robotics AI development.</p>
 
-<p>New: <a href="/frontier-models-became-robot-teachers/">Frontier Models Became Robot Teachers</a> — I tested whether AI models can judge robot task videos, solve physics sims, and pilot a simulated arm. Local models failed as judges; two frontier models learned to judge, and one learned to solve — then started teaching the others.</p>
+<p>Updated Dec 3: <a href="/frontier-models-became-robot-teachers/">Frontier Models Became Robot Teachers</a> — the training update: the fifteen-configuration federated grid, the closed-loop completion test, the wording ladder, and the primitives program.</p>
 
 <p>Also: <a href="/the-week-our-training-box-died-three-times/">The Week Our Training Box Died Three Times</a> — three times in four days, our training machine froze dead; the full record of what killed it, how we found out, and what fixed it.</p>
 
