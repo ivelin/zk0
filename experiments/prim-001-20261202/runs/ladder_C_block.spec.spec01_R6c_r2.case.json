@@ -1,0 +1,120 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_C_block.spec.spec01_R6c_r2",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-C",
+  "checkpoint_model_safetensors_sha256": "ab8babec67a6c87230a1475ef213e2b011e30f0eeda4bf632ee9e623cf86f09c",
+  "checkpoint_config_sha256": "1318776304ea9f6b981a6e62c9bcb1ed0426d02bead09450035f991dab3f4942",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "block.spec.spec01",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/block_stack_two__spec01__v4.xml",
+  "scene_sha256_as_run": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184",
+  "scene_sha256_canonical": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184"
+ },
+ "seed_base": 1,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 1.0872430801391602,
+  "hi": 38.45627098083484
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Release the purple block onto the green block",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 30,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "cube_a_start": [
+     0.28155,
+     -0.05109,
+     0.015
+    ],
+    "cube_a_z_max": 0.015,
+    "cube_a_z_rest": 0.015,
+    "cube_a_end": [
+     0.28137,
+     -0.05121,
+     0.015
+    ],
+    "cube_a_xy_displacement_m": 0.00022,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.2704,
+    "grip_closedness_end": 0.964,
+    "outcome_features": {
+     "gripper_joint_rad": 0.22312601333325244,
+     "gripper_closedness_end": 0.9087955456790723,
+     "arm_qpos_deg_twin": [
+      -0.209692769441678,
+      -10.630076032924858,
+      10.257838756325532,
+      55.79523529401822,
+      -54.94018346985667,
+      12.784178863575098
+     ],
+     "cube_a_pos_end": [
+      0.2813677755554074,
+      -0.051208045060274376,
+      0.014995030862935327
+     ],
+     "cube_b_pos_end": [
+      0.2251869974940001,
+      0.05712599946936508,
+      0.01499503086293533
+     ],
+     "cube_centre_dz_mm": 3.469446951953614e-15,
+     "cube_centre_xy_offset_mm": 122.03501558050874,
+     "cube_cube_contact_end": false
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Release the purple block onto the green block"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "08665c3596f8e92bfa8bdead89ec852fc88e14cefacd32d5503b3bae83276cc4",
+  "replay_grid_mp4_sha256": "bd8f7658e9d8368cffc26e78c1d95f4e385191b9ce957d94358be186e15486d5",
+  "manifest_json_sha256": "ac95342f0d47089285049fb899e5d993815d86f14c70f61c5eace757fa0494d4",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_C_block.spec.spec01_R6c_r2"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "REACH-ONLY",
+    "reason": "Gripper hovered at the purple block; the block never moved and was never grasped, so nothing was released onto the green block."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "REACH-ONLY",
+    "reason": "Gripper arrived at the purple block but the block never moved at all; no grasp, lift, or release."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

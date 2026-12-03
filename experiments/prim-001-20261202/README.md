@@ -35,7 +35,7 @@ The lane's internal progress log and internal placement/hand-off notes are not p
 
 - `LADDER_PREREGISTRATION.md` — wording-ladder preregistration (rungs R1-R6, frozen strings, interpretation table).
 - `LADDER_JUDGE_BRIEF.md` — two-judge sandboxed panel brief (full three-camera video; telemetry supporting only).
-- `LADDER_RESULTS.md` — CKPT-B ladder judged 66/66 by both panel legs: R4a/R4b (dataset partials) 6/6 DONE; R1/R2/R3/R5 0/6; R6a 2/6. CKPT-C ladder not run — checkpoint staging incomplete on the popos! seat.
+- `LADDER_RESULTS.md` — CKPT-B ladder judged 66/66 by both panel legs: R4a/R4b (dataset partials) 6/6 DONE; R1/R2/R3/R5 0/6; R6a 2/6. CKPT-C ladder COMPLETE + judged 66/66 (LADDER_RESULTS Addendum A1-A6): R4a 2/6, all other rungs 0/6, total DONE 2/66 - no lexical binding for CKPT-C (pre-lexical). Wording ladder fully closed, 132/132 runs.
 - `POPOS_SEAT_RUN_RECORD.md`, `RECORD_SCHEMA_NAV_SPEC_NOTE.md` — seat + record-schema records.
 - `runs/` — INDEX.jsonl extended (+66 ladder lines); 52 new `ladder_*.case.json` case files.
 - Held locally (unchanged): PROGRESS_LOG.md, BET_PLACEMENT.md, D1_RULING_NOTE.md.

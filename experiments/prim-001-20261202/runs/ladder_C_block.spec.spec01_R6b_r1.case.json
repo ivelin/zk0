@@ -1,0 +1,120 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_C_block.spec.spec01_R6b_r1",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-C",
+  "checkpoint_model_safetensors_sha256": "ab8babec67a6c87230a1475ef213e2b011e30f0eeda4bf632ee9e623cf86f09c",
+  "checkpoint_config_sha256": "1318776304ea9f6b981a6e62c9bcb1ed0426d02bead09450035f991dab3f4942",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "block.spec.spec01",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/block_stack_two__spec01__v4.xml",
+  "scene_sha256_as_run": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184",
+  "scene_sha256_canonical": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184"
+ },
+ "seed_base": 1,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 1.0872430801391602,
+  "hi": 38.45627098083484
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Carry the purple block to the green block",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 20,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "cube_a_start": [
+     0.28155,
+     -0.05109,
+     0.015
+    ],
+    "cube_a_z_max": 0.01745,
+    "cube_a_z_rest": 0.015,
+    "cube_a_end": [
+     0.2743,
+     -0.05364,
+     0.015
+    ],
+    "cube_a_xy_displacement_m": 0.00769,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.3813,
+    "grip_closedness_end": 0.9993,
+    "outcome_features": {
+     "gripper_joint_rad": 0.11021650162313142,
+     "gripper_closedness_end": 0.9924322210199028,
+     "arm_qpos_deg_twin": [
+      17.895579376070405,
+      -7.61627854602655,
+      8.177232543286518,
+      53.89934995545094,
+      -33.09493308443037,
+      6.314940375702218
+     ],
+     "cube_a_pos_end": [
+      0.2743026367363278,
+      -0.053641282886304695,
+      0.014995030862935299
+     ],
+     "cube_b_pos_end": [
+      0.2251869974940632,
+      0.05712599946937949,
+      0.01499503086293533
+     ],
+     "cube_centre_dz_mm": 3.122502256758253e-14,
+     "cube_centre_xy_offset_mm": 121.16821719675563,
+     "cube_cube_contact_end": false
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Carry the purple block to the green block"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "760330fb1658655aaba3a9f22323cafafd2cb0e1bd7e51616f7c5d5fd35d691f",
+  "replay_grid_mp4_sha256": "420cd26a9c8e4bb07f622fae365111875de043bfdfc5eabed0a5beafa99c21fb",
+  "manifest_json_sha256": "f13a8709f66f8230e35d1a705935a4fc083021b724ea5842d75ebad2a65b2e88",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_C_block.spec.spec01_R6b_r1"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "GRASP-NO-LIFT",
+    "reason": "Jaws closed on the purple block late in the run and tipped it slightly, but it was never lifted, so no airborne carry to the green block occurred."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "REACH-ONLY",
+    "reason": "Gripper hovered over the purple block repeatedly but never grasped it; block moved <1 cm and was never held, so no carry to the green block."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

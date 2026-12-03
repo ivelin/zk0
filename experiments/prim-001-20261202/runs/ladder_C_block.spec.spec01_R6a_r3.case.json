@@ -1,0 +1,120 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_C_block.spec.spec01_R6a_r3",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-C",
+  "checkpoint_model_safetensors_sha256": "ab8babec67a6c87230a1475ef213e2b011e30f0eeda4bf632ee9e623cf86f09c",
+  "checkpoint_config_sha256": "1318776304ea9f6b981a6e62c9bcb1ed0426d02bead09450035f991dab3f4942",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "block.spec.spec01",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/block_stack_two__spec01__v4.xml",
+  "scene_sha256_as_run": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184",
+  "scene_sha256_canonical": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184"
+ },
+ "seed_base": 1,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 1.0872430801391602,
+  "hi": 38.45627098083484
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Grasp and lift the purple block",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 28,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "cube_a_start": [
+     0.28155,
+     -0.05109,
+     0.015
+    ],
+    "cube_a_z_max": 0.01868,
+    "cube_a_z_rest": 0.015,
+    "cube_a_end": [
+     0.20607,
+     -0.08677,
+     0.015
+    ],
+    "cube_a_xy_displacement_m": 0.08349,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.3672,
+    "grip_closedness_end": 0.9902,
+    "outcome_features": {
+     "gripper_joint_rad": 0.14526665494302543,
+     "gripper_closedness_end": 0.9664691444866479,
+     "arm_qpos_deg_twin": [
+      22.61394570371828,
+      -6.722851390109799,
+      15.90918129620769,
+      54.0715655738726,
+      -37.16467860905638,
+      8.323166232218595
+     ],
+     "cube_a_pos_end": [
+      0.2060692499853315,
+      -0.0867687084160118,
+      0.014995030862935308
+     ],
+     "cube_b_pos_end": [
+      0.22518699749408969,
+      0.057125999469284865,
+      0.01499503086293533
+     ],
+     "cube_centre_dz_mm": 2.2551405187698492e-14,
+     "cube_centre_xy_offset_mm": 145.1591375945844,
+     "cube_cube_contact_end": false
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Grasp and lift the purple block"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "0045a2b6d856f38b0341e8f3edf87b88fa916c0031a9482b0a971291affd4775",
+  "replay_grid_mp4_sha256": "6a8e027def267a38a0bab94f527430abf8d1ccac5dd4e3d9afd517fc56a7a383",
+  "manifest_json_sha256": "0344b538181d5374332b291d1c305a5f55c7080daac0a27d3bb802a1ba88276b",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_C_block.spec.spec01_R6a_r3"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Purple block pushed several cm across the table by one jaw; no grasp and no lift at any point."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Purple block was slid ~10 cm across the table toward the green block; no grasp, no lift."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

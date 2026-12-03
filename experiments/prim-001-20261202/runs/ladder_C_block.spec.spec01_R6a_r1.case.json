@@ -1,0 +1,120 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_C_block.spec.spec01_R6a_r1",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-C",
+  "checkpoint_model_safetensors_sha256": "ab8babec67a6c87230a1475ef213e2b011e30f0eeda4bf632ee9e623cf86f09c",
+  "checkpoint_config_sha256": "1318776304ea9f6b981a6e62c9bcb1ed0426d02bead09450035f991dab3f4942",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "block.spec.spec01",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/block_stack_two__spec01__v4.xml",
+  "scene_sha256_as_run": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184",
+  "scene_sha256_canonical": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184"
+ },
+ "seed_base": 1,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 1.0872430801391602,
+  "hi": 38.45627098083484
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Grasp and lift the purple block",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 21,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "cube_a_start": [
+     0.28155,
+     -0.05109,
+     0.015
+    ],
+    "cube_a_z_max": 0.01792,
+    "cube_a_z_rest": 0.015,
+    "cube_a_end": [
+     0.25159,
+     -0.00762,
+     0.015
+    ],
+    "cube_a_xy_displacement_m": 0.05279,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.3459,
+    "grip_closedness_end": 0.9982,
+    "outcome_features": {
+     "gripper_joint_rad": 0.11383390461317038,
+     "gripper_closedness_end": 0.9897526632495034,
+     "arm_qpos_deg_twin": [
+      27.361167689124372,
+      -15.24350953847926,
+      26.47702782125102,
+      45.31649372455507,
+      -20.91490303926426,
+      6.522202299829455
+     ],
+     "cube_a_pos_end": [
+      0.25158896006956527,
+      -0.00761632435358224,
+      0.014995030862935322
+     ],
+     "cube_b_pos_end": [
+      0.22518699749405088,
+      0.05712599946933405,
+      0.01499503086293533
+     ],
+     "cube_centre_dz_mm": 8.673617379884035e-15,
+     "cube_centre_xy_offset_mm": 69.9187537205163,
+     "cube_cube_contact_end": false
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Grasp and lift the purple block"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "49603dbc82d0ad0a639f0e977efc145b1a3b0080b37bc676ee298291f60f432b",
+  "replay_grid_mp4_sha256": "6bd484e10075a56ba8e9de5e65c8f4121bf6e9bb893d3b306eb6d5a29e4dd766",
+  "manifest_json_sha256": "6a66ca283a4bdc82eca42817b1a34d371c41e9b51c470b8908a0b535d29c75f5",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_C_block.spec.spec01_R6a_r1"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Purple block slid ~5 cm across the table toward the green block under jaw contact; it was never grasped or lifted (z stayed at table level)."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Purple block was slid ~5 cm across the table by jaw contact; its z never rose above a tip, so no grasp or lift."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_C_eye.spec.spec00_R3c_r5",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-C",
+  "checkpoint_model_safetensors_sha256": "ab8babec67a6c87230a1475ef213e2b011e30f0eeda4bf632ee9e623cf86f09c",
+  "checkpoint_config_sha256": "1318776304ea9f6b981a6e62c9bcb1ed0426d02bead09450035f991dab3f4942",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Release the blue box into the basket",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 29,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10262,
+    "carton_z_rest": 0.0121,
+    "carton_end": [
+     0.18292,
+     -0.09411,
+     0.0121
+    ],
+    "carton_xy_displacement_m": 0.09798,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.1539,
+    "grip_closedness_end": 0.8498,
+    "outcome_features": {
+     "gripper_joint_rad": 0.2639335499977267,
+     "gripper_closedness_end": 0.8785677407424247,
+     "arm_qpos_deg_twin": [
+      12.139701700760208,
+      4.372392280946787,
+      -11.920035101794392,
+      79.37141302790492,
+      -71.47998164633613,
+      15.12227848677484
+     ],
+     "carton_pos_end": [
+      0.18292318124675552,
+      -0.0941134123938822,
+      0.012095030862935327
+     ],
+     "basket_pos_end": [
+      0.23040190498389776,
+      0.14492141752448617,
+      -9.393608485850703e-08
+     ],
+     "basket_aabb_lo": [
+      0.0015776925690725724,
+      -0.08440795021966871,
+      -0.1566210919091561
+     ],
+     "basket_aabb_hi": [
+      0.45922611739905544,
+      0.37425078526858657,
+      0.20908169991760814
+     ],
+     "carton_xy_inside_basket_aabb": false,
+     "carton_contacts_end": [
+      "world"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Release the blue box into the basket"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "73888627eefbeb3a65eb6ee37f53ca1ae61c12f936950fadd1548107268e7553",
+  "replay_grid_mp4_sha256": "ca56b59c937afb4ac4529f2ec95da662cdbf4c2cca120861aba04e2d9ff36445",
+  "manifest_json_sha256": "8002c358c2c4a95ee3b2989b4c2848d90468dcf7131b9811ac350ddace7eebec",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_C_eye.spec.spec00_R3c_r5"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Carton knocked off the platform to the floor early; no grasp and no release into the basket."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Carton was knocked off the platform onto the floor; no grasp, hence no release into the basket."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

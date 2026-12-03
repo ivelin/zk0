@@ -1,0 +1,120 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_C_block.spec.spec01_R6c_r5",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-C",
+  "checkpoint_model_safetensors_sha256": "ab8babec67a6c87230a1475ef213e2b011e30f0eeda4bf632ee9e623cf86f09c",
+  "checkpoint_config_sha256": "1318776304ea9f6b981a6e62c9bcb1ed0426d02bead09450035f991dab3f4942",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "block.spec.spec01",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/block_stack_two__spec01__v4.xml",
+  "scene_sha256_as_run": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184",
+  "scene_sha256_canonical": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184"
+ },
+ "seed_base": 1,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 1.0872430801391602,
+  "hi": 38.45627098083484
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Release the purple block onto the green block",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 30,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "cube_a_start": [
+     0.28155,
+     -0.05109,
+     0.015
+    ],
+    "cube_a_z_max": 0.0151,
+    "cube_a_z_rest": 0.015,
+    "cube_a_end": [
+     0.28164,
+     -0.05116,
+     0.015
+    ],
+    "cube_a_xy_displacement_m": 0.00011,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.1851,
+    "grip_closedness_end": 0.9857,
+    "outcome_features": {
+     "gripper_joint_rad": 0.15913790740080025,
+     "gripper_closedness_end": 0.9561941426660738,
+     "arm_qpos_deg_twin": [
+      0.8329123706394368,
+      3.293713749489414,
+      -1.4097527951104747,
+      55.750157671505754,
+      -54.846831474613246,
+      9.117930454609562
+     ],
+     "cube_a_pos_end": [
+      0.2816409604388293,
+      -0.05115820608695002,
+      0.014995030862935334
+     ],
+     "cube_b_pos_end": [
+      0.22815104957554885,
+      0.060857637806085,
+      0.014995030862935337
+     ],
+     "cube_centre_dz_mm": 3.469446951953614e-15,
+     "cube_centre_xy_offset_mm": 124.13186475369844,
+     "cube_cube_contact_end": false
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Release the purple block onto the green block"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "4fd9174c8992f27ca386ac2d641ce7023351eedad53d74aefba9a31375a5ae52",
+  "replay_grid_mp4_sha256": "ee07315f7976773704c0b0a5ea820197710b43aa7a5a10abcf427cd2a44210ad",
+  "manifest_json_sha256": "3fc7f01021605d361c500441eb799071c1b888ed701f842a7c9bf090440d8531",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_C_block.spec.spec01_R6c_r5"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "REACH-ONLY",
+    "reason": "Gripper approached the blocks and hovered; the purple block never moved and was never held, so no release occurred."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "REACH-ONLY",
+    "reason": "Gripper approached the purple block, which never moved (zero displacement); no grasp or release (the green block shifted only slightly)."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

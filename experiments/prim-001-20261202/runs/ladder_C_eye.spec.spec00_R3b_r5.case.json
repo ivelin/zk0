@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_C_eye.spec.spec00_R3b_r5",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-C",
+  "checkpoint_model_safetensors_sha256": "ab8babec67a6c87230a1475ef213e2b011e30f0eeda4bf632ee9e623cf86f09c",
+  "checkpoint_config_sha256": "1318776304ea9f6b981a6e62c9bcb1ed0426d02bead09450035f991dab3f4942",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Carry the blue box to the basket",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 32,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10342,
+    "carton_z_rest": 0.0121,
+    "carton_end": [
+     0.20428,
+     0.00693,
+     0.0121
+    ],
+    "carton_xy_displacement_m": 0.06553,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.34,
+    "grip_closedness_end": 0.7903,
+    "outcome_features": {
+     "gripper_joint_rad": 0.33229922142582546,
+     "gripper_closedness_end": 0.8279265026475369,
+     "arm_qpos_deg_twin": [
+      30.136875713157078,
+      -12.198049311248239,
+      3.458742871980173,
+      75.39580248736674,
+      -40.004782339269205,
+      19.039342923183018
+     ],
+     "carton_pos_end": [
+      0.2042766909433422,
+      0.00693320496905924,
+      0.012095030862935324
+     ],
+     "basket_pos_end": [
+      0.22999999942307342,
+      0.14499999895200763,
+      -9.393608480756222e-08
+     ],
+     "basket_aabb_lo": [
+      0.0012087600719250663,
+      -0.08430631243935714,
+      -0.15662109190915605
+     ],
+     "basket_aabb_hi": [
+      0.4587912387745679,
+      0.37430631034331446,
+      0.2090816999176079
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "world"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Carry the blue box to the basket"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "67d91cade6530f7d2e82417aff459a2983978657fefb0e434594d4862e64693d",
+  "replay_grid_mp4_sha256": "0fd97b7e2c85ffebcc2fc74fbf4343f98bf18c99de56655e6f3144f637b8e84f",
+  "manifest_json_sha256": "633cebedbce995f2d20c98470316f151a31c090b6db0d0ab2ea51a92c475aa29",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_C_eye.spec.spec00_R3b_r5"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Carton pushed off the platform onto the floor; never held, so no carry to the basket."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Carton was pushed off the platform onto the floor; it travelled by falling/sliding, never held in the gripper."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}
