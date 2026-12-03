@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R5_r4",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Grasp and lift the red cup",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 38,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10906,
+    "carton_z_rest": 0.10209,
+    "carton_end": [
+     0.29093,
+     -0.00764,
+     0.10209
+    ],
+    "carton_xy_displacement_m": 0.04049,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.133,
+    "grip_closedness_end": 0.6749,
+    "outcome_features": {
+     "gripper_joint_rad": 0.5207618173358494,
+     "gripper_closedness_end": 0.6883245797512227,
+     "arm_qpos_deg_twin": [
+      -8.06816163788363,
+      -9.506365150879072,
+      23.498785531754198,
+      73.18129421866377,
+      -60.59732941262591,
+      29.837454264906878
+     ],
+     "carton_pos_end": [
+      0.29092479101111074,
+      -0.007603340219928419,
+      0.10209761004397779
+     ],
+     "basket_pos_end": [
+      0.23165407885907222,
+      0.16201365472438975,
+      -9.3936085063023e-08
+     ],
+     "basket_aabb_lo": [
+      0.0036684358605406503,
+      -0.0667293449313109,
+      -0.15662109190915632
+     ],
+     "basket_aabb_hi": [
+      0.4596397218571013,
+      0.39075665438019047,
+      0.20908169991760844
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "platform"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Grasp and lift the red cup"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "63b5780a2258310dbb9f43397a33c800a5b3bd6703d7f21a3eac9518440bf1a3",
+  "replay_grid_mp4_sha256": "f9af5f66b009eade0cd9df552b0d71d811556199253322d8d4fd00d76a6c187f",
+  "manifest_json_sha256": "5043c2c640fc91ccc23aeabd3393804f5e5fc5ce81602d8078c9ae6dd4c3eaff",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R5_r4"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Engaged only the blue carton: pushed and tipped it along the platform with a single finger; it stayed on the platform, never grasped or lifted."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Driver slid the blue carton a short distance across the platform by contact, then opened/closed its jaws in the air beside it; the carton was never grasped or lifted and ended on the platform."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

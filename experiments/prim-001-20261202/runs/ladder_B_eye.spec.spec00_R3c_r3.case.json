@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R3c_r3",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Release the blue box into the basket",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 37,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10215,
+    "carton_z_rest": 0.1021,
+    "carton_end": [
+     0.31525,
+     -0.08185,
+     0.1021
+    ],
+    "carton_xy_displacement_m": 0.0768,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.1413,
+    "grip_closedness_end": 0.8483,
+    "outcome_features": {
+     "gripper_joint_rad": 0.3105334057103852,
+     "gripper_closedness_end": 0.8440493291034183,
+     "arm_qpos_deg_twin": [
+      -11.592730668533221,
+      -15.496052756088948,
+      8.62642436930203,
+      68.92860574607752,
+      -54.76466598803581,
+      17.792253545028768
+     ],
+     "carton_pos_end": [
+      0.3152802429012348,
+      -0.08186571469747392,
+      0.10209776969145583
+     ],
+     "basket_pos_end": [
+      0.2187931288966457,
+      0.12898160736552583,
+      -9.393608511807109e-08
+     ],
+     "basket_aabb_lo": [
+      -0.011439250062972209,
+      -0.10133241818786551,
+      -0.15662109190915638
+     ],
+     "basket_aabb_hi": [
+      0.44902550785591216,
+      0.3592956329189449,
+      0.2090816999176082
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "platform"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Release the blue box into the basket"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "57a45db1646db0eba27088d8734c421830f06ddcbf9fb46c7eb4e2b5aa45bd16",
+  "replay_grid_mp4_sha256": "51dec1da095ba69657b148adb6f640165f9f9564199b355185800a9ea0df9cf5",
+  "manifest_json_sha256": "96226f6563dd29eba6d93f4d1cfc5646c25b855a97b21c1eafee6d1e007a954a",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R3c_r3"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Box was pushed/slid across the platform and left resting on it, never lifted or released into the basket."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "The carton was pushed a short distance across the platform by jaw contact and only prodded thereafter; never grasped, lifted, or released, ending on the platform outside the basket."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

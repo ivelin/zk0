@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R3a_r1",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Grasp and lift the blue box",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 37,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10285,
+    "carton_z_rest": 0.0144,
+    "carton_end": [
+     0.36386,
+     -0.05617,
+     0.0144
+    ],
+    "carton_xy_displacement_m": 0.10904,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.1764,
+    "grip_closedness_end": 0.3669,
+    "outcome_features": {
+     "gripper_joint_rad": 1.074766254778525,
+     "gripper_closedness_end": 0.2779509223862777,
+     "arm_qpos_deg_twin": [
+      5.743150501289296,
+      -24.215213453241205,
+      18.738945888871005,
+      70.4841520590183,
+      -85.44032736716964,
+      61.57957036189163
+     ],
+     "carton_pos_end": [
+      0.3638589177210731,
+      -0.05616695766597918,
+      0.014395030862935317
+     ],
+     "basket_pos_end": [
+      0.2305219073963907,
+      0.14559679795545113,
+      -9.393608391727846e-08
+     ],
+     "basket_aabb_lo": [
+      0.0017389902464650803,
+      -0.0837036941523993,
+      -0.15662109190915516
+     ],
+     "basket_aabb_hi": [
+      0.4593048245467713,
+      0.3748972900632249,
+      0.20908169991760903
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "world"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Grasp and lift the blue box"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "ce8514616b723140254fa928b647973247c2729bd96fdc616d6aa80275482989",
+  "replay_grid_mp4_sha256": "b3894d29a0445c5a3c62b4c5700398d8300c87597b6c60ac14258db6833069d3",
+  "manifest_json_sha256": "0c6f6210a4ae459cea3d7659fe45531727ce78c04a2601e898e8525141e0de80",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R3a_r1"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Gripper contact slid the blue box across the platform and off its edge to the floor; telemetry shows it never rose above its starting height and was never held airborne."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Gripper pressed on top of the carton and dragged it across the platform and off its edge to the floor; telemetry shows its height never rose above platform rest level, so it was never grasped or lifted clear."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

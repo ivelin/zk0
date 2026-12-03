@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R3a_r6",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Grasp and lift the blue box",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 34,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10482,
+    "carton_z_rest": 0.1021,
+    "carton_end": [
+     0.32078,
+     -0.05076,
+     0.1021
+    ],
+    "carton_xy_displacement_m": 0.06605,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.1887,
+    "grip_closedness_end": 0.2828,
+    "outcome_features": {
+     "gripper_joint_rad": 1.1743265976104795,
+     "gripper_closedness_end": 0.20420252028853367,
+     "arm_qpos_deg_twin": [
+      11.100332247638828,
+      -11.05402585221691,
+      16.065757077339132,
+      49.05049070851804,
+      -86.71036462982926,
+      67.28395781303819
+     ],
+     "carton_pos_end": [
+      0.32078353266045095,
+      -0.05076211522822,
+      0.10209884556485316
+     ],
+     "basket_pos_end": [
+      0.22999999942307342,
+      0.14499999895200763,
+      -9.393608480756222e-08
+     ],
+     "basket_aabb_lo": [
+      0.0012087600719250663,
+      -0.08430631243935714,
+      -0.15662109190915605
+     ],
+     "basket_aabb_hi": [
+      0.4587912387745679,
+      0.37430631034331446,
+      0.2090816999176079
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "platform"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Grasp and lift the blue box"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "7bde8c52f24ee80f321f6524e54cedc530a03be73e501991ec91c4c9d66754ab",
+  "replay_grid_mp4_sha256": "c1f15b3901c0199681480afe8a64af44934ac4b54cc5628a6a669ef9ddefded4",
+  "manifest_json_sha256": "ebc6b2d95cc116d661e176d787ac055e735ff69c9ea2c200d251915cdb59fa7c",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R3a_r6"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Repeated contact nudged the box sideways on the platform; telemetry shows its height stayed at its starting level throughout, with no grasp or lift."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "The gripper repeatedly contacted and nudged the carton, sliding it slowly across the platform, but never closed on and held it or raised it above its rest height."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

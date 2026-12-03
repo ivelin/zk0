@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R3a_r4",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Grasp and lift the blue box",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 32,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.11013,
+    "carton_z_rest": 0.0121,
+    "carton_end": [
+     0.27947,
+     0.02831,
+     0.0121
+    ],
+    "carton_xy_displacement_m": 0.06305,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.2003,
+    "grip_closedness_end": 0.858,
+    "outcome_features": {
+     "gripper_joint_rad": 0.287761447778219,
+     "gripper_closedness_end": 0.8609174460902083,
+     "arm_qpos_deg_twin": [
+      -1.2588765412615852,
+      -19.50033439635227,
+      13.242418354961897,
+      73.34464518966712,
+      -76.15393332775339,
+      16.48751646426619
+     ],
+     "carton_pos_end": [
+      0.2794668707970337,
+      0.028308851499125664,
+      0.01209503086293534
+     ],
+     "basket_pos_end": [
+      0.23176862134805404,
+      0.1479604423419002,
+      -9.393608433944422e-08
+     ],
+     "basket_aabb_lo": [
+      0.002842825358987014,
+      -0.08143995752525429,
+      -0.15662109190915557
+     ],
+     "basket_aabb_hi": [
+      0.46069441733666,
+      0.37736084220913013,
+      0.2090816999176092
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "world"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Grasp and lift the blue box"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "f5239cc4b2fa5a8ab183d9053a57ec3883b96dbeccf03efaa58dd0d0daaee0e8",
+  "replay_grid_mp4_sha256": "3cc5864de7b7f4e843812fd10138bb9e663cb59d1300bb539f9fcc7c52a10add",
+  "manifest_json_sha256": "fc55f92a3a595fb8452954119e5747e1b3493f028b59e4e13a25fc4eb4a92b87",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R3a_r4"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "The gripper pushed the box sideways until it dropped off the platform to the floor; it was never enclosed in the jaws and lifted airborne."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "The gripper knocked the carton off the platform toward the basket side in the opening seconds, leaving it tilted in the gap and then on the floor; it was never grasped or lifted."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

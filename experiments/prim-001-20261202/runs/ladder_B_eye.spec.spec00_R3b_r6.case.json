@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R3b_r6",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Carry the blue box to the basket",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 30,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.11321,
+    "carton_z_rest": 0.1044,
+    "carton_end": [
+     0.31577,
+     -0.01385,
+     0.1044
+    ],
+    "carton_xy_displacement_m": 0.06043,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.3069,
+    "grip_closedness_end": 0.4106,
+    "outcome_features": {
+     "gripper_joint_rad": 0.5619734566465755,
+     "gripper_closedness_end": 0.6577974395210552,
+     "arm_qpos_deg_twin": [
+      8.886966125902203,
+      -12.837962166349584,
+      7.670341675086776,
+      82.75181973515373,
+      -53.70764590273872,
+      32.19870726422692
+     ],
+     "carton_pos_end": [
+      0.3158383372082477,
+      -0.013794846522427205,
+      0.10438702936686238
+     ],
+     "basket_pos_end": [
+      0.23001813404089033,
+      0.14511843400406485,
+      -9.393608492561123e-08
+     ],
+     "basket_aabb_lo": [
+      0.001216028312821707,
+      -0.08419547568063214,
+      -0.15662109190915618
+     ],
+     "basket_aabb_hi": [
+      0.4588202397686046,
+      0.3744323436888216,
+      0.2090816999176083
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "platform"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Carry the blue box to the basket"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "0b4d92a5b37cc77c78366167399f1b3771ae8f9f44f24113a9f37f65672e3647",
+  "replay_grid_mp4_sha256": "599034b98250f92aa2014a36fc68ee0faf3cad2d0a379634c647dc9cbeba918a",
+  "manifest_json_sha256": "f52a9df42364668c11d098bc20fd375d9604186464eddaa9e670c7b4be63d993",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R3b_r6"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "A single finger drags and tips the carton up at the platform edge beside the basket, but it is never held between the jaws or lifted clear \u2014 it pivots on its edge and falls back onto the platform."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Box was pushed and tipped toward the basket rim while resting on the platform edge \u2014 the small height change is the tip, not a lift \u2014 and it settled back on the platform, never held or carried through the air."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

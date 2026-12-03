@@ -30,3 +30,12 @@ PRIM-001 searches for the smallest set of task-agnostic subtask primitives — a
 ## What is not in this folder
 
 The lane's internal progress log and internal placement/hand-off notes are not published: they contain personal-machine administration detail and internal board mechanics that are not part of the reproducibility package. Every claim a visitor needs to verify — the design, the decisions, the pins, the run records — is in the files above.
+
+## Update 2026-12-02 (evening) — wording ladder, CKPT-B complete
+
+- `LADDER_PREREGISTRATION.md` — wording-ladder preregistration (rungs R1-R6, frozen strings, interpretation table).
+- `LADDER_JUDGE_BRIEF.md` — two-judge sandboxed panel brief (full three-camera video; telemetry supporting only).
+- `LADDER_RESULTS.md` — CKPT-B ladder judged 66/66 by both panel legs: R4a/R4b (dataset partials) 6/6 DONE; R1/R2/R3/R5 0/6; R6a 2/6. CKPT-C ladder not run — checkpoint staging incomplete on the popos! seat.
+- `POPOS_SEAT_RUN_RECORD.md`, `RECORD_SCHEMA_NAV_SPEC_NOTE.md` — seat + record-schema records.
+- `runs/` — INDEX.jsonl extended (+66 ladder lines); 52 new `ladder_*.case.json` case files.
+- Held locally (unchanged): PROGRESS_LOG.md, BET_PLACEMENT.md, D1_RULING_NOTE.md.

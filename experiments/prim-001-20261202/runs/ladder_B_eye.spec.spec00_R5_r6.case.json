@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R5_r6",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Grasp and lift the red cup",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 44,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10876,
+    "carton_z_rest": 0.1044,
+    "carton_end": [
+     0.31145,
+     -0.06086,
+     0.1044
+    ],
+    "carton_xy_displacement_m": 0.06146,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.1356,
+    "grip_closedness_end": 0.8488,
+    "outcome_features": {
+     "gripper_joint_rad": 0.3170733782864898,
+     "gripper_closedness_end": 0.8392049049729705,
+     "arm_qpos_deg_twin": [
+      -2.0509148732583102,
+      -102.81875240014959,
+      80.90826744182154,
+      66.1736776451511,
+      -83.92732096903258,
+      18.16696637177086
+     ],
+     "carton_pos_end": [
+      0.3114540662883243,
+      -0.06085948831812062,
+      0.10439908667560102
+     ],
+     "basket_pos_end": [
+      0.18464542864699934,
+      0.11998310912526383,
+      0.03387082053356398
+     ],
+     "basket_aabb_lo": [
+      -0.04859194687871983,
+      -0.12763096507325794,
+      -0.12286046249910687
+     ],
+     "basket_aabb_hi": [
+      0.4054888845961678,
+      0.32159158696570467,
+      0.2726964578579487
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "platform"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Grasp and lift the red cup"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "5a5361440c815e1c7181d8519713a84a097c4dfa723f379f5c1cb63b96d8de62",
+  "replay_grid_mp4_sha256": "84f7d608717d8ee80027bc4bad771ac9b93349ef0d89f373aaec05723687d799",
+  "manifest_json_sha256": "72f3b486d5030ecb536b014e69e56b1bd928fa29a2c8e08a1925b330a5366294",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R5_r6"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Engaged the blue carton with finger pushes, sliding it on the platform without grasping or lifting it, and later also dragged and tipped the basket with the gripper."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Driver slid the blue carton across the platform by contact without grasping or lifting it (it stayed platform-supported throughout), and late in the run also knocked/displaced the basket."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

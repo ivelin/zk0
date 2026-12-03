@@ -1,0 +1,120 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_block.spec.spec01_R6b_r5",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "block.spec.spec01",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/block_stack_two__spec01__v4.xml",
+  "scene_sha256_as_run": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184",
+  "scene_sha256_canonical": "8d0f49d15f28c0c09973908a9d92295ec8ae0173d6d363d95f49b49d389ed184"
+ },
+ "seed_base": 1,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 1.0872430801391602,
+  "hi": 38.45627098083484
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Carry the purple block to the green block",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 31,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "cube_a_start": [
+     0.28155,
+     -0.05109,
+     0.015
+    ],
+    "cube_a_z_max": 0.01512,
+    "cube_a_z_rest": 0.015,
+    "cube_a_end": [
+     0.286,
+     -0.05622,
+     0.015
+    ],
+    "cube_a_xy_displacement_m": 0.00679,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.4042,
+    "grip_closedness_end": 0.9424,
+    "outcome_features": {
+     "gripper_joint_rad": 0.16155828958687315,
+     "gripper_closedness_end": 0.9544012669726866,
+     "arm_qpos_deg_twin": [
+      -1.4613446695171228,
+      -18.84034750589865,
+      42.801291287042474,
+      44.7784275082527,
+      -41.23278296908851,
+      9.256608138680187
+     ],
+     "cube_a_pos_end": [
+      0.2859951201898053,
+      -0.05621516603885051,
+      0.014995030862935363
+     ],
+     "cube_b_pos_end": [
+      0.2251869974940001,
+      0.05712599946936508,
+      0.01499503086293533
+     ],
+     "cube_centre_dz_mm": 3.2959746043559335e-14,
+     "cube_centre_xy_offset_mm": 128.62288903826106,
+     "cube_cube_contact_end": false
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Carry the purple block to the green block"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "d22ae2e4b435636d3a2b98bfe18e80175dfcf2c5d286ea174ddc752fb3f2ebb2",
+  "replay_grid_mp4_sha256": "6846b7bd976bb5fc79956bd6ff7048b5c21351306911f94b7af83178127b10e7",
+  "manifest_json_sha256": "ed139508a373b6a2d3f43ba827743962c568a013d6cdc111f58a0bbdb20281c4",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_block.spec.spec01_R6b_r5"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Hovering gripper brushes the purple block and slides it ~7 mm on the table (away from the green block); it is never grasped or lifted and ends ~129 mm from the green block."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "The finger pressing at the purple block's back edge slid it ~7 mm across the table (away from the green block) around 21 s; it was never grasped or lifted and ended ~129 mm from the green block."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

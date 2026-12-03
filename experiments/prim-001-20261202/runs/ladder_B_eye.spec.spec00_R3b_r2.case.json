@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R3b_r2",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Carry the blue box to the basket",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 25,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.10217,
+    "carton_z_rest": 0.1021,
+    "carton_end": [
+     0.29613,
+     -0.0597,
+     0.1021
+    ],
+    "carton_xy_displacement_m": 0.04795,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.3719,
+    "grip_closedness_end": 0.4033,
+    "outcome_features": {
+     "gripper_joint_rad": 1.220531006965149,
+     "gripper_closedness_end": 0.16997703187766744,
+     "arm_qpos_deg_twin": [
+      -16.716433620002668,
+      4.991868041657871,
+      0.16267654631631537,
+      76.72063307570542,
+      -58.08943226105235,
+      69.93127546395552
+     ],
+     "carton_pos_end": [
+      0.2961342140245294,
+      -0.059696924504148895,
+      0.10209912121919351
+     ],
+     "basket_pos_end": [
+      0.22590150845078244,
+      0.11510149450169745,
+      0.005236964876760603
+     ],
+     "basket_aabb_lo": [
+      -0.0052552723018703534,
+      -0.11660742765331249,
+      -0.1513849923359397
+     ],
+     "basket_aabb_hi": [
+      0.4537137778032239,
+      0.3429426176600066,
+      0.21704683160924454
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "platform"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Carry the blue box to the basket"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "ca2b8c0f167a2d201eba1549c22c94bf397a2227bcc9a2993776572c61c01799",
+  "replay_grid_mp4_sha256": "166e140286657b3ca8940db6570ad24cb888d4030acfb70dcf2023beeffbed32",
+  "manifest_json_sha256": "ffe5fe81d226eb56f3802ba6c9a29b7c6164781fd5251c768777ba4ae951b70b",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R3b_r2"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Carton is only finger-pushed along the platform and never grasped or lifted; the arm's late swing to the basket displaces the basket itself while the carton stays on the platform."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "Box was slid on the platform by jaw contact and never lifted (height constant in telemetry); it ended on the platform, and the arm's later basket contact only displaced the basket."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

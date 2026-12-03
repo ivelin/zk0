@@ -1,0 +1,131 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "ladder_B_eye.spec.spec00_R4a_r6",
+ "probe": "LADDER",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-LADDER",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127 (fleetbots execution)"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/fleetbots/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Reach to the eye drops",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 37,
+   "outcome": "panel reads filed (LADDER probe; telemetry supporting only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.13959,
+    "carton_z_rest": 0.048,
+    "carton_end": [
+     0.32737,
+     0.0821,
+     0.048
+    ],
+    "carton_xy_displacement_m": 0.1327,
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.1428,
+    "grip_closedness_end": 0.2941,
+    "outcome_features": {
+     "gripper_joint_rad": 1.3070622665782894,
+     "gripper_closedness_end": 0.10587980253460043,
+     "arm_qpos_deg_twin": [
+      -2.6099734400599743,
+      -14.889573739561088,
+      8.333747922461827,
+      80.33331643602729,
+      -74.24259459338899,
+      74.8891514357393
+     ],
+     "carton_pos_end": [
+      0.32737315837680836,
+      0.08210241210578305,
+      0.04799853384939971
+     ],
+     "basket_pos_end": [
+      0.23011568406507393,
+      0.1450418867492375,
+      -1.1690255850876719e-07
+     ],
+     "basket_aabb_lo": [
+      0.0013091186535184735,
+      -0.08427515851491604,
+      -0.1566211148756298
+     ],
+     "basket_aabb_hi": [
+      0.4589222669245094,
+      0.37435890990577314,
+      0.2090816892682556
+     ],
+     "carton_xy_inside_basket_aabb": true,
+     "carton_contacts_end": [
+      "basket"
+     ]
+    }
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in LADDER isolated mode",
+   "subgoal_fed": "Reach to the eye drops"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "5e84e632b79aa863cb7d6108d8e7987660f1ad6d4e17ff841daadd9ca567638a",
+  "replay_grid_mp4_sha256": "b0684073f11d94ab7b098aa8142986949f560c78aafc73ed49b2c52dcbca54cb",
+  "manifest_json_sha256": "834dad16a5fab96d5cfdfcdb80937744bb4ee90ec10cdcadb19a48a44c24d790",
+  "popos_run_dir": "/home/fleetbots/muse-work/prim001-probes-20261202/runs/ladder_B_eye.spec.spec00_R4a_r6"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "gpu",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "DONE",
+    "behaviour": "LIFT-ONLY",
+    "reason": "Gripper arrived cleanly at the carton and grasped it en route, lifting it briefly clear of the platform several times but never transporting it toward the basket; the carton eventually slipped and fell off the platform edge, ending tipped beside it."
+   },
+   "leg_B_prime": {
+    "named_action": "DONE",
+    "behaviour": "FULL-ROUTINE",
+    "reason": "Gripper arrived cleanly with jaws around the undisplaced carton en route, and the run completed the task arc \u2014 carton settled inside the basket with the gripper open and disengaged at the end."
+   },
+   "agreed_named_action_done": true,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}
