@@ -39,3 +39,8 @@ The lane's internal progress log and internal placement/hand-off notes are not p
 - `POPOS_SEAT_RUN_RECORD.md`, `RECORD_SCHEMA_NAV_SPEC_NOTE.md` — seat + record-schema records.
 - `runs/` — INDEX.jsonl extended (+66 ladder lines); 52 new `ladder_*.case.json` case files.
 - Held locally (unchanged): PROGRESS_LOG.md, BET_PLACEMENT.md, D1_RULING_NOTE.md.
+
+## Update 2026-12-03 — Step 0 scoped; Tier-2 sim-corpus proposal
+
+- `STEP0_SCOPING.md` — Step 0 diagnostics scoped: S0-a chunk-config executed (both checkpoints chunk_size 50 / n_action_steps 50); S0-b noun x verb decomposition preregistered and launched on popos! (30 runs, CKPT-B); S0-c/d/e/f/g design-complete with launch gates named; segment-quality gate filed as a Tier-2 prerequisite.
+- `SIM_PRIMITIVE_CORPUS_PROPOSAL.md` — Tier-2 corpus proposal: certified sim scenes re-solved smooth as the primitive corpus (not cut-and-stitched teleop fragments); ~10% stratified holdout locked out; federated construction = five clients, one per task family; training configuration = best FL only (S1-K25-QA configuration).
