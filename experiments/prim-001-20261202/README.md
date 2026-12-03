@@ -44,3 +44,11 @@ The lane's internal progress log and internal placement/hand-off notes are not p
 
 - `STEP0_SCOPING.md` — Step 0 diagnostics scoped: S0-a chunk-config executed (both checkpoints chunk_size 50 / n_action_steps 50); S0-b noun x verb decomposition preregistered and launched on popos! (30 runs, CKPT-B); S0-c/d/e/f/g design-complete with launch gates named; segment-quality gate filed as a Tier-2 prerequisite.
 - `SIM_PRIMITIVE_CORPUS_PROPOSAL.md` — Tier-2 corpus proposal: certified sim scenes re-solved smooth as the primitive corpus (not cut-and-stitched teleop fragments); ~10% stratified holdout locked out; federated construction = five clients, one per task family; training configuration = best FL only (S1-K25-QA configuration).
+
+## Update 2026-12-03 — slicing pilot, composition-smoothing review, smooth re-solve pilot
+
+- `slicing-pilot-20261203/INDEX.md`, `slicing-pilot-20261203/VERIFICATION.md` — slicing pilot index + independent verification (10 certified solutions drawn, one twin + one spec per family; SELECTION.md held locally this pass — it carries local private paths).
+- `composition-smoothing-review-20261203/` — four-expert review of the composition-smoothing proposal (all four rejected the stage as drawn): `EXPERT_A_ROBOTICS.md`, `EXPERT_D_GROK_REDTEAM.md`, `GROK_BRIEF.md` (EXPERT_C_AGY_SIM2REAL.md held locally this pass — it carries a private machine path).
+- `smooth-resolve-pilot-20261203/PILOT_DESIGN.md` — smooth re-solve pilot design (certified trajectory as solver hint; Pareto dominance over each scene own certified baseline; terminal dwell ruled: actively simulated settles only, 12 frames = 0.60 s derived from the pooled still-run median).
+- `smooth-resolve-pilot-20261203/RESULTS.md` — pilot results: 5 of 11 attempts completed + dominate on 3 of 4 scenes; 5 dwell variants all held; 10 packages queued for the two-judge sandboxed panel, none judged yet.
+- `smooth-resolve-pilot-20261203/runs/RUN_MANIFEST.md` — run manifest for the pilot batches.
