@@ -1,13 +1,17 @@
 ---
 title: "Frontier Models Became Robot Teachers"
-description: "I tested whether AI models can judge robot task videos, solve physics sims, and pilot a simulated arm. Local models failed as judges. Two frontier models learned to judge; one learned to solve, and to teach the others."
+description: "I tested whether AI models can judge robot task videos, solve physics sims, and teleoperate an arm. Local models failed as judges. Two frontier models learned to judge; one learned to solve, and to teach the others."
 permalink: /frontier-models-became-robot-teachers/
-og_image: /docs/images/ep453-f0393_frontcam.png
+og_image: /docs/images/hero-one-shared-brain.png
 ---
+
+
 
 # Frontier Models Became Robot Teachers
 
 ## What I learned judging, solving, and teaching a robot arm with AI models
+
+![Illustration, blueprint style: three SO-101 robot arms on separate workbenches, each contributing model updates to one shared brain drawn above them. A rendered illustration, not a photograph.](/docs/images/hero-one-shared-brain.png)
 
 A year ago, frontier models were useless to me for physical robotics.
 
@@ -16,6 +20,8 @@ They could talk about robots. They could not look at a robot.
 That changed in stages. I measured each stage myself, on my own project, with my own data. Some models failed in ways that cost me weeks. A few crossed lines I did not expect them to cross this year.
 
 This is the record, stage by stage: judging, solving, and teaching.
+
+The first version of this article ended on November 27, and it deliberately left one stage out: training. Federated learning is the claim my whole project stands on, and I do not print claims I cannot show. On November 27 the first training experiment built entirely on certified data finished training, and by the next morning its evaluation had run — the numbers are in, including the ones I would rather not print. So this version adds the fourth stage, extends the chronology, corrects one thing the first version got wrong, and replaces one claim it deliberately left open. Everything new is dated. Everything corrected is flagged where it stands. The December 3 update adds what stage four set in motion: the fifteen-cell federated grid and the configuration it selected, a closed-loop completion test that refused to agree with the trajectory metric, a wording ladder that found the real defect in my training labels, and the program those three results now dictate.
 
 My project is zk0. Many robot arms, one shared brain. People train a shared model on their own machines, on their own recordings, and only the learning moves — the data stays home. I run most of the experimentation pipeline with an AI agent, Muse, under my guidance. That fact matters for this story, because the agent is also one of the models I ended up testing hardest.
 
@@ -211,7 +217,29 @@ The stages above read clean. The discovery did not happen clean. Here is the act
 
 **November 27, session 6 — the payoff.** Neon High re-solves ep411 on the repaired scene, attempt 1, 30 minutes. Its session-3 strategy — a scoop that relied on the soft surface's slide and tip — is void on the hard surface, so it uses rigid repositioning and the alongside-fingertips grasp the real recording itself uses. Enforced replay is clean, seat-to-official deviation 0.0 mm, and both judges, on the full parity package, pass it. I watch the video myself and accept it. **Watch the before and after:** the [superseded session-3 replay](https://huggingface.co/datasets/zk0bot/sim-scene-solutions/resolve/main/certified/ep411/agy3_total_solution_replay.mp4) against the [current certified session-6 replay](https://huggingface.co/datasets/zk0bot/sim-scene-solutions/resolve/main/certified/ep411/agy6_total_solution_replay.mp4).
 
-**Where the count stands.** Three of 93 scenes hold certified solutions. ep411 is clean on both axes — trajectory and scene fidelity. ep453 and ep489 stand on the trajectory axis and remain provisional on fidelity: their scenes failed certification (ep489's also spawns its cubes 18–23 cm off the recorded poses), and their repairs are in the queue behind the measured-parameter store now being built from the recordings. I would rather publish that sentence than a bigger number.
+**Where the count stands.** Three of 93 scenes hold certified solutions. ep411 is clean on both axes — trajectory and scene fidelity. ep453 and ep489 stand on the trajectory axis and remain provisional on fidelity: their repaired scenes have since passed the first judge leg each (ep489's on November 27, ep453's repaired v2 the same night), and the second leg is still owed on both. One correction to the first version of this article: it said ep489's scene spawns its cubes 18–23 cm off the recorded poses. The fidelity panel refuted that — the supposed pose error was an artifact of two coordinate-frame conventions in my own tooling, and the judge reproduced the true residuals at 0.026 and 0.016 mm. The error was mine, it is corrected here, and the correction is on the panel record. I would rather publish that sentence than a bigger number.
+
+**Why the replay gate is not just my obsession.** In November the Embodied First Exam team published the field's version of the same lesson. In their Embodied Olympics suites, agents could update their own programs mid-match and claim the update helped. The team checked the claims the only honest way — by replaying them. The replays confirmed the improvement in only 35 of 305 cases. Claimed success and replayed success are different quantities, in my lab and in everyone's. That gap is the entire reason my certification pipeline replays everything and believes nothing else.
+
+*Source: Wang et al., "Embodied First Exam," arXiv:2611.12177 (submitted 2026-11-09); Embodied Olympics analysis, embodied-first-exam.ai (2026).*
+
+**November 27, evening into night — the fidelity harvest.** The repair panels work through the evening and into the night, and the pattern is worse than one bad scene. Every scene's contact layer was assumed, not measured — but the failures are specific, and each one teaches something. The tool tray in one twin was rebuilt with its axes transposed. A ring board's pocket lattice turned out to be per-episode: a builder carried one episode's board geometry into another episode's twin, and the ring ejected under a fifth of a newton. A gripper measurement the whole stack relied on — the pinch-stall corroboration — turned out to be an artifact of where the probe touched; at the real grasp point the compiled stall is 15.0–18.6 percent against 6.276 percent recorded, which makes every stall corroboration built on it suspect, stack-wide. *Decision: metrology is derived per episode, from that episode's own recording, with the derivation filed — never carried across episodes, never assumed. Corroborations built on the bad gripper measurement are withdrawn until the channel is recalibrated.*
+
+**November 27, 19:44 — I park the pretty pictures.** A research leg reports on Gaussian splats — photorealistic scene rendering — as a way to make sims look real. The rendering is not the problem; the capture is. Community datasets are fixed-camera episodes with no 360-degree views to build splats from, and the published ablation is damning in a subtler way: policies trained on splat-rendered scenes reached the real robot at 21 percent without classic image augmentation and 86.25 percent with it — the rendering was never the deciding variable, and neither number is the realism I need. I need closer to 99 percent, not a fifth. *Decision: splats are parked. The pipeline stays physics-true reconstruction in MuJoCo, with variation added only inside the envelope the real recordings actually show — and the splat question gets re-checked once a month, on evidence, not enthusiasm.*
+
+**November 27, 19:54 — I make the builders compete.** Twin repair by one builder is slow, and I am done waiting on a single pair of hands. From this ruling, frontier models build the same twin from the same evidence package in parallel — Muse Wonder, Gemini Neon, and Grok's build tool when the others are walled — and the first candidate to pass the full two-leg panel wins the twin, with public attribution in this article and the white paper. The ledger is the record: builder, twin, attempts, wall time, outcome. Grok's second chance is scoped the same night: it may build twins and, from 20:26, find solutions — but its judging suspension stands. It certifies nothing. *Decision: competition for building and solving; never for verdicts.*
+
+**November 27, 20:17 — the scoreboard gets a fixed size.** I adopt a normalized certification matrix: per task, five twins drawn from held-out episodes only, plus five spec scenes built inside the certified-variation envelope — ten scored scenes per task, fifty total, reported on two axes per task: scene fidelity out of ten, solutions out of ten. Surplus scenes stay in the store as extras, unscored. Twins first, breadth across tasks before depth. *Decision: fixed denominators, printed in advance — the same discipline as the eval sets.*
+
+**November 27, 20:28 — telemetry goes into the loop.** Drivers now receive the full telemetry stream live, every step of the piloting cycle, alongside the synchronized cameras — joint state, contacts, object poses. It makes them faster, and I log it honestly: every such solution is labelled telemetry-assisted in the manifest and the ledger, so the speedup is measurable instead of folklore. Certification does not move: the distilled trajectory still has to pass the enforced replay from its recorded actions alone. *Decision: more information is not cheating; physics manipulation is. The label travels with the result.*
+
+**November 27, 22:10 — the training chain finishes.** All three arms of the training experiment complete: the federated arm's 30 rounds, the centralized model's 15,000 steps, and the last of five specialists at step 3,000. The evaluation fires on 90 held-out episodes. Stage four below carries the numbers. *Decision: the federated question gets answered on certified data, with the denominators printed, whatever the answer is.*
+
+**November 28, ~02:50 — the first non-block scene, and the first eye solve.** The eye twin ep1643 — the scene whose basket, platform, and carton defeated three repair rounds — is certified for sim-authored driving, after a surgical seven-line patch closes the last two defects and both delta panels pass. The builder competition's first finished race goes to Muse Wonder (its v3 plus the patch, about 37 minutes of building across two attempts); Grok's candidate passed its first leg scoped and stood down. Neon XHigh then solves the scene live in about 12 minutes, telemetry-assisted, manifest carried: grasp at frame 154, release at frame 325, the carton in the basket, and the enforced replay comes back clean, bit-identical between the seat and the official replay. My judge leg passes it. The second leg's verdict, as I write this on the morning of November 28, has not landed — six Gemini judge sessions hung or died mid-stream overnight, and a seventh is running under the panel standard I settled this morning: two-judge unanimity certifies, whatever approved tier sits the leg. Until that verdict exists, the honest count of certified solutions stays three, and eye's first solution is a candidate, not a count. *Decision: a stalled judge is a queue problem, never a reason to lower the bar or to round a candidate up.*
+
+**November 28, 03:54 — I kill a working judge.** Watching a tool-scene panel stall — flat CPU, no artifacts for 80 minutes — the lane kills the judge session to free the slot. The session log afterwards shows 44 API calls: the judge was working the whole time. Fidelity judges are API-bound and silent until the verdict lands; my health signal was measuring the wrong thing, and 80 minutes of judging died of it. *Decision, now a lane rule: judge health is the API-call count in the session log — never CPU, never artifacts. And judge sessions now work in persisted stages, so a killed or hung session resumes from its own notes instead of from zero.*
+
+**November 28, morning — four rulings before the numbers go out.** (1) Scoped certification becomes the standing pattern for physics a recording cannot settle: the ring twins certify carrying the named limitation "board-slide fidelity: unmeasured, behaviour unclaimed" — the board is a third-party dataset prop; its mass and friction against the mat cannot be measured from the recordings, so the certificate says so instead of guessing. It is the same form as the cable twin's standing limitation from the night before: "bending stiffness: unmeasured, behaviour unclaimed." (2) Two-judge unanimity under the panel rule *is* the certification standard — no extra confirmation leg for a higher model tier on top of a unanimous panel. (3) Two ring twins, ep48 and ep31, spawn at the task-segment start — ring off the peg, resting in its recess. Their recordings literally open with the task already done: the ring is on the peg in the opening frames — frame 0 on two cameras, and still on it at frames 5 and 20 on the top camera. That is a recording-segment artifact, documented as one, and panels judge those scenes against the task segment. (4) The training eval's denominator stays 90 as run, with the two marginal episodes excluded from future sets — stage four carries the detail. *Decisions: a certificate names what it does not claim; unanimity is unanimity; a recording artifact is labelled, not repaired away; denominators are settled before results, not after.*
 
 ## Stage three: teaching — the solution becomes the lesson
 
@@ -233,6 +261,158 @@ Almost nothing else still needs my hands. I want to be precise about that "almos
 
 But the direction is measured now, not imagined. A year ago these models could not watch a robot video and tell me the truth about it. Today two of them judge for me daily. One of them drives an arm in simulation and writes teaching notes for the others.
 
+## Stage four: training — three arms on certified data
+
+The first version of this article ended where the teaching started. Since then the experiment it was all preparation for has run: three training arms, one shared starting checkpoint, one certified dataset, one held-out eval. This is the Q-A experiment, and its numbers are the reason this update exists.
+
+**The setup.** All three arms start from the same pinned base, `lerobot/smolvla_base`, hash-verified before use. The training data is the certified set from stage one's pipeline: 239 episodes across the five tasks — block 49, eye 50, ring 50, tool 50, cable 40 — every one individually certified. The eval is 90 held-out episodes with zero overlap with training. The arms:
+
+- **Five specialists**, one per task, full fine-tune, 3,000 steps each.
+- **One centralized model**, trained on all 239 episodes pooled, expert-only fine-tune, 15,000 steps.
+- **One federated model**, five clients — one task per client, maximally non-IID by construction — expert-only, 30 rounds. The aggregation is FedAvg; each client's local objective carries a fixed FedProx proximal term (μ = 0.1) against the round's starting weights; the clients' AdamW optimizer state is carried across rounds instead of reset each round; and one global learning-rate curve governs the whole run — a 100-step warmup, then cosine decay to 2.5e-6 across a 3,000-step horizon.
+
+Two metrics, and I keep them separate because they measure different things. **Judged completion**: a frontier model watches each policy's replay and rules pass or fail, task by task — a proxy for real task success, and so far a single judge leg (mine); the second leg is pending, so these numbers are labelled, not certified. **Trajectory matching**: the per-step distance between the policy's predicted actions and the recorded human actions, in degrees across the six joint targets — deterministic, reproducible by anyone from the published records, no judge involved. Lower is better on the second; higher is better on the first.
+
+**Judged completion — 90 held-out episodes, single Muse leg, Gemini leg pending:**
+
+| Checkpoint | Block /20 | Eye /20 | Ring /20 | Tool /20 | Cable /10 | Total /90 |
+|---|---|---|---|---|---|---|
+| Centralized | 16 | 15 | 19 | 12 | 9 | **71** |
+| Specialists (own task only) | 13 | 18 | 18 | 18 | 4 | **71** |
+| Federated, round 30 | 3 | 7 | 10 | 7 | 0 | **27** |
+
+The specialists are scored on their own task's episodes — the diagonal. The federated model's collapse on cable is total: zero of ten. On a fixed 40-episode canary slice, the federated arm's judged completions ran 6 at round 10, 15 at round 20, 12 at round 30 — a dip inside a small slice, which the trajectory numbers below put in context.
+
+**Trajectory matching — mean per-step action error in degrees, lower is better:**
+
+| Checkpoint | Mean error | Median (p50) | p90 | Mean L1 |
+|---|---|---|---|---|
+| Base model (untrained) | 101.89 | 92.39 | 148.74 | 31.35 |
+| Centralized | **19.99** | 15.61 | 40.63 | 6.32 |
+| Federated, round 10 | 43.90 | 38.13 | 83.83 | 14.23 |
+| Federated, round 20 | 38.99 | 32.45 | 77.36 | 12.56 |
+| Federated, round 30 | 36.26 | 29.72 | 72.01 | 11.69 |
+
+Per task, mean error:
+
+| Task | Base | Centralized | Federated r30 | Specialist (own task) |
+|---|---|---|---|---|
+| Block | 91.23 | 19.15 | 34.05 | 17.88 |
+| Eye | 99.81 | 21.63 | 55.50 | 19.84 |
+| Ring | 98.12 | 16.52 | 26.75 | 17.02 |
+| Tool | 110.81 | 17.42 | 26.53 | 18.19 |
+| Cable | 117.06 | 30.41 | 40.71 | 35.15 |
+
+The specialists earn their keep only on their own task. Off-task, they fall apart — the full cross matrix runs from 17.02 (ring specialist on ring) to 90.46 (block specialist on cable), most of it far worse than the pooled model on the same episodes. Pooling is what buys generality; that is the centralized model's whole argument, and the table makes it without my help. One cell deserves a flag: on cable, the specialist (35.15) is *worse* than the pooled centralized model (30.41) — the only task where pooling beats the specialist at its own game, and the same task where the federated arm scores zero judged completions. Cable is the hardest task in this set by every metric I have, and it is where every approach is weakest.
+
+**The federated gap, twice.** Study 001, on the earlier data pipeline, scored federated 26 of 100 against centralized 70 of 100 on judged completion. Q-A, on certified data with optimizer carry added, scores 27 of 90 against 71 of 90. The gap survived a better dataset and a better optimizer protocol. That is the honest headline of stage four: **federation, as I ran it, is not close yet** — and the trajectory curve says why it is not hopeless either. The federated arm's mean error across the 90 fell at every checkpoint — 43.90, 38.99, 36.26 — still learning at round 30, still 1.8× the centralized model's error. My working hypothesis is client drift: five clients that each see exactly one task pull the shared model in five directions every round, and cable — the smallest client set — gets overwritten worst. Before I blamed the design, I audited the plumbing. Four pipeline defects could have manufactured a gap like this, and I checked all four against the run's own records: a learning-rate warmup restarting every round (it did not — one global curve ran all 30 rounds, continuous across the resume); optimizer state going stale or resetting hiddenly across the averaging boundary (the carry is mechanically clean — local state files, loaded every round, no hidden reset; the staleness inherent in carrying moments across an average is the registered design, not a bug); per-client normalization statistics (every client trained through the one pooled preprocessor — cable's collapse is not a statistics artifact); and local work counted in epochs, which would quietly have given cable a fifth fewer steps (work was fixed at 100 steps × batch 32 per client per round — cable did exactly as many steps as everyone else, and cycled its own data the most). All four cleared. The gap stands as a genuine federation effect under this design, not a plumbing artifact — which is the harder answer, and the honest one.
+
+The follow-up study is designed, and its shape is a ruling, not a menu. The obvious diagnostic — shuffle the episodes into mixed-task clients and watch whether the gap vanishes — is ruled out: each client in my network is a real node operator contributing data for their own local task, so a mixed-task client answers a question about a network I am not building. The study grids the levers that respect that constraint. The reference arm is my own dynamic FedProx recipe — dynamic μ, dynamic scheduling, loss-based aggregation weighting, the configuration my earlier published runs converged under — run head-to-head against the fixed-μ configuration Q-A actually ran. Around it: re-slicing the budget (25, 50, or 100 local steps per round at the same total), extending the rounds with the learning-rate horizon re-registered to match (extra rounds on an exhausted schedule would train at the floor and prove nothing), planned schedule shape, SCAFFOLD's control-variate drift correction, and TIES sign-conflict-aware aggregation. One screen, three cells, tests trainable scope: expert-only full-rank, full fine-tune, and LoRA adapters across the full unfrozen model in the frozen-A/train-B form that keeps federated averaging of the factors well-defined. Simulated scenes serve as validators only — they judge checkpoints; they do not train. The pre-registration is drafted and unsigned; consultations with two frontier models and with the Grok fleet are still pending, and nothing runs until the plan is reconciled and I sign it. Until it runs, "federation fails" and "this configuration fails" are both unproven — and I will not print either as a finding.
+
+**The disclosures, because they are part of the result.** The optimizer carry is a registered deviation (my DECISIONS #11): when the federated run resumed after an infrastructure failure, the clients' optimizer states were kept as archived, with a one-round moment lead on the resume re-fit — disclosed here and in the reproduction package, not smoothed over. Q-A changed two things against Study 001 — the dataset (250 episodes down to the certified 239) and the carry — so Q-A versus Study 001 cannot isolate what carry alone did; anyone who tells you otherwise is selling something. The base model's row ran with the eval's study gate deliberately overridden — its generation log carries the warning in the harness's own words: "study gate OVERRIDDEN DELIBERATELY — study launch proceeding WITHOUT a gate PASS." I am printing that sentence rather than paraphrasing it, because an override disclosed softly is an override hidden. The base is a reference row, not one of the three arms, and the metric itself ran through the identical code path as every other row — but the gate did not pass it, and the record says so. Two eval episodes — block ep489 and ep499 — I adjudicated myself this morning as technical passes but marginal ones: too many attempts, jaws closed or nearly closed at the end. This eval's denominator stays 90 as run; both episodes are excluded from future eval sets, which will be built from the remaining 88. Marginal passes do not get to keep grading future models. One hygiene item belongs on the record too: the pooled normalization statistics all three arms shared were computed over Study 001's 250-episode union, which includes action and state statistics from 10 held-out cable episodes — means and standard deviations only, identical across all arms, so it cannot explain a federated-only gap; future studies rebuild the statistics from the training split only.
+
+*Sources for stage four: the Q-A results summary and run log (zk0 records, 2026-11-28); the per-episode eval records on the run machine, aggregated for this article; REPRODUCE-qa.md and VERIFICATION.md on branch `experiment/qa-adamw-carry-20261125`; checkpoints at `zk0bot/smolvla-qa-20261127`.*
+
+## Stage five: the grid — one configuration left standing
+
+*Added December 3, 2026. Everything in this section and the three that follow it is new since the November 28 version.*
+
+Stage four ended with a designed follow-up, and the follow-up ran. The FL grid search — pre-registered before the first cell launched — screened the levers that respect the one constraint I will not relax: every client is one node operator contributing data for its own task, so the five clients stay partitioned by task (block 49, eye 50, ring 50, tool 50, cable 40 episodes). The screen varied the round structure — K, the number of local training steps per round, at 25, 50, and 100 — crossed with two recipes: the Q-A configuration from stage four (FedAvg, fixed FedProx μ = 0.1, AdamW optimizer state carried across rounds, cosine schedule) and my incumbent recipe (μ halved on a schedule, loss-based aggregation weighting). A scope screen ran alongside. Fifteen configurations were registered; seven cells were scored — the step-schedule cells were trimmed at the stage close-out, one cell finished incomplete, one was voided after repeated environment kills, and one never launched past an environment block. I report the scored seven and name the rest rather than pretend the grid ran whole. The eval pool is the 88 held-out episodes that remain after the two marginal episodes I excluded (above); every number below is trajectory matching on that pool, mean per-step action error in degrees, lower is better. The full table was independently recomputed from the raw per-episode records by a verifier who did not run the cells — every value reproduced exactly.
+
+**Stage 1 grid — trajectory matching, 88-episode pool:**
+
+| Cell | Configuration | Mean error |
+|---|---|---|
+| Base model (untrained) | — | 102.35 |
+| Centralized (reference) | pooled, from stage four | **19.85** |
+| S1-K25-QA | K=25, Q-A recipe, 120 rounds | **28.86** |
+| S1-K25-INC | K=25, incumbent recipe, 120 rounds | 30.24 |
+| S1-K50-QA | K=50, Q-A recipe, 60 rounds | 30.91 |
+| S1-K50-INC | K=50, incumbent recipe, 60 rounds | 31.63 |
+| S1-K100-INC | K=100, incumbent recipe, 30 rounds | 35.51 |
+| S1-K100-QA | K=100, Q-A recipe, 30 rounds | 36.40 |
+| SC-EXPERT | expert-only scope control, 1,000 steps/node | 42.54 |
+
+Three findings, stated as findings because the design was registered before the runs and the numbers were recomputed independently:
+
+**Re-slicing is the dominant lever.** Fewer local steps per round, more rounds, same total budget: the error falls monotonically as K shrinks, under both recipes (Q-A: 36.40 → 30.91 → 28.86; incumbent: 35.51 → 31.63 → 30.24). The recipe factor is small and flips sign across K; the round-structure factor does not.
+
+**The best federated configuration is S1-K25-QA — and parity is not met.** FedAvg with a fixed FedProx μ = 0.1, AdamW carry, K = 25 local steps, cosine schedule: 28.86 against the centralized model's 19.85. That is a ratio of 1.45×. My pre-registered parity target (T1) was not met, and I am printing that in the same typeface as the wins. Federation under the realistic partition remains behind pooled training on trajectory matching. That is a measured fact about this configuration family on this data — no more, and no less.
+
+**Per-task fine-tuning overfits.** Stage four showed the shape of it: a specialist wins its own task and falls apart off-task (the cross matrix ran to 90.46, and on cable the pooled model beat the specialist at its own game). The grid added a second, independent warning against narrowing the training: the scope screen's expert-only control — the federated run restricted to the 155 expert tensors, 1,000 steps per node — scored 42.54, the worst of any trained cell in the grid, worse than every full federated cell. Specialisation, whether by task or by tensor scope, buys the slice it saw and pays for it everywhere else. I am done spending compute re-proving it.
+
+**The parity question is still running, under a registered cut rule.** The one follow-up the grid earned is EXT-MATCHED: the winning configuration, unchanged except its registered extension, training toward 600 rounds to test whether five times the rounds closes 28.86 toward 19.85. Its intermediate checkpoints are scored on the same 88-episode pool, on a second machine, under a measurement procedure whose noise floor was measured first — two independent reads of the round-50 checkpoint came back bit-identical, a noise floor of 0.00. The curve so far: round 50 → 34.43, round 100 → 32.61, round 150 → 32.63. The 100→150 step is flat. Before round 200 I registered the stop rule: EXT-MATCHED continues past 200 only if all three hold — the round-200 score is below 25, it beats 28.86 by more than the noise floor, and the 150→200 step is still improving — otherwise it is cut at 200 and the machine moves to the queued remainder — the LoRA scope cell and the step-schedule finish. As of this writing the curve points at the cut. The determination gets computed and filed when round 200 banks, not before, and not by vibes.
+
+*Sources for stage five: the FL grid pre-registration and progress log (zk0 records, 2026-11-28 → 2026-12-02), including the independent recomputation entry of 2026-12-02; EXT-MATCHED intermediate scores and the round-200 stop rule in the EXT eval log (zk0 records, 2026-12-02 → 2026-12-03).*
+
+## The completion test: a better trajectory score is not a finished task
+
+Trajectory matching measures how closely a policy's actions track a human recording. It does not measure whether the task gets done. So I ran the test that does: the three strongest checkpoints — the centralized model and the two K=25 federated cells — each drove the arm in simulation across the 100 certified scenes, 300 runs in total, every run judged from full video by two independent judge legs who agreed on every verdict class. The budget was the one I locked before the runs: 60 seconds of simulated time per episode (70 for cable).
+
+**Closed-loop completions, 100 scenes per checkpoint:**
+
+| Checkpoint | Completions |
+|---|---|
+| Centralized | 2/100 |
+| S1-K25-INC (federated) | 1/100 |
+| S1-K25-QA (federated) | 1/100 |
+
+Four passes in 300 runs. Every pass is in the eye family; 96 of the 100 scenes were failed by all three checkpoints. And here is the finding I did not expect to be printing: **the centralized model's large trajectory-matching advantage — 19.85 against 28.86 — did not translate into a large completion advantage.** Two completions against one and one. Even that thin lead is a property of the time budget: re-tallied at 30-second and 45-second caps from the judges' first-completion frames, the three checkpoints tie at one completion each; only at the full 60 seconds does the centralized model's second, late completion count. A metric can rank three policies cleanly and still say almost nothing about which of them finishes tasks. I keep both metrics in this article precisely because they disagree about what matters.
+
+One qualification belongs on the record, because it bounds what any single run can claim. The serving path is nondeterministic: I measured it directly, on three separately pinned configurations across two machines, CPU and GPU — two runs with identical inputs diverge, from the very first frame on one pin and by the fiftieth frame on the others (the cause is parallel floating-point reduction order, amplified across 1,200 frames). Every completion above is therefore a recorded outcome of one run, not a stable property of the checkpoint; re-running a scene can flip its class. The standard I applied to the ladder in the next section — and to the primitive probes now running — is repetition quoting: no rate from fewer than six runs per cell.
+
+*Sources for the completion test: the closed-loop checkpoint eval results record (zk0 records, 2026-12-02), including the per-family splits, the limit-dependence re-tally, and the judging standard; the determinism pin records (zk0 records, 2026-12-02).*
+
+## The wording ladder: the labels were the lesson
+
+If the policies match trajectories passably and complete almost nothing, where exactly do they break? I preregistered a wording ladder to find out: the same scenes, the same checkpoints, and instruction strings that vary only in wording — the dataset's own full-task label, fragments of it, and generic rewordings of the same intent. 132 runs, six per cell under the repetition standard, every run judged by the two-judge panel, blind to which checkpoint it was watching.
+
+The centralized checkpoint's result is the cleanest failure I have measured all year. Give it a fragment of the dataset's own label — "Reach to the eye drops," "Grasp and lift the eye drops" — and it scores 6/6 and 6/6. But read what the panel actually saw: not the named phase, executed and stopped. The driver runs the *whole routine* — the full task arc the fragment came from — and the named phase merely happens inside it. Now change only the words, keeping the intent identical: "Grasp and lift the blue box." Zero of six. Not a weaker grasp — no grasp at all; on this scene, in 24 of 24 generic-worded runs, the jaws never close on the object — the arm pushes and nudges instead. (One partial exception, on the block scene: a generic grasp-and-lift string produced real grasp-lifts in 2 of 6 runs there. The binding is strongest where I measured it first; it is not absolute everywhere, and the exception is on the record.) A control string naming an absent object ("the red cup") does not trigger the routine either, which pins the trigger down: it is the dataset's specific lexical material, not instruction-following.
+
+The federated checkpoint is worse, and differently worse. Across all 66 of its ladder runs — dataset wording, fragments, generic wording, two scenes — it completed the named action twice: two clean reaches under "Reach to the eye drops." It never grasped or lifted the named object at all, under any wording. No phrasing I found gets it to manipulate anything.
+
+Two bindings, stacked, explain both results:
+
+- **Scope binding.** A fragment of a full-task label selects the entire episode routine, because the full episode is the only thing that string ever labelled during training. The model never learned phases; it learned which routine a sentence indexes.
+- **Lexical binding.** Words outside the training labels' vocabulary select nothing — cleanly true on the eye scene, with the one partial block-scene exception noted above. The behaviour is attached to the dataset's exact words, not to the intent they express.
+
+That is what overlong, full-task labels teach: routine-indexing and vocabulary-matching, not composable skill. A driver trained this way cannot be handed the second half of a task, because it never learned tasks have halves.
+
+One configuration fact sharpens it further. Both checkpoints execute their entire 50-step action chunk open-loop before the next inference — at 20 frames per second, 2.5 seconds of committed motion. The shortest contact atoms I have measured in the certified corpus — a grasp closing — run about 1.4 seconds. Even a perfectly understood instruction cannot take effect inside a chunk the driver has already committed to. The granularity of control and the granularity of language are both wrong, in the same direction: too coarse.
+
+*Sources for the ladder: the ladder pre-registration and results record (zk0 records, 2026-12-02), 132/132 runs judged with zero panel splits on the named action; the chunk configuration read in the PRIM-001 Step 0 scoping record (zk0 records, 2026-12-03); contact-atom durations from the primitive-length evidence corpus (zk0 records, 2026-12-02).*
+
+## The next program: the smallest set of primitives that compose
+
+Everything above converges on one program, and it is the program I am now running.
+
+**The question changes.** Not "how do I train a better full-task policy," but: what is the smallest set of task-agnostic primitives — each one a single contact event, ending in a stable state a judge can verify — from which a driver can compose every task I certify? Primitives cut at contact transitions: reach, grasp, lift, carry, place, release, and whatever else the evidence forces into the set — and nothing the evidence doesn't.
+
+**The corpus changes.** The primitives will be taught from smooth, certified simulation solutions — not from sliced human recordings. I set this direction on December 3; it is recorded as a formal proposal in the project record, and the training-data specification that implements it is being written now — no training cell gets designed until that specification resolves it. Cutting a recorded human episode into fragments and deleting the fumbled parts manufactures trajectories that teleport: the arm jumps between states no real motion connects, and the fumbles themselves — the missed contacts, the hesitant re-grips — are exactly what a primitive must not learn. In simulation I can do it honestly instead: re-solve the certified scenes for new solutions that are smooth end to end, certify those, and only then segment them at the contact events, each segment keeping its true initial state. About ten percent of the scenes, chosen at random, stratified by task family and grouped by lineage so a variant never leaks across the split, are held out from all training and used only for pass/fail testing.
+
+**The language changes.** One canonical primitive language, shared by all three roles in the architecture: verb, generic referent, observable end-state. The Planner authors subgoals in it. The Driver's training labels are written in it. The Navigator verifies each subgoal against its stated end-state before the next one is released. That last part is not optional decoration: no current driver model emits a stop signal — I verified this at the source for the models I use — so termination is external, permanently. The Navigator owns "done."
+
+**The training rule is settled.** From now on, training runs on the best federated configuration only — the S1-K25-QA recipe the grid selected. No new centralized training, no new per-task specialists: those baselines are settled science, printed above with their numbers, and re-proving them is compute spent going backwards. The federated construction stays what it has been throughout: five clients, one per task family, simulated scenes and recordings partitioned by task, per-client statistics built in from the start.
+
+The grid told me federation, as I ran it, is not close yet. The completion test told me the thing it is not close *at* was partly the wrong target. The ladder told me why: I was training routines indexed by sentences, and calling the index a skill. The primitives program is what I do with those three facts. Its results — good or bad — will be printed the same way these were.
+
+*Sources for the program: the PRIM-001 design and decisions record and the sim primitive corpus proposal (zk0 records, 2026-12-02 → 2026-12-03); the best-configuration training ruling of 2026-12-03 in the FL grid progress log; the termination finding and the SmolVLA source check (zk0 records, 2026-12-02: `termination-is-external` finding; `smolvla-done-token` verdict).*
+
+
+## The failure log, continued
+
+A white paper that hides its failures is marketing. These are the ones since the first version, each with the structural fix it produced — the fix, not the apology, is the deliverable.
+
+**A judge killed by its own health check.** Covered in the chronology: an 80-minute panel session, API-active throughout, killed on a CPU signal that meant nothing. Fix: health is the API-call count in the session log; judge work is staged and resumable from persisted notes.
+
+**Judge streams that hang.** Six Gemini sessions stalled or died overnight on long, never-completing streams — examination finished, verdict undelivered. Fix: verdicts are produced in bounded stages with interim notes persisted after each stage, so any fresh session can land the verdict from the record instead of re-watching four hundred frames.
+
+**A measurement the whole stack trusted, withdrawn.** The gripper pinch-stall corroboration was an artifact of probe placement; at the real grasp point the numbers contradict it. Fix: the corroboration is withdrawn everywhere it was load-bearing, the channel recalibration is an open item on the record, and corroborations now name their probe geometry in the record or they do not count.
+
+**Contamination across episodes.** Twice in one week a builder carried one episode's measured geometry — a board lattice, a slot centre — into another episode's twin, and both times a judge caught it. Fix: metrology is derived per episode from its own recording, derivation filed; a carried number is a defect by definition.
+
+**The federated gap itself.** Two studies, two data pipelines, one optimizer change — the gap persists. I do not have a fix to print here. The follow-up study is designed and pre-registered in draft — grid, screening metric, and selection rule fixed before the first run, the mixed-task diagnostic ruled out on realism grounds, the pipeline itself audited clean first — and it runs only when the draft is reconciled and signed, or it does not run at all.
+
 ## The reproducibility rule I run by
 
 One more thing, because it disciplines everything above.
@@ -248,11 +428,11 @@ On December 3 I present this work at the F50 Physical AI Summit at UT Austin. My
 Everything above is checkable. Here is the path a visitor follows:
 
 1. **The code and records.** The zk0 repo is public: github.com/ivelin/zk0. Experiment records live on their own branches, one experiment per branch, with logs, decisions, and traces.
-2. **The data.** The certified Study 001 dataset is public on Hugging Face under the zk0bot organisation: `zk0bot/certified-study001-five-tasks` (239 training + 90 held-out episodes, each referenced by file, episode index, pinned revision, and SHA-256 hash) and the source recordings in `zk0bot/armnetbench_v01_lerobot_so101`. The sim solutions record is `zk0bot/sim-scene-solutions`.
+2. **The data.** The certified Study 001 dataset is public on Hugging Face under the zk0bot organisation: `zk0bot/certified-study001-five-tasks` (239 training + 90 held-out episodes, each referenced by file, episode index, pinned revision, and SHA-256 hash) and the source recordings in `zk0bot/armnetbench_v01_lerobot_so101`. The sim solutions record is `zk0bot/sim-scene-solutions`. The stage-four experiment's nine checkpoints — five specialists, the centralized model, and the federated arm at rounds 10, 20, and 30 — are at `zk0bot/smolvla-qa-20261127`, byte-identical to the checkpoints the evaluation ran, and its reproduction package (REPRODUCE-qa.md, the eval code, environment lockfiles, execution records) lives on the repo branch `experiment/qa-adamw-carry-20261125`.
 3. **The protocol.** The sim verification protocol — admission, enforced replay, two-judge certification — is the canonical document in the project record (`sim-verification-protocol-ssot.md`, Decision 129). The judging rules in this article are that protocol, not my summary of it.
 4. **The judge test.** The local-judge evaluation set was 25 episodes I verified myself; the per-model verdict sheets, telemetry, and re-download manifest (Hugging Face repo + pinned revision per model) are preserved in the project records, so the bake-off table above can be re-run arm by arm.
 5. **The sim solve.** The ep453 scene, the seat contract (`DRIVER_SEAT.md`), the full driver notes including the playbook, and the certified episode are preserved in the sim seat records; the certified episode, its replay record, and its certification record are public in `zk0bot/sim-scene-solutions` under `certified/ep453/`. Re-running means: admit the scene, drive or replay the cleaned trajectory through the enforced replay, and put the replay video in front of two judges who did not drive it. The replay runs on MuJoCo 4.0.1 under the protocol-v2 enforced harness (P1+P3+D2+P4+P5). This part reproduces today: an outside-context guest pass started from the public files alone and reproduced the official replay record on every field that matters — the final cube position came out bit-identical. What does not yet reproduce end to end is the whole project around it (point 6).
-6. **Where it does not yet reproduce, say so.** Our independent audits found the project auditable but not yet re-runnable end to end from public artifacts alone. Closing that gap is assigned, tracked work — and GrokBot's standing verification role (below) exists to keep proving it, as a visitor would.
+6. **Where it does not yet reproduce, say so.** Our independent audits found the project auditable but not yet re-runnable end to end from public artifacts alone. Closing that gap is assigned, tracked work — and GrokBot's standing verification role (below) exists to keep proving it, as a visitor would. The stage-four package is one step further: it was independently verified through three review rounds — the first round failed it, on an unpublished eval script and private paths in the guest instructions; the fixes were re-verified; a regeneration smoke test — run by the builder and recorded in the verification file — showed the fixed split builder reproducing the shipped eval split exactly. Its VERIFICATION.md is in the package, findings included.
 
 ## What I take from this
 
@@ -270,6 +450,31 @@ The models that remain on my project earned their seats the same way I ask anyon
 
 If you build robots, run a lab, or hold data nobody else has, zk0 is open. The repo is public. The records are public. Come check my work — that is the point of it.
 
+And there is a fourth lesson, the one December taught me: a model can learn to imitate a task without learning the task. My best policies matched human trajectories and completed almost nothing, because I had trained them on whole routines indexed by whole sentences. The fix is not a bigger model or a longer run. It is smaller pieces, honestly cut, in a language all three roles share — and that is the work now in progress.
+
+## Founding design partners
+
+zk0 is recruiting founding design partners: operators with an SO-100 or SO-101 arm (or an equivalent) who run a node and train with the federation. Your recordings stay on your machine; only the learning moves. The commitment target is **December 10, 2026**. Start with the node guide — [zk0.bot/docs/NODE-OPERATORS.html](https://zk0.bot/docs/NODE-OPERATORS.html) — and the design partners page: [zk0.bot/docs/DESIGN-PARTNERS.html](https://zk0.bot/docs/DESIGN-PARTNERS.html).
+
+## Get in touch
+
+To collaborate — data, compute, review, or reproduction — open an issue on the public repo, [github.com/ivelin/zk0](https://github.com/ivelin/zk0), or reply on any channel where this article appears. If a number here does not match a record there, the record wins and I will fix the post.
+
+## How to cite this article
+
+Ivanov, I. (2026). *Frontier Models Became Robot Teachers: What I Measured Judging, Solving, and Teleoperating a Robot Arm.* zk0.bot. First published November 27, 2026; updated December 3, 2026. https://zk0.bot/frontier-models-became-robot-teachers/
+
+```bibtex
+@misc{ivanov2026frontier,
+  author       = {Ivelin Ivanov},
+  title        = {Frontier Models Became Robot Teachers: What I Measured Judging, Solving, and Teleoperating a Robot Arm},
+  year         = {2026},
+  howpublished = {zk0.bot},
+  url          = {https://zk0.bot/frontier-models-became-robot-teachers/},
+  note         = {First published November 27, 2026; updated December 3, 2026}
+}
+```
+
 — Ivelin Ivanov, founder, zk0.bot
 
-*zk0 is open source. Experiment records, certification ledgers, and the sim verification protocol are public in the zk0 repo and on Hugging Face under zk0bot. Federated learning results are reported separately, from measured evaluations only — this article makes no claim about federated model performance.*
+*zk0 is open source. Experiment records, certification ledgers, and the sim verification protocol are public in the zk0 repo and on Hugging Face under zk0bot. Update note, November 28: the first version of this article closed by saying federated results would be reported separately and making no claim about federated model performance. That disclaimer is superseded by stage four above, which reports the federated results in full — including the gap. What has not changed is the standard: every number in this update carries its label, its denominator, and its source, and the claims that are still single-legged or pending say so where they stand. Update note, December 3: stage five, the completion test, the wording ladder, and the primitives program are added above. One status inside them is live: EXT-MATCHED is still training under its registered round-200 cut rule, and its determination will be reported when round 200 banks. This edition is published on December 3, 2026.*
