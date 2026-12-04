@@ -97,3 +97,13 @@ The roster's cold-transfer leg (Gemini via agy, one eye attempt) was not execute
 ## What the founder asked vs what the record shows
 
 Asked: ten new solutions on the mechanical pilot's scenes, frontier-model method, iterating on all accumulated material. Delivered: ten panel-ready packages (5 solutions + 5 dwell variants) across ep411 (falsifier, additional per pre-registration), eye ×2, spec03 ×2 — with the cable solution slot an honestly-reported shortfall whose failure produced the pilot's most valuable finding. The frontier method did NOT beat the mechanical baselines' path metrics on eye/spec03; it beat the certified baselines, completed the scene the mechanical method could not complete at all, and isolated two load-bearing mechanisms (ep411's hold; cable's retreat-contact seating) that no metric in pilot 1 could see.
+
+---
+
+## Postscript — panel outcome (2026-12-04)
+
+The two-judge panel this file left queued has now run. On 2026-12-04 the ten packages went to the two-judge sandboxed certification panel — Leg A (holistic video read) and Leg B-prime (Muse Wonder, primitive-decomposition read) — each leg judging the full three-camera video of every package against the living clean-solution criteria as ratified on 2026-12-03. **All ten packages passed: 10 of 10, both legs, no splits.** The five frontier-model solutions (E5, Y1, Y5, P1, P5) and their five terminal-dwell variants stand as panel-certified smooth solutions.
+
+The verdicts are published beside this file, in the panel-results folder: start with [panel-results/PANEL_SUMMARY.md](panel-results/PANEL_SUMMARY.md), which links both legs verdict files (LEG_A_VERDICTS.md, LEG_BPRIME_VERDICTS.md) and the Leg B-prime primitive ledger (LEG_BPRIME_PRIMITIVE_LEDGER.json). Nothing above this postscript has been changed — the QUEUED, not judged lines were true when written, and this outcome postdates them.
+
+Two scope notes, carried from the panel summary: the cable slot remains a shortfall (no cable completer existed, so no cable package was before the panel and nothing here certifies a cable solution), and certification is not skill credit — the F4 read in the headline above, of which solutions count as smoothing-skill evidence, is unchanged.

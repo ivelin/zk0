@@ -1,0 +1,548 @@
+{
+  "leg": "B-prime (Muse Wonder second-judge leg, primitive-decomposition perspective)",
+  "panel": "zk0 PRIM-001 smoother pilot 2 two-judge sandboxed certification panel",
+  "date_utc": "2026-12-04",
+  "derived_rule": "PASS only if every primitive passes; FAIL names the failing primitive; FAIL-AFTER-COMPLETE when settle fails on a post-completion undo event; INDETERMINATE when a required fact cannot be established from the delivered inputs",
+  "packages": {
+    "block.twin.ep411.texvar2__E5": {
+      "task": "stack cube_b onto cube_a",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-60",
+          "verdict": "PASS",
+          "evidence": "Arm holds then leaves home pose toward cube_b (purple) from ~f60; top/front panels track the move; no contact en route."
+        },
+        {
+          "name": "approach",
+          "frame_span": "60-180",
+          "verdict": "PASS",
+          "evidence": "Front/wrist: gripper descends and aligns over the purple cube_b at the left of the mat, jaws open."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "180-300",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f270-330 (front+wrist): purple cube seated between the jaws, jaws closed on it; wrist panel shows the cube centred and held at f300-330."
+        },
+        {
+          "name": "lift",
+          "frame_span": "300-340",
+          "verdict": "PASS",
+          "evidence": "Cube_b rises clear of the mat with the gripper (front f310-340; supporting telemetry: cube_b z first exceeds 25 mm at f307)."
+        },
+        {
+          "name": "carry",
+          "frame_span": "340-390",
+          "verdict": "PASS",
+          "evidence": "Cube_b carried across the mat toward cube_a (green) without slip or drop; cube stays in the jaws in all three panels."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "390-466",
+          "verdict": "PASS",
+          "evidence": "Cube_b lowered onto cube_a; stack formed by ~f450; frame-by-frame f440-490: jaws visibly open at ~f462-466 and the cube stays seated on cube_a."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "462-490",
+          "verdict": "PASS",
+          "evidence": "Gripper, open, rises and clears away from the stack f466-490 (front+wrist); no re-contact with either cube."
+        },
+        {
+          "name": "settle",
+          "frame_span": "455-490",
+          "verdict": "PASS",
+          "evidence": "Completion (video) ~f455, agreeing with the PACKAGE.md telemetry read f455. Contact-free tail from final disengagement ~f466 to stream end f490 = 25 f (1.25 s) of the 164 f (8.2 s) window observable; stack stands unchanged; no fail-after-complete event."
+        }
+      ]
+    },
+    "block.twin.ep411.texvar2__E5D": {
+      "task": "stack cube_b onto cube_a (+12 f dwell)",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-60",
+          "verdict": "PASS",
+          "evidence": "Shared prefix with E5 (execution-record prefix verified identical); same reach read as E5."
+        },
+        {
+          "name": "approach",
+          "frame_span": "60-180",
+          "verdict": "PASS",
+          "evidence": "As E5: gripper aligns over purple cube_b, jaws open."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "180-300",
+          "verdict": "PASS",
+          "evidence": "As E5: cube_b held between closed jaws (wrist f300)."
+        },
+        {
+          "name": "lift",
+          "frame_span": "300-340",
+          "verdict": "PASS",
+          "evidence": "As E5: cube_b lifted clear of the mat."
+        },
+        {
+          "name": "carry",
+          "frame_span": "340-390",
+          "verdict": "PASS",
+          "evidence": "As E5: cube_b carried to cube_a without slip."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "390-466",
+          "verdict": "PASS",
+          "evidence": "As E5: cube_b placed on cube_a; jaws open ~f462-466; cube stays seated."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "462-490",
+          "verdict": "PASS",
+          "evidence": "As E5: open gripper clears the stack."
+        },
+        {
+          "name": "settle",
+          "frame_span": "455-502",
+          "verdict": "PASS",
+          "evidence": "Dwell segment f491-502 inspected frame-by-frame: stack stands unchanged in front panel; cube drift 0.00 mm (telemetry, supporting); grip channel constant 1.446-1.449 rad (no jaw motion); the arm itself continues a small residual retreat motion during the dwell (max joint delta 1.51 deg, telemetry) with no contact. Contact-free tail ~f466 to f502 = 37 f (1.85 s) observable. Post-dwell end state: stack intact, gripper open and clear. No fail-after-complete event."
+        }
+      ]
+    },
+    "eye.spec.spec00.texvar1__Y1": {
+      "task": "place the carton into the basket",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-40",
+          "verdict": "PASS",
+          "evidence": "Arm moves from home toward the blue carton."
+        },
+        {
+          "name": "approach",
+          "frame_span": "40-127",
+          "verdict": "PASS",
+          "evidence": "Gripper descends onto the carton (front f110-127, frame-by-frame grasp segment)."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "127-180",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f110-180: jaws engage the carton's top; carton held (wrist panel shows the blue carton filling the view, held through the segment)."
+        },
+        {
+          "name": "lift",
+          "frame_span": "180-240",
+          "verdict": "PASS",
+          "evidence": "Carton lifted clear and raised with the gripper."
+        },
+        {
+          "name": "carry",
+          "frame_span": "240-440",
+          "verdict": "PASS",
+          "evidence": "Carton carried over the white basket (front/top f240-440, 0.5 s steps); no slip or drop."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "440-478",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f440-490: gripper lowers the carton into the basket; wrist carton view recedes at ~f464-470 as the carton is released into the basket; gripper empty by f480. F5: landing orientation not scored."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "478-564",
+          "verdict": "PASS",
+          "evidence": "Open gripper rises and moves away (front/top f480-560); no re-contact with the carton."
+        },
+        {
+          "name": "settle",
+          "frame_span": "463-564",
+          "verdict": "PASS",
+          "evidence": "Completion (video) ~f463-470, agreeing with PACKAGE.md telemetry f463. Contact-free tail from disengagement ~f478 to stream end f564 = ~86 f (4.3 s) observable of the 164 f window; carton remains in the basket in every step frame to f560; no fail-after-complete event."
+        }
+      ]
+    },
+    "eye.spec.spec00.texvar1__Y1D": {
+      "task": "place the carton into the basket (+12 f dwell)",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-40",
+          "verdict": "PASS",
+          "evidence": "Shared prefix with Y1 (execution-record prefix verified identical); same reads as Y1."
+        },
+        {
+          "name": "approach",
+          "frame_span": "40-127",
+          "verdict": "PASS",
+          "evidence": "As Y1."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "127-180",
+          "verdict": "PASS",
+          "evidence": "As Y1: carton engaged and held."
+        },
+        {
+          "name": "lift",
+          "frame_span": "180-240",
+          "verdict": "PASS",
+          "evidence": "As Y1."
+        },
+        {
+          "name": "carry",
+          "frame_span": "240-440",
+          "verdict": "PASS",
+          "evidence": "As Y1: carton carried over the basket."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "440-478",
+          "verdict": "PASS",
+          "evidence": "As Y1: carton released into the basket ~f464-478."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "478-564",
+          "verdict": "PASS",
+          "evidence": "As Y1: open gripper clears."
+        },
+        {
+          "name": "settle",
+          "frame_span": "463-576",
+          "verdict": "PASS",
+          "evidence": "Dwell f565-576 inspected frame-by-frame: carton static in the basket (front panel), grip channel constant 1.450 rad, no jaw motion; small arm pose drift during dwell (max joint delta 2.40 deg, telemetry) with no contact and 0.00 mm carton drift. Contact-free tail ~f478 to f576 = ~98 f (4.9 s) observable. Post-dwell end state: carton in basket, gripper open and clear. No fail-after-complete event."
+        }
+      ]
+    },
+    "eye.spec.spec00.texvar1__Y5": {
+      "task": "place the carton into the basket",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-28",
+          "verdict": "PASS",
+          "evidence": "Arm moves from home toward the carton."
+        },
+        {
+          "name": "approach",
+          "frame_span": "28-164",
+          "verdict": "PASS",
+          "evidence": "Gripper descends onto the carton."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "164-200",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f150-200: jaws engage the carton top (~f164-171 grip transition, supporting telemetry); carton held in wrist view through f200."
+        },
+        {
+          "name": "lift",
+          "frame_span": "200-260",
+          "verdict": "PASS",
+          "evidence": "Carton lifted clear with the gripper."
+        },
+        {
+          "name": "carry",
+          "frame_span": "260-440",
+          "verdict": "PASS",
+          "evidence": "Carton carried over the basket (0.5 s steps f240-470); no slip or drop."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "440-479",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f440-490: carton lowered into the basket; release at ~f472-479 (wrist carton view changes, gripper rises empty). F5: orientation not scored."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "479-564",
+          "verdict": "PASS",
+          "evidence": "Open gripper clears away from the basket; no re-contact."
+        },
+        {
+          "name": "settle",
+          "frame_span": "474-564",
+          "verdict": "PASS",
+          "evidence": "Completion (video) ~f474, agreeing with PACKAGE.md telemetry f474. Contact-free tail ~f479 to f564 = ~85 f (4.25 s) observable; carton remains in the basket through f560 step frames; no fail-after-complete event."
+        }
+      ]
+    },
+    "eye.spec.spec00.texvar1__Y5D": {
+      "task": "place the carton into the basket (+12 f dwell)",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-28",
+          "verdict": "PASS",
+          "evidence": "Shared prefix with Y5 (execution-record prefix verified identical); same reads as Y5."
+        },
+        {
+          "name": "approach",
+          "frame_span": "28-164",
+          "verdict": "PASS",
+          "evidence": "As Y5."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "164-200",
+          "verdict": "PASS",
+          "evidence": "As Y5: carton engaged and held."
+        },
+        {
+          "name": "lift",
+          "frame_span": "200-260",
+          "verdict": "PASS",
+          "evidence": "As Y5."
+        },
+        {
+          "name": "carry",
+          "frame_span": "260-440",
+          "verdict": "PASS",
+          "evidence": "As Y5: carton carried over the basket."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "440-479",
+          "verdict": "PASS",
+          "evidence": "As Y5: carton released into the basket ~f472-479."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "479-564",
+          "verdict": "PASS",
+          "evidence": "As Y5: open gripper clears."
+        },
+        {
+          "name": "settle",
+          "frame_span": "474-576",
+          "verdict": "PASS",
+          "evidence": "Dwell f565-576 inspected frame-by-frame: carton static in the basket, grip constant 1.450 rad, no jaw motion, 0.00 mm carton drift, negligible arm drift (0.46 deg). Contact-free tail ~f479 to f576 = ~97 f (4.85 s) observable. Post-dwell end state: carton in basket, gripper open and clear. No fail-after-complete event."
+        }
+      ]
+    },
+    "block.spec.spec03.texvar1__P1": {
+      "task": "stack cube_a on cube_b \u2014 MIRROR-CERTIFIED (F7)",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-50",
+          "verdict": "PASS",
+          "evidence": "Arm leaves home toward cube_a (purple, top/front f0-50)."
+        },
+        {
+          "name": "approach",
+          "frame_span": "50-85",
+          "verdict": "PASS",
+          "evidence": "Gripper descends and aligns over purple cube_a, jaws open (front f50-80)."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "85-120",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f40-130: jaws close on cube_a (~f85-113); cube_a held."
+        },
+        {
+          "name": "lift",
+          "frame_span": "120-150",
+          "verdict": "PASS",
+          "evidence": "Cube_a rises clear of the mat with the gripper (front f120-140; supporting telemetry: cube_a z exceeds 30 mm from f89 during the grasp-lift)."
+        },
+        {
+          "name": "carry",
+          "frame_span": "150-300",
+          "verdict": "PASS",
+          "evidence": "Cube_a carried toward green cube_b and held over it in a long slow descent (front f150-300); no slip."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "300-400",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f300-360 plus step frames f360-410: cube_a seated on cube_b; jaws open fully at ~f390-400 and the stack stands."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "390-412",
+          "verdict": "PASS",
+          "evidence": "Open gripper rises clear of the stack f400-412 (front/wrist); no re-contact."
+        },
+        {
+          "name": "settle",
+          "frame_span": "397-412",
+          "verdict": "PASS",
+          "evidence": "Completion (video) ~f397, agreeing with PACKAGE.md telemetry f397. Contact-free tail from final disengagement ~f400 to stream end f412 = ~13 f (0.65 s) observable of the 164 f window (stream ends sooner; observable span reported as required). Stack stands; no fail-after-complete event in the observable span."
+        }
+      ]
+    },
+    "block.spec.spec03.texvar1__P1D": {
+      "task": "stack cube_a on cube_b (+12 f dwell) \u2014 MIRROR-CERTIFIED (F7)",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-50",
+          "verdict": "PASS",
+          "evidence": "Same trajectory family as P1 (own execution; dwell re-simulated, prefix not telemetry-identical to P1): reach read from P1D step frames, arm toward cube_a."
+        },
+        {
+          "name": "approach",
+          "frame_span": "50-85",
+          "verdict": "PASS",
+          "evidence": "Gripper aligns over cube_a, jaws open."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "85-120",
+          "verdict": "PASS",
+          "evidence": "Jaws close on cube_a; cube held (as P1 read; supporting telemetry grip minimum 0.51 rad at f113)."
+        },
+        {
+          "name": "lift",
+          "frame_span": "120-150",
+          "verdict": "PASS",
+          "evidence": "Cube_a lifted clear (supporting telemetry: z exceeds 30 mm from f89)."
+        },
+        {
+          "name": "carry",
+          "frame_span": "150-300",
+          "verdict": "PASS",
+          "evidence": "Cube_a carried over cube_b without slip."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "300-400",
+          "verdict": "PASS",
+          "evidence": "Own-execution frame-by-frame f380-424: cube_a seated on cube_b, jaws open and gripper rising by ~f396-400."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "396-412",
+          "verdict": "PASS",
+          "evidence": "Open gripper clears the stack."
+        },
+        {
+          "name": "settle",
+          "frame_span": "397-424",
+          "verdict": "PASS",
+          "evidence": "Dwell f413-424 inspected frame-by-frame: stack stands unchanged (front panel); F3 drift: cube_a final position differs from P1 by ~0.97 mm (PACKAGE/telemetry read, printed per F3) \u2014 sub-visible in video, stack intact with contact; grip constant ~1.445-1.448 rad, no jaw motion; arm near-static (0.33 deg). Contact-free tail ~f400 to f424 = ~25 f (1.25 s) observable incl. dwell. Post-dwell end state judged: stack intact, gripper open and clear. No fail-after-complete event."
+        }
+      ]
+    },
+    "block.spec.spec03.texvar1__P5": {
+      "task": "stack cube_a on cube_b \u2014 MIRROR-CERTIFIED (F7)",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-260",
+          "verdict": "PASS",
+          "evidence": "Long slow reach across the mat toward cube_a (0.5 s steps, all panels)."
+        },
+        {
+          "name": "approach",
+          "frame_span": "260-289",
+          "verdict": "PASS",
+          "evidence": "Gripper descends onto purple cube_a."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "289-320",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f260-360: jaws close on cube_a (~f280-302 grip transition, supporting telemetry) and the cube is held."
+        },
+        {
+          "name": "lift",
+          "frame_span": "320-350",
+          "verdict": "PASS",
+          "evidence": "Cube_a lifted clear (front f310-350; supporting telemetry z exceeds 30 mm from f289, peak z 92 mm at f346)."
+        },
+        {
+          "name": "carry",
+          "frame_span": "350-428",
+          "verdict": "PASS",
+          "evidence": "Cube_a carried toward green cube_b (front f350-420); no slip or drop."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "428-452",
+          "verdict": "PASS",
+          "evidence": "Frame-by-frame f420-470: cube_a lowered onto cube_b f428-442; jaws open ~f442-452; cube stays seated."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "450-508",
+          "verdict": "PASS",
+          "evidence": "Open gripper rises and clears f450-470; arm away for the remainder; no re-contact."
+        },
+        {
+          "name": "settle",
+          "frame_span": "452-508",
+          "verdict": "PASS",
+          "evidence": "Completion (video) ~f452, agreeing with PACKAGE.md telemetry f452. Contact-free tail ~f453 to f508 = ~56 f (2.8 s) observable; stack stands in step frames to f500; no fail-after-complete event."
+        }
+      ]
+    },
+    "block.spec.spec03.texvar1__P5D": {
+      "task": "stack cube_a on cube_b (+12 f dwell) \u2014 MIRROR-CERTIFIED (F7)",
+      "derived_verdict": "PASS",
+      "primitives": [
+        {
+          "name": "reach",
+          "frame_span": "0-260",
+          "verdict": "PASS",
+          "evidence": "Shared prefix with P5 (execution-record prefix verified identical); same reads as P5."
+        },
+        {
+          "name": "approach",
+          "frame_span": "260-289",
+          "verdict": "PASS",
+          "evidence": "As P5."
+        },
+        {
+          "name": "grasp",
+          "frame_span": "289-320",
+          "verdict": "PASS",
+          "evidence": "As P5: cube_a grasped and held."
+        },
+        {
+          "name": "lift",
+          "frame_span": "320-350",
+          "verdict": "PASS",
+          "evidence": "As P5."
+        },
+        {
+          "name": "carry",
+          "frame_span": "350-428",
+          "verdict": "PASS",
+          "evidence": "As P5: cube_a carried to cube_b."
+        },
+        {
+          "name": "place/release",
+          "frame_span": "428-452",
+          "verdict": "PASS",
+          "evidence": "As P5: cube_a placed on cube_b; jaws open ~f442-452."
+        },
+        {
+          "name": "retreat",
+          "frame_span": "450-508",
+          "verdict": "PASS",
+          "evidence": "As P5: open gripper clears."
+        },
+        {
+          "name": "settle",
+          "frame_span": "452-520",
+          "verdict": "PASS",
+          "evidence": "Dwell f509-520 inspected frame-by-frame: stack stands unchanged; F3: zero measured drift (final cube_a identical to P5, telemetry), grip constant 1.450 rad, no jaw motion, arm drift 0.03 deg. Contact-free tail ~f453 to f520 = ~68 f (3.4 s) observable incl. dwell. Post-dwell end state: stack intact, gripper open and clear. No fail-after-complete event."
+        }
+      ]
+    }
+  }
+}
