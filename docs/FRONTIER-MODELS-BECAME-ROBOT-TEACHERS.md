@@ -11,7 +11,7 @@ og_image: /docs/images/hero-one-shared-brain-og.png
 
 ## What I learned judging, solving, and teaching a robot arm with AI models
 
-![Illustration, blueprint style: three SO-101 robot arms on separate workbenches, each contributing model updates to one shared brain drawn above them. A rendered illustration, not a photograph.](/docs/images/hero-one-shared-brain.png)
+![Illustration: three robot arms on benches labeled Startup Desk, Research Bench and Home Workshop, each linked by a dashed line to one shared brain above them, with a zk0.bot QR code in the corner. A rendered illustration, not a photograph.](/docs/images/hero-one-shared-brain.png)
 
 A year ago, frontier models were useless to me for physical robotics.
 
