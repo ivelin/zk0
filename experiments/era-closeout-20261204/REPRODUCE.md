@@ -48,8 +48,9 @@ The dataset card was refreshed on 2026-12-04. What to expect on it now:
   warning before citing anything: pre-enforcement rows are not
   certifications under the current protocol, whatever their labels say.
 - An honest completeness note: 56 of the 103 corpus packages carry all
-  eight recorded evidence components; 19 lack trajectory and replay
-  records, so those packages cannot be replayed from the dataset. The
+  eight recorded evidence components; 19 lack a trajectory record
+  and 19 lack a replay record — 18 lack both — so those packages
+  cannot be replayed from the dataset. The
   card also warns that `corpus-20261201/INDEX.json` points its
   `manifest` and `count_of_record` fields at paths that do not resolve
   inside the dataset — the per-package manifests actually live at
@@ -89,8 +90,8 @@ Open: https://huggingface.co/datasets/zk0bot/prim-001-20261202
 
 What to expect: a short card that calls itself an index pointer, not a
 record home. It points to the GitHub branch in step 3 as the one
-canonical home of the PRIM-001 records, names a pinned commit for them,
-and repeats the status from step 3 — decisions D1–D8 complete, the
+canonical home of the PRIM-001 records, links that branch itself
+(it names no pinned commit), and repeats the status from step 3 — decisions D1–D8 complete, the
 determinism demonstration failed, no verdict issued yet. If the card
 ever carries data files of its own, they will be Hugging Face-native
 artifacts (trace datasets, checkpoints) linked from the GitHub branch

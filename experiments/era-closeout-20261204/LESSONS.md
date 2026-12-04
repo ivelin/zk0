@@ -244,4 +244,6 @@ decisions D1–D8 ruled on 2026-12-02. Its records are public; see
   its place.
 - The FL research agenda that came out of the grid postmortem: ten
   open questions, each with the experiment that would settle it. The
-  agenda file itself is held for now; see [HELD.md](HELD.md).
+  agenda itself is published with the FL records on branch
+  `experiment/fl-grid-20261128`
+  (`experiments/fl-grid-20261128/RESEARCH_AGENDA.md`).
