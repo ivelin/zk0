@@ -79,3 +79,27 @@ founder is interactive on this box: total box load kept inside the ≤70%-while-
 - Determinism demonstration: same cell/seed/budget standard, run twice identically
   (`p1poposgpu_B_eye.spec.spec00_sg0_a1`, `_a2`).
 - **RESULT: PENDING — demonstration launched after this filing; result appended to this record on completion.**
+
+
+---
+
+## Completion of the two demonstrations (appended 2026-12-04)
+
+The two demonstrations left as PENDING above were executed on 2026-12-02 and
+are recorded in full in `POPOS_SEAT_RUN_RECORD.md` §4 of this folder. Both
+configurations **FAIL** the determinism standard: each pair's chunk 0 is
+bit-identical, and each pair diverges in chunk 1. Both pins are therefore
+**PINNED-BUT-NONDETERMINISTIC** — the same defect class as the DGX pin
+(seeded noise is deterministic by construction; the forward pass is not, on
+CPU or CUDA as configured). No verdicts are issued from this seat.
+
+- **Pin `P1-PIN-20261202-02` (CPU) — FAIL.** 288 s per run. Chunk 0
+  bit-identical; chunk 1 actions differ from frame 50 (joint 2: −13.570° vs
+  −13.616°). End states: a1 contacts [platform, world], z_max 0.1054 (no
+  lift); a2 contacts [world], z_max 0.1584 (+5.6 cm).
+- **Pin `P1-PIN-20261202-03` (GPU, RTX 3090) — FAIL.** 46 s per run. Chunk 0
+  bit-identical; chunk 1 actions differ from frame 50 (joint 1: 5.885° vs
+  5.909°). End states: a1 end (0.246, 0.031), z_max 0.1126; a2 end
+  (0.115, 0.029), z_max 0.1331. The GPU configuration is 6.3× faster per
+  cell than this seat's CPU configuration (46 s vs 288 s; DGX CPU was
+  213 s).
