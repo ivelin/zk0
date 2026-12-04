@@ -1,0 +1,563 @@
+{
+  "seed": 20261126,
+  "derived_from": "zk0-qa-resume-20261126/eval/split/split.json",
+  "excluded_episode_indices": [
+    489,
+    499
+  ],
+  "tasks": {
+    "block_stack": {
+      "episodes": [
+        {
+          "episode_index": 411,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 276
+        },
+        {
+          "episode_index": 453,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 269
+        },
+        {
+          "episode_index": 476,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 304
+        },
+        {
+          "episode_index": 479,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 240
+        },
+        {
+          "episode_index": 498,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 250
+        },
+        {
+          "episode_index": 513,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 320
+        },
+        {
+          "episode_index": 514,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 324
+        },
+        {
+          "episode_index": 525,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 244
+        },
+        {
+          "episode_index": 526,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 204
+        },
+        {
+          "episode_index": 527,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 230
+        },
+        {
+          "episode_index": 530,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 250
+        },
+        {
+          "episode_index": 531,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 220
+        },
+        {
+          "episode_index": 539,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 240
+        },
+        {
+          "episode_index": 545,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 190
+        },
+        {
+          "episode_index": 546,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 300
+        },
+        {
+          "episode_index": 548,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 190
+        },
+        {
+          "episode_index": 549,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 250
+        },
+        {
+          "episode_index": 557,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 500
+        }
+      ],
+      "pool_size": 18
+    },
+    "eye_drops_to_basket": {
+      "episodes": [
+        {
+          "episode_index": 1609,
+          "source_policy_type": "diffusion",
+          "recorded_success": 1,
+          "length_frames": 178
+        },
+        {
+          "episode_index": 1618,
+          "source_policy_type": "diffusion",
+          "recorded_success": 1,
+          "length_frames": 323
+        },
+        {
+          "episode_index": 1630,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 115
+        },
+        {
+          "episode_index": 1639,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 153
+        },
+        {
+          "episode_index": 1643,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 129
+        },
+        {
+          "episode_index": 1724,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 154
+        },
+        {
+          "episode_index": 1741,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 148
+        },
+        {
+          "episode_index": 1746,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 149
+        },
+        {
+          "episode_index": 1747,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 143
+        },
+        {
+          "episode_index": 1757,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 140
+        },
+        {
+          "episode_index": 1760,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 140
+        },
+        {
+          "episode_index": 1778,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 145
+        },
+        {
+          "episode_index": 1780,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 159
+        },
+        {
+          "episode_index": 1783,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 149
+        },
+        {
+          "episode_index": 1798,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 145
+        },
+        {
+          "episode_index": 1808,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 222
+        },
+        {
+          "episode_index": 1810,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 162
+        },
+        {
+          "episode_index": 1811,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 144
+        },
+        {
+          "episode_index": 1814,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 160
+        },
+        {
+          "episode_index": 1821,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 474
+        }
+      ],
+      "pool_size": 20
+    },
+    "ring_insert": {
+      "episodes": [
+        {
+          "episode_index": 7,
+          "source_policy_type": "diffusion",
+          "recorded_success": 1,
+          "length_frames": 272
+        },
+        {
+          "episode_index": 11,
+          "source_policy_type": "diffusion",
+          "recorded_success": 1,
+          "length_frames": 236
+        },
+        {
+          "episode_index": 30,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 220
+        },
+        {
+          "episode_index": 31,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 226
+        },
+        {
+          "episode_index": 33,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 240
+        },
+        {
+          "episode_index": 48,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 230
+        },
+        {
+          "episode_index": 50,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 479
+        },
+        {
+          "episode_index": 160,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 239
+        },
+        {
+          "episode_index": 165,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 192
+        },
+        {
+          "episode_index": 167,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 230
+        },
+        {
+          "episode_index": 168,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 236
+        },
+        {
+          "episode_index": 177,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 202
+        },
+        {
+          "episode_index": 179,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 250
+        },
+        {
+          "episode_index": 188,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 224
+        },
+        {
+          "episode_index": 195,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 224
+        },
+        {
+          "episode_index": 198,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 328
+        },
+        {
+          "episode_index": 227,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 380
+        },
+        {
+          "episode_index": 240,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 184
+        },
+        {
+          "episode_index": 242,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 196
+        },
+        {
+          "episode_index": 253,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 224
+        }
+      ],
+      "pool_size": 20
+    },
+    "tool_insert": {
+      "episodes": [
+        {
+          "episode_index": 622,
+          "source_policy_type": "diffusion",
+          "recorded_success": 1,
+          "length_frames": 333
+        },
+        {
+          "episode_index": 629,
+          "source_policy_type": "diffusion",
+          "recorded_success": 1,
+          "length_frames": 304
+        },
+        {
+          "episode_index": 630,
+          "source_policy_type": "diffusion",
+          "recorded_success": 1,
+          "length_frames": 316
+        },
+        {
+          "episode_index": 683,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 638
+        },
+        {
+          "episode_index": 684,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 557
+        },
+        {
+          "episode_index": 697,
+          "source_policy_type": "act",
+          "recorded_success": 1,
+          "length_frames": 364
+        },
+        {
+          "episode_index": 779,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 324
+        },
+        {
+          "episode_index": 784,
+          "source_policy_type": "molmoact2",
+          "recorded_success": 1,
+          "length_frames": 351
+        },
+        {
+          "episode_index": 824,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 340
+        },
+        {
+          "episode_index": 830,
+          "source_policy_type": "grootn1.7",
+          "recorded_success": 1,
+          "length_frames": 330
+        },
+        {
+          "episode_index": 852,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 260
+        },
+        {
+          "episode_index": 859,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 365
+        },
+        {
+          "episode_index": 871,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 331
+        },
+        {
+          "episode_index": 876,
+          "source_policy_type": "pi0",
+          "recorded_success": 1,
+          "length_frames": 350
+        },
+        {
+          "episode_index": 883,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 316
+        },
+        {
+          "episode_index": 885,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 310
+        },
+        {
+          "episode_index": 888,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 333
+        },
+        {
+          "episode_index": 892,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 416
+        },
+        {
+          "episode_index": 902,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 296
+        },
+        {
+          "episode_index": 903,
+          "source_policy_type": "pi0.5",
+          "recorded_success": 1,
+          "length_frames": 358
+        }
+      ],
+      "pool_size": 20
+    },
+    "cable_clip": {
+      "episodes": [
+        {
+          "episode_index": 2164,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 461
+        },
+        {
+          "episode_index": 2169,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 972
+        },
+        {
+          "episode_index": 2170,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 941
+        },
+        {
+          "episode_index": 2183,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 730
+        },
+        {
+          "episode_index": 2190,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 453
+        },
+        {
+          "episode_index": 2193,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 570
+        },
+        {
+          "episode_index": 2194,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 892
+        },
+        {
+          "episode_index": 2195,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 580
+        },
+        {
+          "episode_index": 2200,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 471
+        },
+        {
+          "episode_index": 2208,
+          "source_policy_type": "teleoperated",
+          "recorded_success": 1,
+          "length_frames": 351
+        }
+      ],
+      "pool_size": 10
+    }
+  }
+}
