@@ -421,7 +421,7 @@ Muse is the main driver of zk0 — it runs the pipeline end to end — under my 
 
 Our own audits have already told me the honest status once: the project was auditable, not yet fully re-runnable. I published that gap instead of hiding it, and closing it is the work now.
 
-On December 3 I present this work at the F50 Physical AI Summit at UT Austin. My commitment is plain: after that talk, anyone who sees it — in the room or online — gets public access to completely reproducible versions of the experiments I present. Training. Simulation. Everything. If you cannot re-run it, I should not be on stage claiming it.
+On December 3 I presented this work at the F50 Physical AI Summit at UT Austin. My commitment is plain: after that talk, anyone who sees it — in the room or online — gets public access to completely reproducible versions of the experiments I present. Training. Simulation. Everything. If you cannot re-run it, I should not be on stage claiming it.
 
 ## Reproduce it yourself
 
@@ -454,7 +454,7 @@ And there is a fourth lesson, the one December taught me: a model can learn to i
 
 ## Founding design partners
 
-zk0 is recruiting founding design partners: operators with an SO-100 or SO-101 arm (or an equivalent) who run a node and train with the federation. Your recordings stay on your machine; only the learning moves. The commitment target is **December 10, 2026**. Start with the node guide — [zk0.bot/docs/NODE-OPERATORS.html](https://zk0.bot/docs/NODE-OPERATORS.html) — and the design partners page: [zk0.bot/docs/DESIGN-PARTNERS.html](https://zk0.bot/docs/DESIGN-PARTNERS.html).
+zk0 is recruiting founding design partners: operators with an SO-100 or SO-101 arm (or an equivalent) who run a node and train with the federation. Your recordings stay on your machine; only the learning moves. Start with the node guide — [zk0.bot/docs/NODE-OPERATORS.html](https://zk0.bot/docs/NODE-OPERATORS.html) — and the design partners page: [zk0.bot/docs/DESIGN-PARTNERS.html](https://zk0.bot/docs/DESIGN-PARTNERS.html).
 
 ## Get in touch
 
