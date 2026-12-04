@@ -237,3 +237,78 @@ confirmed by two judges — turns on whether the confirmation panel
 accepts checkable-against-primary-records as reproduction for the
 training and evaluation scores, or holds the re-derivation line. That
 call is theirs, and after them, the founder's.
+
+## Postscript — publication and confirmation panel (2026-12-04, later)
+
+The founder's go-ahead for the G1/G2 publication step was given on
+2026-12-04 at 09:35 CT. The staged tree was re-verified before
+publishing: 14 files, the recorded hashes matched (POSTMORTEM
+`3a517c21…`, PROGRESS_LOG `0c5884f8…`, closed-loop RESULTS
+`8dfa1c32…`, index README `81b8020b…`), and a residual
+private-material scan found no private paths, hostnames, tailnet
+addresses, or credentials — the only personal name present is the
+founder's own, which is also the public GitHub account these records
+are published under. The records were published the same day on
+branch `experiment/fl-grid-20261128`, commit `320705f`, and verified
+from a fresh anonymous clone: all 14 files SHA-256-identical to the
+staged copies. This package gained its step 7 and the corresponding
+links in the same pass (era branch commit `ba7f797`).
+
+The unbiased confirmation panel then ran: Grok Build CLI and agy
+CLI, each briefed only with the public artifacts and the founder's
+standard, neither given the first panel's verdicts or this file's gap
+list. Verdicts are filed with this package's working papers as
+CONFIRM_GROK.md and CONFIRM_AGY.md:
+
+- **Grok: REPRODUCIBLE-WITH-NAMED-GAPS.** The four headline results
+  check against their primary public records, and the corpus count,
+  the closed-loop tally (recomputed from the detail table, including
+  the 30/45/60-second cap sensitivity), the smoothing attempt counts,
+  and the FL arithmetic (per-task means re-weighted to the pool
+  headlines) can be re-derived from those records. Re-running the
+  work itself is blocked by the missing artifacts in its gaps G1–G7.
+- **agy: NOT-REPRODUCIBLE.** The same facts, with the stricter
+  standard held: 11 of 12 FL cells cannot be recomputed from raw
+  data (only Centralized could, via a public Hugging Face repository
+  the walkthrough did not link), 0 of 300 closed-loop episodes can
+  be re-run or video-audited, 0 of 31 smoothing attempts can be
+  re-executed, and the corpus is partial.
+
+The split is the one this file recorded for the first panel: the
+judges agree on the facts and differ on whether checkable against
+primary records counts as reproduced. Under the re-derivation
+standard this reconciliation adopted, the founder's condition —
+*fully* reproducible from public artifacts, confirmed by both
+judges — is **not met**. What remains is the remainder list above,
+now confirmed by both judges rather than asserted by us: FL
+checkpoints, per-episode scoring records, and the pinned evaluation
+script (G1); the closed-loop harness, videos, and checkpoints, with
+determinism absent in principle (G2); corpus evidence completion
+and the INDEX.json pointers (G4/G5); smoothing code and binaries
+(G7).
+
+The confirmation panel also found defects neither the first panel
+nor this pass had named, recorded here so they are not lost:
+
+- **Pilot 2's panel postscript is unverifiable in public.** The
+  LESSONS.md §4 postscript states the ten pilot-2 packages passed
+  the two-judge panel 10/10; no panel verdict files for pilot 2
+  exist on any public branch, pilot 2's published RESULTS.md still
+  says "QUEUED, not judged — this pilot certifies nothing," and
+  HELD.md did not list the verdicts as held. Both judges flagged
+  this (Grok G6; agy G1). Until the verdict files are published or
+  the claim is corrected, that one claim rests on no public primary
+  record.
+- **"19 lack both" is off by one.** Both judges independently
+  counted: 19 packages lack a trajectory and 19 lack a replay
+  record, but only 18 lack both (`tool.twin.ep622` lacks trajectory
+  only; `ring.spec.rd_spec12` lacks replay only). The dataset card
+  and REPRODUCE.md step 2 word it as 19 lacking both.
+- **Small staleness.** REPRODUCE.md step 4 still says the Hugging
+  Face pointer card names a pinned commit (since the G9 fix it links
+  the branch instead); LESSONS.md still says the research agenda
+  file is held (it is published on the FL branch); REPRODUCE.md
+  step 6 says the published matrix log's machine paths were replaced
+  with placeholders, but agy counted 93 local path strings still
+  present in it; and the termination finding's companion code-level
+  verdict file, linked from it, is not on any public branch (agy G4).
