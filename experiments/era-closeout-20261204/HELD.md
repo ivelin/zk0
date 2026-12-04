@@ -2,66 +2,89 @@
 
 This package quotes several records that a guest cannot yet read. That
 is a defect of the package, and the fix is to name them, not to hide
-them. Everything below is held as of 2026-12-04.
+them. Everything below is held as of 2026-12-04, updated the same day
+after the reproducibility reconciliation (see RECONCILIATION.md).
 
 ## Held records
 
-### The FL grid records
+### The FL grid records — sanitised, staged, publication paused
 The progress log, the panel-consolidated postmortem, the three panel
-legs behind it, and the research agenda for the federated learning
-grid. These files contain private machine paths, internal hostnames,
-and operator details from the machines the grid ran on. They have no
-public branch yet. Publishing them takes a sanitising pass — removing
-the private paths without editing the results — and that pass has not
-been done. Until it is, the FL scores in [LESSONS.md](LESSONS.md) rest
-on records only we can read. We say so wherever they are quoted.
+legs behind it, the launch ledger, the extended-run eval log, the
+preregistration, and the research agenda for the federated learning
+grid. These files contained private machine paths, internal hostnames,
+and operator details from the machines the grid ran on.
 
-### The closed-loop evaluation results file
+A sanitising pass was completed on 2026-12-04: the private paths and
+names are removed, no score, verdict, or date was altered, and the
+sanitised copies were verified number-for-number against the
+originals. Publication to a public branch then paused at a runtime
+security stop on the publication route, which requires the founder's
+explicit go-ahead before the git publication step runs. Until that
+go-ahead lands, the FL scores in [LESSONS.md](LESSONS.md) rest on
+records only we can read. We say so wherever they are quoted.
+
+### The closed-loop evaluation results file — same status
 The full results file for the 300-episode closed-loop test, including
-the per-scene detail table and the checkpoint mapping. The mapping
-section names private checkpoint paths. The headline tally (4 passes
-of 300; centralized 2, each federated checkpoint 1, all in the eye
-task) is quoted in [LESSONS.md](LESSONS.md). The full file is held
-until the same sanitising pass is done.
+the per-scene detail table and the checkpoint mapping. It was
+sanitised in the same 2026-12-04 pass and is paused at the same stop.
+The headline tally (4 passes of 300; centralized 2, each federated
+checkpoint 1, all in the eye task) is quoted in
+[LESSONS.md](LESSONS.md).
 
-### The second smoothing pilot's results file
-The frontier-model smoothing pilot's results. It names the machines it
-ran on and refers to other teams' live work on shared machines. Held
-until sanitised. The first pilot's results and the founder-eye
-postmortem rulings are summarised in [LESSONS.md](LESSONS.md); the
-second pilot's per-attempt tables are not public yet.
+### The trained checkpoints, scoring records, and evaluation code
+The FL grid's trained checkpoint weights, the per-episode raw scoring
+records behind the offline table, and the offline evaluation script
+have never been published. Neither have the closed-loop serving and
+evaluation harness, its judge videos, or its checkpoints. Publishing
+the records above lets a guest check every quoted score against its
+primary record; recomputing the scores from raw data needs these
+artifacts too. They are named here so the boundary is exact.
 
-### The daily asset audit files
-The auditor's reports behind the corpus count in [README.md](README.md)
-(the 2026-12-04 report carries the CERTIFIED verdict). These reports
-are working papers full of internal file paths. The count they certify
-is public in this package; the reports themselves are held.
+### The smoothing pilots' code and raw binaries
+Both pilots' candidate trajectory files, rendered panel videos, and
+execution records, and the first pilot's harness code and raw run
+streams, are not public. The pilots' written records are public (see
+"Not held"), so their counts and verdicts can be read; their metrics
+cannot be recomputed from public artifacts.
 
-## Public, but stale
+### The architecture ruling records
+The rulings summarised in [README.md](README.md) and
+[LESSONS.md](LESSONS.md) — the Checker role merged into the Navigator
+(2026-12-02), and the Safety Guard's stop-only authority, fail-closed
+behaviour, and human-acknowledgement resumption (2026-12-03) — are
+recorded in the founder's decision log and in the internal harness
+skill. Neither is a public artifact today. The termination finding
+behind the architecture section is public; see "Not held".
 
-### The sim solutions dataset card
-The dataset at https://huggingface.co/datasets/zk0bot/sim-scene-solutions
-is public, and its files are the public home of the sim solutions. Its
-card text is older than the finished work: it presents a 93-scene index
-from an earlier stage and does not carry the final matrix count
-(100 of 100 at cap) or the corpus count (103 certified packages). The
-card needs a rewrite that adds the final counts and points at this
-package. Until that rewrite lands, [REPRODUCE.md](REPRODUCE.md) step 2
-tells guests exactly what they will and will not find there.
+### The daily asset audit files — one report now public
+The 2026-12-04 auditor's report, which carries the CERTIFIED verdict
+behind the corpus count in [README.md](README.md), is published with
+this package under `records/`. The audit routine's other daily
+reports are working papers full of internal file paths and remain
+held.
 
 ## Not held
 
-For contrast, these are public now, and [REPRODUCE.md](REPRODUCE.md)
-walks a guest through each of them:
+These are public now, and [REPRODUCE.md](REPRODUCE.md) walks a guest
+through each of them:
 
 - The published article:
   https://zk0.bot/frontier-models-became-robot-teachers/
 - The PRIM-001 experiment records, on the GitHub branch
-  `experiment/prim-001-20261202` in the repository `ivelin/zk0`.
+  `experiment/prim-001-20261202` in the repository `ivelin/zk0` —
+  now including the second smoothing pilot's results file, the
+  criteria measurement pass's ratification note, and the complete
+  set of per-run case files.
+- The records published with this package, on the GitHub branch
+  `experiment/era-closeout-20261204`: the complete sim matrix
+  progress log, the 2026-12-04 corpus audit report, and the
+  termination-is-external finding, under `records/`.
 - The PRIM-001 pointer dataset on Hugging Face:
   `zk0bot/prim-001-20261202` (a pointer by design — it holds no copies).
 - The sim scene solutions dataset on Hugging Face:
-  `zk0bot/sim-scene-solutions` (public files; stale card, above).
+  `zk0bot/sim-scene-solutions` (public files; its card was refreshed
+  on 2026-12-04 to carry the final counts and to describe the legacy
+  manifest's labels as they actually read).
 
 ## The rule we are applying
 

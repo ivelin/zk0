@@ -162,9 +162,13 @@ Pilot 2 put a frontier model in the smoother's seat, working from
 everything the first pilot produced. It delivered 10 packages, all
 queued for the panel and none yet judged — this pilot certifies
 nothing. Per scene: eye 2 completions in 5 attempts, block (spec03) 2
-in 5, block (ep411) 1 in 5, cable 0 in 5. On eye and spec03 its
-completions beat the certified baselines but lost to the mechanical
-pilot's best on path quality. It completed ep411, the scene
+in 5, block (ep411) 1 in 5, cable 0 in 5. On eye, one completion
+(Y1) beat the certified baseline on every metric; the other (Y5)
+completed but regressed on reversals — 37 against the baseline's
+27 — so it is not an improvement over the baseline, as its own
+package card states. On spec03 both completions beat the certified
+baseline. All of them lost to the mechanical pilot's best on path
+quality. It completed ep411, the scene
 where every mechanical attempt had failed. By changing one variable at
 a time it also showed why: a short hold at the start of that scene's
 certified solution looks like wasted time and is not — remove it, and
@@ -177,6 +181,12 @@ with the cable. Any clean lift afterwards pulls the cable back out of
 its clip, fast or slow. A retreat designed to let go cleanly works, but
 then the front of the motion no longer seats the cable. The two halves
 have to be designed together. Nobody has done that yet.
+
+**Postscript, 2026-12-04.** The ten pilot-2 packages have since gone
+to the two-judge panel: 10 of 10 passed, both legs, no splits. They
+stand as panel-certified smooth solutions. The pilot still produced
+no cable package — the cable slot in the ten is empty, and the
+count reached ten through the ep411 package.
 
 **Lessons:**
 

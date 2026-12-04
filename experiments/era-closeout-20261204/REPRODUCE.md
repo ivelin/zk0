@@ -5,9 +5,10 @@ need a web browser and, for the last steps, `git`. No account on our
 systems, and no access to our machines, is needed for any of it.
 
 Read the expectations before you start. Two of them will save you from
-misreading what you find: the Hugging Face dataset card is older than
-the final corpus count, and the public PRIM-001 records are a pointer
-structure by design — one home per record, links everywhere else.
+misreading what you find: the Hugging Face dataset still carries a
+legacy 93-row index from an earlier stage alongside the finished
+corpus, and the public PRIM-001 records are a pointer structure by
+design — one home per record, links everywhere else.
 
 ## 1. Read the published article
 
@@ -16,45 +17,52 @@ Open: https://zk0.bot/frontier-models-became-robot-teachers/
 What to expect: a first-person account of the judging, solving, and
 teaching stages of this work, with a December 3 update covering the
 federated grid, the closed-loop test, and the program those results set
-in motion. It is the narrative version of this package. The numbers in
-[LESSONS.md](LESSONS.md) should agree with the numbers there; where the
-article corrects its own earlier version, it flags the correction in
-place.
+in motion. It is the narrative version of this package.
+
+One warning, because the two texts do not fully agree: the article was
+last updated on 2026-12-03, before the extended federated run was cut.
+It describes that run as still training and gives its curve only
+through round 150; [LESSONS.md](LESSONS.md) records the round-200 cut
+and its score. The article's grid table also carries the SC-EXPERT
+scope-control cell and omits two cells the close-out table includes
+(SC-LORA64 and S2-COMP10), and its telling of the sim count jumps from
+93 scenes to 100 without the cap explanation. Where the article and
+this package differ, [LESSONS.md](LESSONS.md) and the grid records
+govern — the article is the earlier narrative, not the record.
 
 ## 2. Inspect the sim scene solutions dataset
 
 Open: https://huggingface.co/datasets/zk0bot/sim-scene-solutions
 
-What to expect on the dataset card, as it stands today:
+The dataset card was refreshed on 2026-12-04. What to expect on it now:
 
-- A description of the certified solutions for the twin-suite scenes,
-  with the original set of 20 solutions and per-task counts.
-- A section titled "Complete 93-scene index" describing a file called
-  `manifest.jsonl` at the dataset root: 93 rows, one per scene and task
-  pair, with per-task totals (block 21, eye 21, tool 12, cable 27,
-  ring 12).
-- A "Corrections" section. Read it before citing anything. It states
-  that rows produced under the earlier, pre-enforcement harness are
-  labelled EXECUTED and are not certified under the current protocol,
-  and it lists the scenes re-certified under the current protocol,
-  which live in the dataset under the `certified/` folder.
+- The final counts: the matrix reached 100 of 100 scenes at its cap of
+  20 per task on 2026-12-01, and the certified corpus in the
+  `corpus-20261201/` folder stands at 103 packages (block 20, eye 20,
+  tool 20, ring 21, cable 22), independently audited on 2026-12-04.
+- The legacy `manifest.jsonl` at the dataset root, described as what it
+  is: an earlier stage's 93-row index, kept as history. Its rows'
+  status labels read as they were written — most say "certified
+  (register)…", some say "physics-verified…", and only three rows were
+  produced under the current enforced protocol. Read the card's
+  warning before citing anything: pre-enforcement rows are not
+  certifications under the current protocol, whatever their labels say.
+- An honest completeness note: 56 of the 103 corpus packages carry all
+  eight recorded evidence components; 19 lack trajectory and replay
+  records, so those packages cannot be replayed from the dataset. The
+  card also warns that `corpus-20261201/INDEX.json` points its
+  `manifest` and `count_of_record` fields at paths that do not resolve
+  inside the dataset — the per-package manifests actually live at
+  `tasks/<task>/<family>/<pkg>/package.json`.
 - A licence line: CC BY 4.0.
 
-What you will **not** see on that card: the final corpus count of 103
-certified packages, or the 100-of-100 matrix count. The card predates
-the finished matrix and has not been rewritten to carry those counts.
-We state the counts, and the audit behind them, in
-[README.md](README.md) and [LESSONS.md](LESSONS.md); the card is listed
-in [HELD.md](HELD.md) as a public surface that still needs updating.
-Do not take the 93-row index as the current corpus — it is the index of
-an earlier stage, kept as history.
-
 To look inside the dataset: use the "Files and versions" tab on the
-same page. You should find the folders the card describes — `scenes/`,
-`solutions/`, `provenance/`, `controllers/`, `criteria/`, and
-`certified/` — and `manifest.jsonl` at the root. Each manifest row
-names its scene, its solution file, and a SHA-256 hash, so any file you
-download can be checked against the hash in its row.
+same page. You should find `scenes/`, `solutions/`, `provenance/`,
+`criteria/`, `certified/`, and `corpus-20261201/` — and `manifest.jsonl`
+at the root. There is no `controllers/` folder; an earlier version of
+the card claimed one, and the refreshed card corrects that. For the
+rows that name a single SHA-256 hash, any file you download can be
+checked against the hash in its row (`sha256sum <file>`).
 
 ## 3. Read the PRIM-001 experiment records on GitHub
 
@@ -102,18 +110,54 @@ credentials. The branch holds the PRIM-001 records from step 3. The
 repository's own README, on this branch, is the same front page you saw
 in the browser, including the "Start here" table.
 
-## 6. What you cannot reproduce from public artifacts — yet
+## 6. Read the records published with this package
+
+The close-out package itself is a branch of the same repository:
+
+```bash
+git checkout experiment/era-closeout-20261204
+ls experiments/era-closeout-20261204/records/
+```
+
+What to expect in `records/`:
+
+- `MATRIX_PROGRESS_LOG.md` — the complete sim matrix log, running to
+  the 100-of-100 completion entries of 2026-12-01. This is the tally
+  the corpus count in step 2 rests on. (Paths to our machines are
+  replaced with placeholders; no entry's result was altered.)
+- `AUDITOR-20261204.md` — the independent auditor's report of
+  2026-12-04, which rechecked the corpus count three ways and issued
+  the CERTIFIED verdict quoted in [README.md](README.md).
+- `TERMINATION_FINDING.md` — the finding behind the architecture
+  section: no current driver model emits a "done" signal, so the
+  Navigator owns completion.
+
+The PRIM-001 branch (steps 3 and 5) also gained records on 2026-12-04:
+the second smoothing pilot's results file, the criteria measurement
+pass's ratification note (the founder's 2026-12-03 ruling that set the
+8.2-second window and the ~1-second contact boundary the measurement
+pass had filed as candidates), and the previously missing per-run case
+files for the popos! ladder and determinism runs.
+
+## 7. What you cannot reproduce from public artifacts — yet
 
 Be clear-eyed about the boundary:
 
 - The FL grid's full records (the progress log, the panel-consolidated
-  postmortem, and the research agenda) are not on a public branch yet.
-  The scores in [LESSONS.md](LESSONS.md) are quoted from those records.
-  A guest cannot re-derive them from public artifacts today.
-- The closed-loop evaluation's full per-scene results file is not
-  public yet. The headline tally in [LESSONS.md](LESSONS.md) is quoted
-  from it.
-- The second smoothing pilot's results file is not public yet.
+  postmortem, the research agenda, and the rest) are not on a public
+  branch yet. Sanitised copies were prepared and verified on
+  2026-12-04; their publication is paused at a security stop pending
+  the founder's go-ahead. The scores in [LESSONS.md](LESSONS.md) are
+  quoted from those records. A guest cannot re-derive them from
+  public artifacts today.
+- The closed-loop evaluation's full per-scene results file is in the
+  same paused pass. The headline tally in [LESSONS.md](LESSONS.md) is
+  quoted from it.
+- Even once those records are public, the trained checkpoints, the
+  per-episode scoring records, and the evaluation code remain
+  unpublished, so the scores will be checkable against their records
+  rather than recomputable from raw data. [HELD.md](HELD.md) names
+  each of these.
 
-[HELD.md](HELD.md) lists each of these, with the reason it is held.
+[HELD.md](HELD.md) lists each held item, with the reason it is held.
 When a held record is published, this file will gain a step for it.

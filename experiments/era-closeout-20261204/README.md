@@ -15,6 +15,12 @@ the results, because most of what this era produced was lessons.
 - [REPRODUCE.md](REPRODUCE.md) — step-by-step instructions for a guest to
   check the public artifacts with no access to our machines.
 - [HELD.md](HELD.md) — what is not public yet, named plainly, and why.
+- [RECONCILIATION.md](RECONCILIATION.md) — the two reproducibility
+  judges' verdicts reconciled: where they agreed, where their standards
+  differed, and what was fixed.
+- `records/` — primary records published with this package: the
+  complete sim matrix progress log, the 2026-12-04 corpus audit
+  report, and the termination-is-external finding.
 
 ## The era in one page
 
