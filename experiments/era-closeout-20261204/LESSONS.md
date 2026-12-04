@@ -64,8 +64,10 @@ What failed, plainly:
   completion test. That step never ran. The grid ran one seed only, so
   the honest output is a screening result, not a verdict.
 - **One whole arm produced nothing.** SC-FULLFT was voided after the
-  training process was killed by the machine's memory protection running
-  under stale thresholds. Its record also carries an unresolved
+  training process was killed. The postmortem records the kill as
+  earlyoom-class — consistent with the machine's memory protection
+  running under stale thresholds, but not proven, because the killer's
+  journal was never read. Its record also carries an unresolved
   conflict: one ruling says paused, the close-out table says void.
 - **S2-K100-QA-STEP ended at 25 of 30 rounds** by founder ruling on
   2026-12-03. A resume defect had overwritten two clients' round-25
@@ -142,11 +144,16 @@ defect, and it is fixed in how packages are judged now.
 The founder-eye review produced rulings we now work under:
 
 - A task undone after completion is a failure, in its own class:
-  fail-after-complete. The window for it was later measured and set at
-  8.2 seconds — the longest delay before a post-completion catch seen
-  in the certified corpus.
-- Brief contact and sustained contact are separated at about 1 second,
-  from measured contact-episode durations.
+  fail-after-complete. Its window is 8.2 seconds — the longest delay
+  before a post-completion catch seen in the certified corpus. That
+  number came in two steps: a criteria measurement pass measured it
+  and filed it as a candidate, adopting nothing itself, and the
+  founder then ratified it as the set value on 2026-12-03.
+- Brief contact and sustained contact are separated at about 1 second.
+  That boundary came from the same two steps: the measurement pass
+  measured contact-episode durations and filed the boundary as a
+  candidate, and the founder ratified it at the same time on
+  2026-12-03.
 - Contact through the retreat is a defect in the certified cable
   baseline itself, not acceptable execution. The baseline is flagged
   for re-solving.
@@ -157,13 +164,13 @@ queued for the panel and none yet judged — this pilot certifies
 nothing. Per scene: eye 2 completions in 5 attempts, block (spec03) 2
 in 5, block (ep411) 1 in 5, cable 0 in 5. On eye and spec03 its
 completions beat the certified baselines but lost to the mechanical
-pilot's best on path quality. Its clearest win was ep411, the scene
+pilot's best on path quality. It completed ep411, the scene
 where every mechanical attempt had failed. By changing one variable at
 a time it also showed why: a short hold at the start of that scene's
 certified solution looks like wasted time and is not — remove it, and
 the arm drops the cube in the same spot every time.
 
-Cable gave the pilot its deepest result, and it is a negative one. At
+The cable result from this pilot was negative. At
 the end of the best cable stream, the gripper jaw is still carrying the
 cable's weight. Seating only completes if the retreat stays in contact
 with the cable. Any clean lift afterwards pulls the cable back out of

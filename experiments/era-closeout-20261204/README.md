@@ -43,7 +43,7 @@ eye task. The other four tasks passed zero times under every checkpoint.
 
 **Smoothing.** We tried to make certified solutions smoother: fewer
 pauses, fewer reversals, shorter paths. Simple mechanical re-timing
-worked on some scenes and broke others in instructive ways. A second
+worked on some scenes and broke others. A second
 pilot, where a frontier model did the smoothing, solved one scene the
 mechanical method could not solve at all — and failed all five of its
 cable attempts. Cable smoothing is still unsolved.
