@@ -139,25 +139,54 @@ pass's ratification note (the founder's 2026-12-03 ruling that set the
 pass had filed as candidates), and the previously missing per-run case
 files for the popos! ladder and determinism runs.
 
-## 7. What you cannot reproduce from public artifacts — yet
+## 7. Read the FL grid and closed-loop records
+
+Open: https://github.com/ivelin/zk0/tree/experiment/fl-grid-20261128
+
+What to expect: the federated grid's own records, published on
+2026-12-04 — the preregistration, the progress log, the launch ledger,
+the extended-run eval log, the research agenda, the postmortem, and
+the three independent panel legs behind the postmortem — under
+`experiments/fl-grid-20261128/`. The closed-loop evaluation's full
+per-scene results file is on the same branch, at
+`experiments/closed-loop-eval-20261201/RESULTS.md`. These are the
+primary records behind the FL scores and the closed-loop tally in
+[LESSONS.md](LESSONS.md), so every quoted number can now be checked
+against its source.
+
+From the clone in step 5:
+
+```bash
+git checkout experiment/fl-grid-20261128
+ls experiments/fl-grid-20261128/
+```
+
+The published copies are sanitised: machine paths, hostnames, and
+account details are replaced with placeholders such as `<run-home>/`.
+No score, count, date, hash, or verdict was changed — the sanitised
+files were verified number-for-number against the originals before
+publication, and after publication the branch was verified by a fresh
+clone with every file's SHA-256 matching the staged copies.
+
+## 8. What you cannot reproduce from public artifacts — yet
 
 Be clear-eyed about the boundary:
 
-- The FL grid's full records (the progress log, the panel-consolidated
-  postmortem, the research agenda, and the rest) are not on a public
-  branch yet. Sanitised copies were prepared and verified on
-  2026-12-04; their publication is paused at a security stop pending
-  the founder's go-ahead. The scores in [LESSONS.md](LESSONS.md) are
-  quoted from those records. A guest cannot re-derive them from
-  public artifacts today.
-- The closed-loop evaluation's full per-scene results file is in the
-  same paused pass. The headline tally in [LESSONS.md](LESSONS.md) is
-  quoted from it.
-- Even once those records are public, the trained checkpoints, the
-  per-episode scoring records, and the evaluation code remain
-  unpublished, so the scores will be checkable against their records
-  rather than recomputable from raw data. [HELD.md](HELD.md) names
-  each of these.
+- The FL and closed-loop records are public now (step 7), but the
+  trained checkpoints, the per-episode scoring records, and the
+  evaluation code remain unpublished, so the scores are checkable
+  against their records rather than recomputable from raw data.
+  [HELD.md](HELD.md) names each of these.
+- The closed-loop tally is checkable against its published results
+  file, but an exact re-run is not possible even in principle: the
+  record itself shows the serving path was nondeterministic on every
+  pinned seat. The harness code, judge videos, and checkpoints behind
+  it also remain unpublished.
+- The corpus gaps in step 2 stand: 19 of the 103 certified packages
+  carry no trajectory or replay record in the dataset, so those
+  solutions cannot be replayed from public artifacts, and the
+  smoothing pilots' metrics rest on code and binaries that are not
+  public. [HELD.md](HELD.md) names these too.
 
 [HELD.md](HELD.md) lists each held item, with the reason it is held.
 When a held record is published, this file will gain a step for it.

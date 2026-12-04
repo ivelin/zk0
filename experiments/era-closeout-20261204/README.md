@@ -21,6 +21,11 @@ the results, because most of what this era produced was lessons.
 - `records/` — primary records published with this package: the
   complete sim matrix progress log, the 2026-12-04 corpus audit
   report, and the termination-is-external finding.
+- The FL grid and closed-loop records — the primary records behind
+  this package's federated-learning sections — live on their own
+  branch,
+  [`experiment/fl-grid-20261128`](https://github.com/ivelin/zk0/tree/experiment/fl-grid-20261128);
+  [REPRODUCE.md](REPRODUCE.md) step 7 walks through them.
 
 ## The era in one page
 

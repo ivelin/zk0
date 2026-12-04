@@ -3,11 +3,12 @@
 This package quotes several records that a guest cannot yet read. That
 is a defect of the package, and the fix is to name them, not to hide
 them. Everything below is held as of 2026-12-04, updated the same day
-after the reproducibility reconciliation (see RECONCILIATION.md).
+after the reproducibility reconciliation and the FL records
+publication (see RECONCILIATION.md).
 
 ## Held records
 
-### The FL grid records — sanitised, staged, publication paused
+### The FL grid records — published 2026-12-04
 The progress log, the panel-consolidated postmortem, the three panel
 legs behind it, the launch ledger, the extended-run eval log, the
 preregistration, and the research agenda for the federated learning
@@ -17,19 +18,24 @@ and operator details from the machines the grid ran on.
 A sanitising pass was completed on 2026-12-04: the private paths and
 names are removed, no score, verdict, or date was altered, and the
 sanitised copies were verified number-for-number against the
-originals. Publication to a public branch then paused at a runtime
-security stop on the publication route, which requires the founder's
-explicit go-ahead before the git publication step runs. Until that
-go-ahead lands, the FL scores in [LESSONS.md](LESSONS.md) rest on
-records only we can read. We say so wherever they are quoted.
+originals. Publication then paused at a runtime security stop on the
+publication route, which required the founder's explicit go-ahead.
+The go-ahead was given on 2026-12-04, and the sanitised records are
+now public on the GitHub branch `experiment/fl-grid-20261128`, under
+`experiments/fl-grid-20261128/`; [REPRODUCE.md](REPRODUCE.md) step 7
+walks a guest through them. This section stays in the file as the
+record of why they were held, and for how long; the records
+themselves are no longer held.
 
-### The closed-loop evaluation results file — same status
+### The closed-loop evaluation results file — published 2026-12-04
 The full results file for the 300-episode closed-loop test, including
 the per-scene detail table and the checkpoint mapping. It was
-sanitised in the same 2026-12-04 pass and is paused at the same stop.
-The headline tally (4 passes of 300; centralized 2, each federated
-checkpoint 1, all in the eye task) is quoted in
-[LESSONS.md](LESSONS.md).
+sanitised in the same 2026-12-04 pass and published with the FL grid
+records, on the same branch, at
+`experiments/closed-loop-eval-20261201/RESULTS.md`. The headline tally
+(4 passes of 300; centralized 2, each federated checkpoint 1, all in
+the eye task) quoted in [LESSONS.md](LESSONS.md) can now be checked
+against it directly.
 
 ### The trained checkpoints, scoring records, and evaluation code
 The FL grid's trained checkpoint weights, the per-episode raw scoring
@@ -79,6 +85,10 @@ through each of them:
   `experiment/era-closeout-20261204`: the complete sim matrix
   progress log, the 2026-12-04 corpus audit report, and the
   termination-is-external finding, under `records/`.
+- The FL grid records and the closed-loop evaluation results file,
+  on the GitHub branch `experiment/fl-grid-20261128`: the grid
+  records under `experiments/fl-grid-20261128/` and the results file
+  under `experiments/closed-loop-eval-20261201/`.
 - The PRIM-001 pointer dataset on Hugging Face:
   `zk0bot/prim-001-20261202` (a pointer by design — it holds no copies).
 - The sim scene solutions dataset on Hugging Face:
