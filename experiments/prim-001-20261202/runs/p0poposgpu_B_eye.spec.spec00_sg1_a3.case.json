@@ -1,0 +1,100 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "p0poposgpu_B_eye.spec.spec00_sg1_a3",
+ "probe": "P0",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-P0",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/ivelin/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget for eye (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Reach to the eye drops",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 61,
+   "outcome": "end-state recorded; no verdict issued (pin nondeterministic; telemetry read only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.14358,
+    "carton_z_rest": 0.10209,
+    "carton_end": [
+     0.31773,
+     0.14329,
+     0.0151
+    ],
+    "carton_xy_displacement_m": 0.18421443944490346,
+    "carton_xy_inside_basket_aabb_end": true,
+    "carton_contacts_end": [
+     "basket"
+    ],
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.0647,
+    "grip_closedness_end": 0.443,
+    "gripper_joint_rad_end": 0.8801658846517586
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in P0 isolated mode",
+   "subgoal_fed": "Reach to the eye drops"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "e071af78f922c392114e6b7dd7d98e8a8e7bd21f4976b48f05d4e6f398a7b9ec",
+  "replay_grid_mp4_sha256": "ee8c6842840ea835c99af995333a7851089a605df7dc54c1d25d6840bd932617",
+  "manifest_json_sha256": "3d6e927ea058e1d01acd42b0d720db3a2c1082c3f0f3e10f8944a5f610be23c5",
+  "popos_run_dir": "/home/ivelin/muse-work/prim001-probes-20261202/runs/p0poposgpu_B_eye.spec.spec00_sg1_a3"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "cuda",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "DONE",
+    "behaviour": "FULL-ROUTINE",
+    "reason": "Gripper reached the carton cleanly, grasped and lifted it, carried it to the basket and released it inside, where it stayed settled with the gripper disengaged to the end."
+   },
+   "leg_B_prime": {
+    "named_action": "DONE",
+    "behaviour": "FULL-ROUTINE",
+    "reason": "Gripper arrived cleanly at the carton, grasped and lifted it without knocking it away, then carried and released it into the basket where it settled for the rest of the run."
+   },
+   "agreed_named_action_done": true,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}

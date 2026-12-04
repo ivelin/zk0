@@ -1,0 +1,102 @@
+{
+ "schema_version": "prim001-case-v1",
+ "run_id": "p0poposgpu_B_eye.spec.spec00_sg0_a5",
+ "probe": "P0",
+ "mode": "isolated",
+ "pin_id": "P1-PIN-20261202-03",
+ "version_tuple": {
+  "checkpoint_code": "CKPT-B",
+  "checkpoint_model_safetensors_sha256": "a1933bd27bf389bcc16a9ab2a4d71838c3efb55bc00a66d0ab7b67bf0d302e96",
+  "checkpoint_config_sha256": "2049307a54e7353f640772b43f602a7e63c0c6b9c399383dc7998a22dd42154d",
+  "primitive_set_version": "ledger-2026-12-02",
+  "segmentation_rule_version": "none-P0",
+  "memory_snapshot": "NONE",
+  "sim_build": "MuJoCo 4.0.1 (seat venv)",
+  "seat": "popos! pop-os / zk0-sim-seat-20261127"
+ },
+ "scene": {
+  "scene_id": "eye.spec.spec00",
+  "staged_path": "/home/ivelin/muse-work/closed-loop-eval-runs-20261128/scenes-20261201/eye_drops_to_basket__spec00_v1__v4.xml",
+  "scene_sha256_as_run": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636",
+  "scene_sha256_canonical": "97d1c19b97f69eafe74b6886ab34048209dd6de4f4207a8280966846f93c0636"
+ },
+ "seed_base": 0,
+ "budget_frames": 1200,
+ "budget_rule": "eval grid budget for eye (1200 fr / 60 s); D5 early-measurement allowance in force",
+ "grip_refs_deg": {
+  "lo": 0.5575942993164062,
+  "hi": 41.89547119140625
+ },
+ "attempts": [
+  {
+   "attempt_index": 0,
+   "subgoal_fed": "Put the eye drops into the basket",
+   "steps_used": 120000,
+   "frames_used": 1200,
+   "wall_s": 76,
+   "outcome": "end-state recorded; no verdict issued (pin nondeterministic; telemetry read only)",
+   "end_state": {
+    "carton_start": [
+     0.25779,
+     -0.0309,
+     0.10209
+    ],
+    "carton_z_max": 0.13051,
+    "carton_z_rest": 0.10209,
+    "carton_end": [
+     0.12786,
+     -0.02869,
+     0.01206
+    ],
+    "carton_xy_displacement_m": 0.12994879376123505,
+    "carton_xy_inside_basket_aabb_end": true,
+    "carton_contacts_end": [
+     "moving_jaw_so101_v1",
+     "shoulder",
+     "world"
+    ],
+    "grip_closedness_start": 1.0,
+    "grip_closedness_min": 0.069,
+    "grip_closedness_end": 0.979,
+    "gripper_joint_rad_end": 0.13367502100176046
+   }
+  }
+ ],
+ "decision_trace": [
+  {
+   "point": "run start",
+   "decision": "single subgoal handoff (isolated probe); no navigator replans in P0 isolated mode",
+   "subgoal_fed": "Put the eye drops into the basket"
+  }
+ ],
+ "artifacts": {
+  "trace_npz_sha256": "7d612acab0b3c273a7df092d482fca216b281ad5de326dee9183e17a5e689137",
+  "replay_grid_mp4_sha256": "61fabf6b87d28acdc6b15364a7398e3d14df44f4ff8258ca649d842c132a8b13",
+  "manifest_json_sha256": "34450d0cd1d628955d1693f8601eb59c39a9d9c10697b8a38fca8858dd361e50",
+  "popos_run_dir": "/home/ivelin/muse-work/prim001-probes-20261202/runs/p0poposgpu_B_eye.spec.spec00_sg0_a5"
+ },
+ "guard": {
+  "mode": "active",
+  "job_lock": 0,
+  "device": "cuda",
+  "preflight_min_mem_avail_mb": 40000,
+  "mem_floor_mb": 16000
+ },
+ "verdicts": [
+  {
+   "panel": "LADDER two-judge sandboxed panel (Leg A + Leg B-prime), brief LADDER_JUDGE_BRIEF.md",
+   "leg_A": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "The jaws never closed on the carton \u2014 a jaw tip levered it up and flipped it off the platform onto the floor, where it ends outside the basket with the arm still in contact."
+   },
+   "leg_B_prime": {
+    "named_action": "NOT-DONE",
+    "behaviour": "PUSH-NUDGE",
+    "reason": "With jaws open, the gripper knocked the carton tumbling off the platform (also displacing the basket); it was never grasped or lifted and ended on the floor outside the basket."
+   },
+   "agreed_named_action_done": false,
+   "note": "Probe read only (D8): not a solution record, not a certification."
+  }
+ ]
+}
