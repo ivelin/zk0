@@ -60,3 +60,8 @@ The lane's internal progress log and internal placement/hand-off notes are not p
 - Smoothing-skill review: smoothing-skill-review-20261203/EXPERT_1_CLAUDE.md (+ duration addendum), EXPERT_3_GROK.md (+ duration addendum). The agy expert files are held this pass (private machine paths), named in the staging manifest.
 - Founder-eye postmortem: founder-eye-postmortem-20261203/ (3 experts + RECONCILIATION.md).
 - Criteria measurement pass: criteria-measurement-pass-20261203/REPORT.md (+ PHASE1_INVENTORY.md, RUN_LOG.md) — candidates derived, no thresholds set.
+
+## Update 2026-12-03 — frontier-model smoother pilot 2
+
+- `smooth-resolve-pilot-2-20261203/PREREGISTRATION.md` + `ATTEMPTS.md` — pilot 2 pre-registration (roster frozen per F10; criteria as ratified 2026-12-03) and every attempt design logged before execution.
+- `smooth-resolve-pilot-2-20261203/panel-queue/*/PACKAGE.md` — 10 panel-ready packages (ep411 E5 + dwell, eye Y1/Y5 + dwells, spec03 P1/P5 + dwells), QUEUED, not judged; cable slot is a shortfall (0/5 completers, mechanism in the lane RESULTS, held locally this pass — it carries a private machine path).
