@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/reference")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-v2-20261122/reference")
 import numpy as np
 import refcore  # noqa
 from refcore import Ref

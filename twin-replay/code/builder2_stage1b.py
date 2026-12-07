@@ -6,7 +6,7 @@ import json, sys
 from pathlib import Path
 import numpy as np
 import mujoco
-W = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
+W = Path("$HOME/muse-work/zk0-study001-twin-20261122")
 sys.path.insert(0, str(W / "code"))
 import importlib.util
 spec = importlib.util.spec_from_file_location("s1", str(W / "code" / "builder2_stage1.py"))

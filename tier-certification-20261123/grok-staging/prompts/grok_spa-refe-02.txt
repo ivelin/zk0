@@ -66,7 +66,7 @@ Judge only from the sheets. Do not open any other file, do not look
 for other verdicts, do not speculate about frames you cannot see.
 
 
-Judge exactly these 25 episodes. Every episode in this run uses Rule C (Referential Description). For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only, against that episode's own task string. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes. Every episode in this run uses Rule C (Referential Description). For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only, against that episode's own task string. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep440 — sheets/spa__ep440.jpg — task: "Put the crushed soda can between the airplane toy without propellers and the green pencil sharpener in the bowl."
 - ep441 — sheets/spa__ep441.jpg — task: "Move the crushed soda can lying between the yellow pen and the airplane toy with propellers into the bowl."

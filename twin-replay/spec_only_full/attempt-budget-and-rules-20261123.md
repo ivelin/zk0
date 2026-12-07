@@ -87,13 +87,13 @@ never silently skipped.
 
 Availability — CORRECTED 2026-11-23 ~19:10 CT (supersedes the
 ~14:31 CT check below the line in the session record):
-- Grok Build CLI: /home/openclaw/.local/bin/grok on the DGX reports
+- Grok Build CLI: $HOME/.local/bin/grok on the DGX reports
   "grok 1.0.88 (2fe3608f7398) [stable]" (symlink to ~/.grok/bin/grok).
   The 14:31 check missed it because the non-login SSH PATH does not
   include ~/.local/bin. (A separate fleet install, grok-1.0.70 under
-  /home/openclaw/fleet/shared/, also exists; the ~/.local/bin one is
+  $HOME/fleet/shared/, also exists; the ~/.local/bin one is
   the route.)
-- Gemini Antigravity (agy): /home/openclaw/.local/bin/agy on the DGX
+- Gemini Antigravity (agy): $HOME/.local/bin/agy on the DGX
   reports 1.5.15. The binary's timestamp is 2026-11-23 15:39 CT —
   installed AFTER the 14:31 check (Cos installed it at the founder's
   direction; signed in as the founder's Google account, starter tier,

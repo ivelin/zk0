@@ -53,7 +53,7 @@ BINDING INPUT + STANDARD NOTES (supersede any sheet description above):
   final gripper state in your one-line evidence.
 
 
-Judge exactly these 14 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 14 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep25 — gemini/sheets-dense/bb-push-green__ep25.png — task: "push the green button"
 - ep26 — gemini/sheets-dense/bb-push-green__ep26.png — task: "push the green button"

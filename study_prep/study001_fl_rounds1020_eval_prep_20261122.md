@@ -4,7 +4,7 @@ Status: **PREP COMPLETE, staged for tonight's final eval batch.** Founder approv
 
 ## 1. Checkpoints located; defect confirmed
 
-As-saved FL round checkpoints live in `/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_<N>` (rounds 1–30). Read directly this session: **rounds 10 and 20 carry the same defect as rounds 1/15/29** — `config.json` `input_features` declares only `observation.images.front` + `observation.images.top`, each [3,240,320], no wrist. They are also *unpackaged* raw server saves: `policy_preprocessor.json` has an empty rename map, and there is no normalizer state file and no `tokenizer/` dir (round 30 received the D-9 packaging at packaging time; rounds 1–29 never did).
+As-saved FL round checkpoints live in `$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_<N>` (rounds 1–30). Read directly this session: **rounds 10 and 20 carry the same defect as rounds 1/15/29** — `config.json` `input_features` declares only `observation.images.front` + `observation.images.top`, each [3,240,320], no wrist. They are also *unpackaged* raw server saves: `policy_preprocessor.json` has an empty rename map, and there is no normalizer state file and no `tokenizer/` dir (round 30 received the D-9 packaging at packaging time; rounds 1–29 never did).
 
 ## 2. Repaired copies (originals untouched)
 

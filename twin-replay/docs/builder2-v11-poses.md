@@ -1,6 +1,6 @@
 # Builder 2 (Poses) — Twin-Suite v1.1 Report (2026-11-22)
 
-Workdir: `/home/openclaw/muse-work/zk0-study001-twin-20261122/`. CPU-only, `nice -n 10`,
+Workdir: `$HOME/muse-work/zk0-study001-twin-20261122/`. CPU-only, `nice -n 10`,
 no GPU touched (DGX training undisturbed). All changes logged contemporaneously in
 `validation/param-changelog.md` entries B2-0…B2-5. Code: `code/builder2_stage1.py`,
 `code/builder2_stage1b.py`, `code/builder2_stage1c.py`, `code/builder2_stage1d.py`,

@@ -4,7 +4,7 @@ Reads candidates/anchor from each file's v11_repair block (written by stage 2); 
 import json
 from pathlib import Path
 import numpy as np
-W = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122"); SC = W / "scenes"
+W = Path("$HOME/muse-work/zk0-study001-twin-20261122"); SC = W / "scenes"
 cal = json.loads((SC / "calibration_v2.json").read_text())
 H = np.array(cal["H_pixel_to_matlocal"]); X0 = cal["x0_near_edge_world_x"]; V0 = cal["v0_arm_centreline"]
 M = np.array(json.loads((SC / "calibration_fk_affine.json").read_text())["M"], float)

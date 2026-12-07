@@ -6,7 +6,7 @@ import torch
 from loguru import logger
 logger.remove()
 logger.add(sys.stderr, level="INFO")
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-repro-stageA-20261121")
+sys.path.insert(0, "$HOME/muse-work/zk0-repro-stageA-20261121")
 from src.common.utils import load_lerobot_dataset
 from src.training.model_utils import get_model
 from src.training.train import train

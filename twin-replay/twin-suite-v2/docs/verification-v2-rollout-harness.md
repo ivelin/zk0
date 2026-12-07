@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-22 · **Verifier:** Muse subagent, separate context, raw artifacts only
 **Subject:** `rollout-harness-v2.md` (Stage 1.4 part 1), DGX
-`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/harness/`
+`$HOME/muse-work/zk0-study001-twin-v2-20261122/harness/`
 **Governing:** twin-suite-v2-preregistration-20261122.md §4
 
 ## Verdicts

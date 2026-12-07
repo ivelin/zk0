@@ -1,6 +1,6 @@
 import numpy as np, json, glob, os
 from PIL import Image, ImageDraw
-W="/home/openclaw/muse-work/zk0-study001-twin-20261122"
+W="$HOME/muse-work/zk0-study001-twin-20261122"
 FR=W+"/frames"; OUT=W+"/scenes"; OVL=OUT+"/overlays"
 det=json.load(open(OUT+"/detections_px.json"))
 det4=json.load(open(OUT+"/detections4_px.json"))

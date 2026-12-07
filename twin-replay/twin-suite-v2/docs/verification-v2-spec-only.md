@@ -6,7 +6,7 @@
 **Builder report:** `twin-suite-v2-docs/spec-only-v2.md`
 **Governing text:** `twin-suite-v2-preregistration-20261122.md`, Amendment 2 §A2.1 / §A2.2
 **Artifacts verified (DGX, read-only + scratch re-runs):**
-`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/spec_only/` —
+`$HOME/muse-work/zk0-study001-twin-v2-20261122/spec_only/` —
 `generate_spec_only.py`, `specs/specs.json`, `specs/*.md`, `scenes/` (100 XMLs),
 `suite_manifest.json`, `validate_spec_only.py`, `settle_check.json`, `runs/settle1/` guard record.
 Cross-sources: `twin-suite-v2-docs/parameter-audit-v2.md` (§3.1 table) and the frozen v1.1
@@ -214,11 +214,11 @@ separate from both the builder and the original verifier above.
 `spec-only-v2.md`. The original verification above is unaltered; its
 CERTIFIED-WITH-FINDINGS verdict stands for the pre-pass artifacts.
 **Artifacts checked (DGX, read-only):**
-`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/spec_only/` —
+`$HOME/muse-work/zk0-study001-twin-v2-20261122/spec_only/` —
 `generate_spec_only.py`, `specs/specs.json`, `suite_manifest.json`,
 `runs/hygiene1/scene_hashes_pre.txt` + `scene_hashes_post.txt`, the two
 amended spec docs; cross-traced in the frozen v1 tree
-`/home/openclaw/muse-work/zk0-study001-twin-20261122/code/`
+`$HOME/muse-work/zk0-study001-twin-20261122/code/`
 (`build_scenes.py`, `twin_params.py`).
 
 Post-pass file identities recomputed by this verifier, matching §8's
@@ -305,7 +305,7 @@ Traced independently by this verifier in the v1 lineage:
 ### 5. No v1.1 file modified — PASS
 
 `find` over the entire frozen v1 tree
-(`/home/openclaw/muse-work/zk0-study001-twin-20261122/`) for files newer
+(`$HOME/muse-work/zk0-study001-twin-20261122/`) for files newer
 than 2026-11-23 00:00 returns 0 files; the tree's latest mtime is
 2026-11-22 20:00. All hygiene-pass mtimes (2026-11-23 ~03:09) are inside
 the v2 `spec_only/` workdir only. This verifier's own access was

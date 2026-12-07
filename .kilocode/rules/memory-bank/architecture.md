@@ -179,7 +179,7 @@ The server evaluates the global model on all client tasks as well as additional 
 ⚠️ **MANDATORY**: These constraints must be included in EVERY task, subtask, and mode transition:
 
 ### 1. Working Directory Constraint
-- **Write Location**: File modifications and changes only within the local project repository root directory (/home/ivelin/zk0)
+- **Write Location**: File modifications and changes only within the local project repository root directory ($HOME/zk0)
 - **Read Access**: Read operations allowed in all workspace folders, including lerobot and flower
 - **No External Changes**: No modifications to sibling or parent directories outside the project root
 - **Scope Limitation**: All development work must remain within the project root directory

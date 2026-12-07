@@ -5,8 +5,8 @@ import sys
 from pathlib import Path
 import numpy as np
 from PIL import Image
-TWIN = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122/frames")
-EVAL = Path("/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122")
+TWIN = Path("$HOME/muse-work/zk0-study001-twin-20261122/frames")
+EVAL = Path("$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122")
 def mad(a, b):
     x = np.asarray(Image.open(a), dtype=np.int16); y = np.asarray(Image.open(b), dtype=np.int16)
     if x.shape != y.shape: return (f"SHAPE {x.shape} vs {y.shape}", 1.0)

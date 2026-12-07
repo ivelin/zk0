@@ -94,7 +94,7 @@ session"). The mandatory label appears verbatim in §8 (and §10 reporting):
 ## 5. Appendix A — recomputation from the DGX split
 
 Source read on the DGX (2026-11-22, via `~/workspace/tools/dgx.sh`):
-`/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/split/split.json`
+`$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/split/split.json`
 (seed 20261122, per_task 20).
 
 - Split lists 20 episodes per task, 100 total. Tool_insert split list includes

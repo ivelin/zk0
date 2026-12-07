@@ -9,7 +9,7 @@ can the vendored fingers hold a 30 mm / 20 g cube by friction alone?
 """
 import os, sys, json
 os.environ.setdefault("MUJOCO_GL", "egl")
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/harness")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-v2-20261122/harness")
 import numpy as np, mujoco
 import sim_runner as SR
 

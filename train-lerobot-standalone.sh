@@ -184,7 +184,7 @@ execute_docker_training() {
     DOCKER_CMD="$DOCKER_CMD -v $(pwd)/outputs:/workspace/outputs"
     DOCKER_CMD="$DOCKER_CMD -v /tmp:/tmp"
     # Mount Hugging Face cache directory for model persistence
-    DOCKER_CMD="$DOCKER_CMD -v $HOME/.cache/huggingface:/home/user_lerobot/.cache/huggingface"
+    DOCKER_CMD="$DOCKER_CMD -v $HOME/.cache/huggingface:$HOME/.cache/huggingface"
     DOCKER_CMD="$DOCKER_CMD -w /workspace"
     DOCKER_CMD="$DOCKER_CMD $DOCKER_IMAGE"
     DOCKER_CMD="$DOCKER_CMD sh -c \"uv pip install --no-cache-dir --no-build-isolation -r requirements.txt && PYTHONPATH=/workspace python -m lerobot.scripts.train \
