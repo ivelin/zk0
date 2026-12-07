@@ -41,7 +41,7 @@ this folder mirror the repo path `tier-certification-20261123/`).
   blind primary judging (separate-context subagents, briefs in this
   folder) → cleanliness pass (CLEAN/RECOVERED/INCIDENT, one-line
   incidents) → seeded 20% blind re-judge (seed 20261123) → Grok leg
-  (DGX /home/openclaw/.local/bin/grok, contact sheets, web search
+  (DGX $HOME/.local/bin/grok, contact sheets, web search
   off, rc recorded per run) → register append via add_source.py →
   review pack (all FAILs, all contested, seeded PASS samples seed
   20261118 split by cleanliness subset).

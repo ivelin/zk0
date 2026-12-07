@@ -1,7 +1,7 @@
 import numpy as np, json, glob, os
 from PIL import Image
 from scipy import ndimage
-FR="/home/openclaw/muse-work/zk0-study001-twin-20261122/frames"
+FR="$HOME/muse-work/zk0-study001-twin-20261122/frames"
 res={}
 for d in sorted(glob.glob(FR+"/*")):
     ep=os.path.basename(d)
@@ -22,7 +22,7 @@ for d in sorted(glob.glob(FR+"/*")):
              "TR":pts[np.argmax(df)].tolist(),"BL":pts[np.argmin(df)].tolist(),
              "centroid":[float(xs.mean()),float(ys.mean())],"area":int(len(xs))}
     res[ep]=corners
-json.dump(res,open("/home/openclaw/muse-work/zk0-study001-twin-20261122/scenes/mat_corners.json","w"),indent=1)
+json.dump(res,open("$HOME/muse-work/zk0-study001-twin-20261122/scenes/mat_corners.json","w"),indent=1)
 arr={k:v for k,v in res.items() if v}
 import collections
 for c in ["TL","TR","BR","BL","centroid"]:

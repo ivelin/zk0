@@ -27,12 +27,12 @@
 # lock per block via run_guarded. Exactly one lock layer per block.
 # Blocks are resumable: re-running skips DONE blocks and resumes an
 # interrupted block from its latest complete checkpoint.
-W=/home/openclaw/muse-work/zk0-study001-20261119
+W=$HOME/muse-work/zk0-study001-20261119
 S=$W/run/scripts
 T=$W/run/train
-PYB=/home/openclaw/muse-work/zk0-bench-20261117/venv/bin/python
-export HF_HOME=/home/openclaw/muse-work/zk0-bench-20261117/hf
-LOCK=/home/openclaw/fleet/bin/fleet-lock
+PYB=$HOME/muse-work/zk0-bench-20261117/venv/bin/python
+export HF_HOME=$HOME/muse-work/zk0-bench-20261117/hf
+LOCK=$HOME/fleet/bin/fleet-lock
 mkdir -p $T
 log(){ echo "[seq $(date -u +%FT%TZ)] $*" >> $T/sequence.log; echo "[seq] $*"; }
 st(){ $PYB $S/seq_status.py "$1" "$2" $3 >> $T/sequence.log 2>&1; }

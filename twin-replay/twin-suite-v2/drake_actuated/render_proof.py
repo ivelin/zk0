@@ -1,8 +1,8 @@
 import os, sys, json
 os.environ.setdefault("DK_CONTACT", "hydro")
-HERE = "/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/drake_actuated"
+HERE = "$HOME/muse-work/zk0-study001-twin-v2-20261122/drake_actuated"
 sys.path.insert(0, HERE)
-sys.path.insert(0, "/home/openclaw/muse-work/zk0-study001-twin-20261122/code")
+sys.path.insert(0, "$HOME/muse-work/zk0-study001-twin-20261122/code")
 import numpy as np
 from PIL import Image
 import twin_params as P

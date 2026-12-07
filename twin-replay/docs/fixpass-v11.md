@@ -1,6 +1,6 @@
 # Twin-Suite v1.1 — FIX-PASS Report (builder: fix-pass, single sequential writer)
 
-Workdir: `/home/openclaw/muse-work/zk0-study001-twin-20261122/`
+Workdir: `$HOME/muse-work/zk0-study001-twin-20261122/`
 Applied: 2026-11-22, DGX clock — all changelog entries FP-1…FP-13 stamped
 2026-11-22 19:22 CST, each from a fresh `date` read taken immediately before
 its append. CPU-only, `nice -n 10`, DGX training undisturbed. No full

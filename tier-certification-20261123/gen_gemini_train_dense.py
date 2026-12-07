@@ -8,10 +8,10 @@ Sheets: gemini/sheets-dense-arm/armnet__ep<idx>.png (front+top)."""
 import csv, os
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-AUDIT = "/home/hatch/workspace/research_notes/zk0-bench003-design-20261119/training-demo-audit-20261123"
+AUDIT = "$HOME/workspace/research_notes/zk0-bench003-design-20261119/training-demo-audit-20261123"
 OUT = os.path.join(BASE, "gemini-staging", "prompts-dense")
 os.makedirs(OUT, exist_ok=True)
-WD = "/home/openclaw/muse-work/zk0-tier10h-cert-20261123"
+WD = "$HOME/muse-work/zk0-tier10h-cert-20261123"
 
 OVERRIDE = """BINDING INPUT + STANDARD NOTES (supersede any sheet description above):
 - Each sheet is a DENSE 16-frame sheet (PNG): FOUR rows of 8 frames.

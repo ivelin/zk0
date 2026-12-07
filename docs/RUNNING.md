@@ -60,7 +60,7 @@ docker run --gpus all --shm-size=10.24gb \
   -v $(pwd):/workspace \
   -v $(pwd)/outputs:/workspace/outputs \
   -v /tmp:/tmp \
-  -v $HOME/.cache/huggingface:/home/user_lerobot/.cache/huggingface \
+  -v $HOME/.cache/huggingface:$HOME/.cache/huggingface \
   -w /workspace \
   zk0 flwr run . local-simulation-serialized-gpu --run-config "num-server-rounds=5"
 ```

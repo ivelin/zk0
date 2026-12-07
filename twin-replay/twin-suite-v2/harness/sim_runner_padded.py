@@ -41,11 +41,11 @@ import numpy as np
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 
-V1 = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
-V2 = Path("/home/openclaw/muse-work/zk0-study001-twin-v2-20261122")
+V1 = Path("$HOME/muse-work/zk0-study001-twin-20261122")
+V2 = Path("$HOME/muse-work/zk0-study001-twin-v2-20261122")
 SCENES = V2 / "scenes-v2"
-RECORDS = Path("/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/records")
-FL_PY = "/home/openclaw/muse-work/zk0-study001-fl-20261121/venv/bin/python"
+RECORDS = Path("$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/records")
+FL_PY = "$HOME/muse-work/zk0-study001-fl-20261121/venv/bin/python"
 sys.path.insert(0, str(V1 / "code"))
 import twin_params as P  # v1.1, read-only
 

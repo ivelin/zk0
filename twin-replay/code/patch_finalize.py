@@ -1,6 +1,6 @@
 import numpy as np, json, glob, os
 from PIL import Image, ImageDraw
-W="/home/openclaw/muse-work/zk0-study001-twin-20261122"
+W="$HOME/muse-work/zk0-study001-twin-20261122"
 FR=W+"/frames"; OUT=W+"/scenes"; OVL=OUT+"/overlays"
 det=json.load(open(OUT+"/detections_px.json"))
 cal=json.load(open(OUT+"/calibration_v2.json")); H=np.array(cal["H_pixel_to_matlocal"]); Hinv=np.linalg.inv(H)

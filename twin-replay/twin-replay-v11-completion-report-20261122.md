@@ -203,7 +203,7 @@ tuning sensitivity.
 
 ## Files
 
-- DGX workdir (full record): /home/openclaw/muse-work/zk0-study001-twin-20261122/
+- DGX workdir (full record): $HOME/muse-work/zk0-study001-twin-20261122/
 - Notes mirror: twin-suite-v11-docs/ beside this report in
   ~/workspace/research_notes/zk0-bench003-design-20261119/
 - GitHub: ivelin/zk0 @ study001/fl-substrate-20261121, twin-replay/

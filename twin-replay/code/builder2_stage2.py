@@ -5,7 +5,7 @@ import json, hashlib
 from pathlib import Path
 import numpy as np
 
-W = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
+W = Path("$HOME/muse-work/zk0-study001-twin-20261122")
 SC = W / "scenes"
 cal = json.loads((SC / "calibration_v2.json").read_text())
 H = np.array(cal["H_pixel_to_matlocal"]); X0 = cal["x0_near_edge_world_x"]; V0 = cal["v0_arm_centreline"]

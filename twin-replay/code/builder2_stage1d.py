@@ -7,7 +7,7 @@ import json, sys
 from pathlib import Path
 import numpy as np
 import mujoco
-W = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
+W = Path("$HOME/muse-work/zk0-study001-twin-20261122")
 sys.path.insert(0, str(W / "code"))
 src = Path(W / "code" / "builder2_stage1.py").read_text()
 exec(src.split("archive = []")[0])

@@ -8,7 +8,7 @@ DGX clone's local HEAD `334eda3` carries the identical synthesis commit
 message/content lineage).
 **Method:** every count below was recomputed by the verifier's own scripts
 from the raw `rollouts.jsonl` records and `traj_*.npz` files on the DGX
-(`/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/controls_battery/`),
+(`$HOME/muse-work/zk0-study001-twin-v2-20261122/controls_battery/`),
 not from the builder's `analyze.py` output. Wilson intervals recomputed
 (z = 1.96). No rollouts were re-run. Battery outputs were read-only.
 

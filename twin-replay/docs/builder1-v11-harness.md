@@ -5,7 +5,7 @@ solver-failure, peg jitter, pose sampler, param hash). Full re-validation
 was NOT run — poses and scene templates are being fixed in parallel.
 All work CPU-only, `nice -n 10`, ≤1 process at a time, DGX training
 undisturbed. Python: MuJoCo 4.0.1 venv
-`/home/openclaw/muse-work/zk0-sim-v01-20261115/.venv`.
+`$HOME/muse-work/zk0-sim-v01-20261115/.venv`.
 
 **Inherited-process disclosure (required):** the validation set doubles as
 the tuning set — v1's global changes were iterated against the same 100
@@ -41,7 +41,7 @@ variant: planar ≤3.0 cm (block/eye/tool), ring ≤2.0 cm when not engaged
 `nominal_secondary_passes` per task.
 
 ## Fix 3 — FPS (F-05)
-Dataset metadata `/home/openclaw/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101/meta/info.json`
+Dataset metadata `$HOME/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101/meta/info.json`
 says **fps = 20**. v1 ran at 20; v1.1 runs at 20 — value unchanged,
 provenance fixed: `twin_params.py` now reads FPS from that file at import
 (fallback 20.0). The preregistration's "30 fps" text is superseded by the

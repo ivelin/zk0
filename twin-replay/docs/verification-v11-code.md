@@ -109,7 +109,7 @@ referenced nowhere — a duplicated source of truth that can silently diverge.
 ## Check 3 — F-05 closure (replay fps)
 
 CLOSED, independently verified at the source. I read
-/home/openclaw/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101/meta/info.json
+$HOME/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101/meta/info.json
 myself: top-level "fps": 20, and video.fps = 20 for front/top/wrist.
 twin_params.py:24-28 reads FPS from exactly that file at import
 (fallback 20.0 = the verified value). The code path uses it:

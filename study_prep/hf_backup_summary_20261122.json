@@ -7,7 +7,7 @@
     "remote_size": 1197789224,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30"
+    "local_source": "$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30"
   },
   {
     "repo": "zk0bot/study001-specialist-block-stack",
@@ -17,7 +17,7 @@
     "remote_size": 906712552,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_block_stack/out/checkpoints/003000/pretrained_model"
+    "local_source": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_block_stack/out/checkpoints/003000/pretrained_model"
   },
   {
     "repo": "zk0bot/study001-specialist-eye-drops",
@@ -27,7 +27,7 @@
     "remote_size": 906712552,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_eye_drops/out/checkpoints/003000/pretrained_model"
+    "local_source": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_eye_drops/out/checkpoints/003000/pretrained_model"
   },
   {
     "repo": "zk0bot/study001-specialist-ring-insert",
@@ -37,7 +37,7 @@
     "remote_size": 906712552,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_ring_insert/out/checkpoints/003000/pretrained_model"
+    "local_source": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_ring_insert/out/checkpoints/003000/pretrained_model"
   },
   {
     "repo": "zk0bot/study001-specialist-tool-insert",
@@ -47,7 +47,7 @@
     "remote_size": 906712552,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_tool_insert/out/checkpoints/003000/pretrained_model"
+    "local_source": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_tool_insert/out/checkpoints/003000/pretrained_model"
   },
   {
     "repo": "zk0bot/study001-specialist-cable-clip",
@@ -57,7 +57,7 @@
     "remote_size": 906712552,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/spec_cable_clip/out/checkpoints/003000/pretrained_model"
+    "local_source": "$HOME/muse-work/zk0-study001-20261119/run/train/spec_cable_clip/out/checkpoints/003000/pretrained_model"
   },
   {
     "repo": "zk0bot/study001-centralized-cexp",
@@ -67,7 +67,7 @@
     "remote_size": 906712552,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model"
+    "local_source": "$HOME/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model"
   },
   {
     "repo": "zk0bot/onarm-ft-base-so101",
@@ -77,7 +77,7 @@
     "remote_size": 906712552,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-onarm-20261117/ft/outputs/ft_base/checkpoints/010000/pretrained_model"
+    "local_source": "$HOME/muse-work/zk0-onarm-20261117/ft/outputs/ft_base/checkpoints/010000/pretrained_model"
   },
   {
     "repo": "zk0bot/onarm-ft-zk0-so101",
@@ -87,6 +87,6 @@
     "remote_size": 1197789256,
     "hash_match": true,
     "status": "OK",
-    "local_source": "/home/openclaw/muse-work/zk0-onarm-20261117/ft/outputs/ft_zk0/checkpoints/010000/pretrained_model"
+    "local_source": "$HOME/muse-work/zk0-onarm-20261117/ft/outputs/ft_zk0/checkpoints/010000/pretrained_model"
   }
 ]

@@ -21,7 +21,7 @@ recommendations are made here; this is the fact base only.
 Dataset: `armnet/armnetbench_v01_lerobot_so101` at pinned revision
 `1db69c82b589c7172ee31a6b8f7ef58d1fc2c663` (Apache-2.0), LeRobot v3.0,
 20 fps; on-disk root on the DGX Spark:
-`/home/openclaw/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101`.
+`$HOME/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101`.
 The set is the frozen held-out split the Study 001 evals consumed,
 exactly as recorded in the eval layer's own split record
 (`run/eval-traj-20261122/split/split.json`, seed `20261122`,
@@ -101,7 +101,7 @@ sample is a random draw and is reported as drawn.)
 
 **(d) Grok Build CLI leg (external vendor, blind).** The Grok
 Build CLI was located on the DGX at
-`/home/openclaw/.local/bin/grok` (grok 1.0.88 (2fe3608f7398)
+`$HOME/.local/bin/grok` (grok 1.0.88 (2fe3608f7398)
 [stable]) — the earlier same-day report that it was not installed
 was a too-narrow search; this audit's wide-net search (fleet
 directories, all readable homes, /usr/local/bin, /opt, snap,
@@ -244,13 +244,13 @@ antigravity CLI binary in any readable home's ~/.local/bin,
 /usr/local/bin, snap/bin, linuxbrew bin, or npm globals (the
 only antigravity-named paths found are OpenClaw source files for
 a google-antigravity auth extension, not a CLI). Two homes
-(/home/username, /home/gh-runner) are not readable by the audit
-account and /home/zk0bot is not accessible; the search evidence
+($HOME, $HOME) are not readable by the audit
+account and $HOME is not accessible; the search evidence
 covers every location the audit can read. A different
 Gemini-family CLI IS present — `gemini` (Google Gemini CLI
-0.26.0) in /home/linuxbrew/.linuxbrew/bin — but it is not
+0.26.0) in $HOME/.linuxbrew/bin — but it is not
 configured: it exits with "Please set an Auth method in your
-/home/openclaw/.gemini/settings.json or specify one of the
+$HOME/.gemini/settings.json or specify one of the
 following environment variables before running: GEMINI_API_KEY,
 GOOGLE_GENAI_USE_VERTEXAI, GOOGLE_GENAI_USE_GCA". No credentials
 were improvised and no sign-in was attempted. **The Gemini leg

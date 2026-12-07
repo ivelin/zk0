@@ -324,7 +324,7 @@ Design (when the gate opens):
 
 ## Files
 
-- DGX workdir (full record): /home/openclaw/muse-work/zk0-study001-twin-20261122/
+- DGX workdir (full record): $HOME/muse-work/zk0-study001-twin-20261122/
 - Notes mirror: twin-suite-v1-docs/ (scene inventory, physics parameters,
   asset inventory, pose estimation, twin validation report, 4
   verification reports) beside this report in

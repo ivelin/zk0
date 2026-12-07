@@ -57,7 +57,7 @@ BINDING INPUT + STANDARD NOTES (supersede any sheet description above):
   final gripper state in your one-line evidence.
 
 
-Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes. For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep25 — gemini/sheets-dense/rc-cube-drawer__ep25.png — task: "Put the blue cube on the table into the open drawer, then close the drawer."
 - ep26 — gemini/sheets-dense/rc-cube-drawer__ep26.png — task: "Put the blue cube on the table into the open drawer, then close the drawer."

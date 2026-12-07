@@ -6,22 +6,22 @@ World frame: origin at arm base centre, x forward, y left, z up, tabletop z=0.
 """
 from pathlib import Path
 
-TWIN = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
-RECORDS = Path("/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/records")
-SPLIT = Path("/home/openclaw/muse-work/zk0-study001-20261119/run/eval-traj-20261122/split/split.json")
-ARM_XML = "/home/openclaw/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"
+TWIN = Path("$HOME/muse-work/zk0-study001-twin-20261122")
+RECORDS = Path("$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/records")
+SPLIT = Path("$HOME/muse-work/zk0-study001-20261119/run/eval-traj-20261122/split/split.json")
+ARM_XML = "$HOME/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"
 ARM_MESHDIR = "assets"  # scenes/assets is a symlink to the vendored model assets (meshdir resolves relative to the scene file)
-ARM_ASSETS_TARGET = "/home/openclaw/muse-work/zk0-sim-v01-20261115/sim/model/assets"
+ARM_ASSETS_TARGET = "$HOME/muse-work/zk0-sim-v01-20261115/sim/model/assets"
 
 # FPS RESOLUTION (v1.1, F-05): the pre-registration text says "30 fps", but
 # the registered rate is the DATASET's own rate. Resolved from the dataset's
-# own metadata: /home/openclaw/muse-work/zk0-onarm-20261117/data/
+# own metadata: $HOME/muse-work/zk0-onarm-20261117/data/
 # armnetbench_v01_lerobot_so101/meta/info.json field "fps" = 20 (verified
 # 2026-11-22 by Builder 1). v1 ran at 20 fps (correct value, unproven
 # provenance); v1.1 runs at 20 fps, read from that metadata file at import
 # so the rate can never silently diverge from the dataset again.
 import json as _json
-DATASET_META = Path("/home/openclaw/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101/meta/info.json")
+DATASET_META = Path("$HOME/muse-work/zk0-onarm-20261117/data/armnetbench_v01_lerobot_so101/meta/info.json")
 try:
     FPS = float(_json.loads(DATASET_META.read_text())["fps"])
 except Exception:

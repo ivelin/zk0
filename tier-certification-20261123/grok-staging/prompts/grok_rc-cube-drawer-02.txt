@@ -43,7 +43,7 @@ Judge only from the sheets. Do not open any other file, do not look
 for other verdicts, do not speculate about frames you cannot see.
 
 
-Judge exactly these 25 episodes of the RoboColosseum dataset "cube-drawer". For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: /home/openclaw/muse-work/zk0-tier10h-cert-20261123
+Judge exactly these 25 episodes of the RoboColosseum dataset "cube-drawer". For each one, open the contact-sheet image with your image/file reading tool and judge from the sheet only. Working directory: $HOME/muse-work/zk0-tier10h-cert-20261123
 
 - ep25 — sheets/rc-cube-drawer__ep25.jpg
 - ep26 — sheets/rc-cube-drawer__ep26.jpg

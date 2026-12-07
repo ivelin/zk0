@@ -15,15 +15,15 @@ corner deviation per envelope-corners-v2.json.
 import json, re, shutil, subprocess, sys, time
 from pathlib import Path
 
-V1 = Path("/home/openclaw/muse-work/zk0-study001-twin-20261122")
-V2 = Path("/home/openclaw/muse-work/zk0-study001-twin-v2-20261122")
+V1 = Path("$HOME/muse-work/zk0-study001-twin-20261122")
+V2 = Path("$HOME/muse-work/zk0-study001-twin-v2-20261122")
 BAT = V2 / "controls_battery"
 SCENES = BAT / "scenes-battery"
 OUT = BAT / "out"
-SIM_PY = "/home/openclaw/muse-work/zk0-sim-v01-20261115/.venv/bin/python"
-DK_PY = "/home/openclaw/muse-work/zk0-sim-eval2-20261115/drake/venv/bin/python3"
+SIM_PY = "$HOME/muse-work/zk0-sim-v01-20261115/.venv/bin/python"
+DK_PY = "$HOME/muse-work/zk0-sim-eval2-20261115/drake/venv/bin/python3"
 PADDED = str(V2 / "scenes-v2/arm/so101_new_calib_padded.xml")
-ORIG_INCLUDE = "/home/openclaw/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"
+ORIG_INCLUDE = "$HOME/muse-work/zk0-sim-v01-20261115/sim/model/so101_new_calib.xml"
 
 VALIDATED = {
     "block_stack": [411, 453, 489, 498, 499, 527, 546, 549],
@@ -37,9 +37,9 @@ MANIPULATED = {"block_stack": ["cube_a", "cube_b"], "eye_drops_to_basket": ["car
 CORNERS = ["pose_+x", "pose_-x", "pose_+y", "pose_-y", "friction_low", "friction_high",
            "mass_low", "mass_high"]
 CKPTS = [  # id, path -- from controls/controls-manifest.json (pinned, Part A)
-    ("base", "/home/openclaw/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"),
-    ("fl_round_30_a5repair", "/home/openclaw/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30_a5repair"),
-    ("c_exp", "/home/openclaw/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model"),
+    ("base", "$HOME/.cache/huggingface/hub/models--lerobot--smolvla_base/snapshots/5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6"),
+    ("fl_round_30_a5repair", "$HOME/muse-work/zk0-study001-fl-20261121/outputs/2026-11-21_14-56-47/models/checkpoint_round_30_a5repair"),
+    ("c_exp", "$HOME/muse-work/zk0-study001-20261119/run/train/centralized/out/checkpoints/015000/pretrained_model"),
 ]
 
 def padded_copy(src: Path, dst: Path):

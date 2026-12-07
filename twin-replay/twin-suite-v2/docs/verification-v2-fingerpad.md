@@ -1,7 +1,7 @@
 # Twin-Suite v2 — Independent Verification: Finger-Pad Fix
 
 **Date:** 2026-11-22 · **Verifier:** Muse subagent, separate context, raw artifacts only
-**Subject:** `fingerpad-fix-v2.md`, DGX `/home/openclaw/muse-work/zk0-study001-twin-v2-20261122/`
+**Subject:** `fingerpad-fix-v2.md`, DGX `$HOME/muse-work/zk0-study001-twin-v2-20261122/`
 **Governing:** twin-suite-v2 preregistration §4; Amendment 2 §A2.2. Prior blocker record: `verification-v2-rollout-harness.md` (blocker CONFIRMED).
 
 ## Verdict: CERTIFIED-WITH-FINDINGS
@@ -12,7 +12,7 @@ Every decisive claim in the fix report reproduces — most of them **exactly**, 
 
 ## 1. Pad sourcing — CONFIRMED with two lineage findings
 
-- **Menagerie source exists as claimed:** `/home/openclaw/muse-work/zk0-sim-v01-20261115/menagerie/robotstudio_so101/so101.xml` (mtime 2026-11-15, md5 `1470b615…`) contains `fixed_jaw_box1..7`, `moving_jaw_box1..3`, the tip capsule (`fixed_jaw_box3`), and the split gripper-part collision meshes (`wrist_roll_follower_so101_gripper_part0_v1.stl`, `moving_jaw_so101_gripper_part{0,1}_v1.stl`).
+- **Menagerie source exists as claimed:** `$HOME/muse-work/zk0-sim-v01-20261115/menagerie/robotstudio_so101/so101.xml` (mtime 2026-11-15, md5 `1470b615…`) contains `fixed_jaw_box1..7`, `moving_jaw_box1..3`, the tip capsule (`fixed_jaw_box3`), and the split gripper-part collision meshes (`wrist_roll_follower_so101_gripper_part0_v1.stl`, `moving_jaw_so101_gripper_part{0,1}_v1.stl`).
 - **Verbatim port verified for every ported geom:** all `fixed_jaw_box1..7` and `moving_jaw_box1..3` pos/size values in `scenes-v2/arm/so101_new_calib_padded.xml` match the Menagerie file exactly; only the class changed (`collision_gripper` → `collision`, group 3), as declared. The part meshes are present, with `maxhullvert="64"` as upstream.
 - **Authored pads match the report's table exactly:** `finger_pad_fixed` box centre (−0.0105, 0, −0.080), half-size (0.0025, 0.010, 0.023); `finger_pad_moving` centre (−0.009, −0.048, 0.01875), half-size (0.003, 0.030, 0.006), `euler="0 0 −0.13"`. The in-file comments carry the same labels as the report: fixed face plane / z-span / y-half **[MEASURED]**, thickness **[ESTIMATE]**; moving y-span / z / half-thickness **[MEASURED]**, face plane **[ESTIMATE]**, pre-tilt **[MEASURED-EST]** with the −0.35 → +0.22 correction narrative. No unlabelled authored dimension found.
 - **Full-mesh finger geoms visual-only in the copy only:** in the padded copy, both original full-mesh collision geoms (body `gripper`: `wrist_roll_follower_so101_v1`; body `moving_jaw_so101_v1`: `moving_jaw_so101_v1`) carry `group=2 contype=0 conaffinity=0`. The vendored original still carries them as plain `class="collision"` (grep-verified).
@@ -72,7 +72,7 @@ Read directly from `smoke/base_final/rollouts.jsonl` (unpadded) and `smoke/padde
 
 ## 6. Guard mirror — BROKEN, independently confirmed
 
-The builder's §7 note is accurate. Guard log (`smoke/guard-padded1/guard/guard.log`) records three mirror attempts to `hatch@100.64.115.122:…/guard-mirror-fingerpad`, each `MIRROR FAIL rc=255`, "ssh: connect to host 100.64.115.122 port 22: Connection refused"; telemetry survives only in the on-box guard rundir. **Verifier's own bounded probe from the DGX (this session):** TCP connect to 100.64.115.122:22 → Connection refused; `ssh -o ConnectTimeout=5 hatch@100.64.115.122` → Connection refused, rc 255. The off-box mirror path is indeed broken from the DGX in this environment (the Muse VM exposes no direct tailnet sshd; it is reached via the runtime proxy). No no-mirror override was used by the builder; the same limitation applies to this verification's smoke-free probe runs, which needed no guard (short CPU-only probes).
+The builder's §7 note is accurate. Guard log (`smoke/guard-padded1/guard/guard.log`) records three mirror attempts to `<user>@<tailnet-ip>:…/guard-mirror-fingerpad`, each `MIRROR FAIL rc=255`, "ssh: connect to host <tailnet-ip> port 22: Connection refused"; telemetry survives only in the on-box guard rundir. **Verifier's own bounded probe from the DGX (this session):** TCP connect to <tailnet-ip>:22 → Connection refused; `ssh -o ConnectTimeout=5 <user>@<tailnet-ip>` → Connection refused, rc 255. The off-box mirror path is indeed broken from the DGX in this environment (the Muse VM exposes no direct tailnet sshd; it is reached via the runtime proxy). No no-mirror override was used by the builder; the same limitation applies to this verification's smoke-free probe runs, which needed no guard (short CPU-only probes).
 
 ## Summary of findings
 

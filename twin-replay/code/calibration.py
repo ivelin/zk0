@@ -15,7 +15,7 @@ H=homography(CORNERS_PX,LOCAL)
 def px2local(px):
     p=H@np.array([px[0],px[1],1.0]); return (p[:2]/p[2])  # (u,v)
 # Anchors: FK home gripper world (0.115,0.005) median over episodes; plate centre px in ep411 ~(440,255)
-fk=json.load(open("/home/openclaw/muse-work/zk0-study001-twin-20261122/scenes/fk_tiepoints.json"))
+fk=json.load(open("$HOME/muse-work/zk0-study001-twin-20261122/scenes/fk_tiepoints.json"))
 G=np.array([v["first"]["gripper_xyz"] for v in fk.values()]); gmed=np.median(G,0)
 print("FK home gripper median xyz",gmed, "spread std",G.std(0))
 plate_px=np.array([440,255]); base_px=np.array([285,565])
@@ -30,5 +30,5 @@ def px2world(px):
 print("mat corners world:", [px2world(c).round(3).tolist() for c in CORNERS_PX])
 json.dump({"corners_px":CORNERS_PX.tolist(),"L":L_MAT,"W":W_MAT,"x0":float(x0),"v0":float(v0),
            "H":H.tolist(),"fk_home_gripper_median":gmed.tolist(),"plate_px_ep411":plate_px.tolist()},
-          open("/home/openclaw/muse-work/zk0-study001-twin-20261122/scenes/calibration_v1.json","w"),indent=1)
+          open("$HOME/muse-work/zk0-study001-twin-20261122/scenes/calibration_v1.json","w"),indent=1)
 print("saved calibration_v1")
