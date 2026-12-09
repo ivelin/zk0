@@ -28,6 +28,17 @@ defined under "Coverage companion" is a labelled companion. It is never
 the efficiency headline. Last verified: not yet independently verified
 (entry recorded 2026-12-09; the builder does not certify this entry).
 
+## Dated ruling — 2026-12-09 13:55 CT — time box
+
+Governing source: founder ruling, 2026-12-09 13:55 CT. Decider: the
+founder. Every Data Floor episode input is time-boxed from the moment
+Floor 2 starts processing it. It must close PASS within 24 hours of
+processing start, or it closes FAIL. The clock, the reason class, the
+ledger fields, admission control, and the lines this ruling supersedes
+in the 13:50 CT closure record are in "Closure discipline" below.
+Last verified: not yet independently verified (entry recorded
+2026-12-09; the builder does not certify this entry).
+
 ## Headline metric — episode-level efficiency
 
 - **What it counts:** Floor 2 efficiency for a selected period.
@@ -41,16 +52,23 @@ the efficiency headline. Last verified: not yet independently verified
 - **FAIL:** processing completed under the standard protocol and the
   episode did not end with the full 20. The closure records one
   reason class: quality rejection, infeasible to standard, or process
-  failure after the full retry protocol.
+  failure after the full retry protocol. The 13:50 CT list in this
+  bullet stays. Dated ruling 2026-12-09 13:55 CT adds the reason class
+  "time-box expiry" when the deadline passes without a PASS, unless
+  the episode already closed FAIL under one of those three classes.
+  That ruling is under "Closure discipline" below.
 - **Who enters the formula:** episodes whose disposition date falls in
   the period. An episode enters only after Floor 2 has fully processed
-  it and closed it with PASS or FAIL.
+  it and closed it with PASS or FAIL. Under the time box ruling, the
+  closure timestamp is that disposition time.
 - **Who stays out:** episodes queued, in production, or awaiting
   panels. They are on neither side of the ratio. An undecided episode
-  is not a failure. When PASS + FAIL = 0 for the period, report the
-  efficiency as unmeasured and state the reason "no closures dated in
-  the period". Do not fill the gap with zero or with the coverage
-  figure.
+  is not a failure. Dated ruling 2026-12-09 13:55 CT: the clock does
+  not pause for panel waits. When the deadline passes without a PASS,
+  the episode closes FAIL and leaves this exclusion. When PASS + FAIL
+  = 0 for the period, report the efficiency as unmeasured and state
+  the reason "no closures dated in the period". Do not fill the gap
+  with zero or with the coverage figure.
 - **What a counted pack is:** a pack counts toward the 20 only when it
   has both a certified end-to-end solution and a certified segmented
   solution. Segments are individually verified, and the whole plan is
@@ -153,6 +171,8 @@ Last verified: not yet independently verified (entry recorded
 
 ## Closure discipline
 
+### Record of the 2026-12-09 13:50 CT correction
+
 An episode that has entered processing closes inside the processing
 window recorded for its batch in the packs ledger. The ledger carries
 the episode's entered-processing date and its disposition date.
@@ -190,6 +210,72 @@ Period: the batch processing window recorded on the episode's batch
 row; the defect is raised on the first quality-control run after the
 window elapses. Last verified: not yet independently verified (entry
 recorded 2026-12-09; the builder does not certify this entry).
+
+The time box ruling below supersedes, in this record: the batch
+processing window, the ledger field pair (entered-processing date and
+disposition date) as the complete field list, the step 3 sentences
+"A late closure is still a closure" and "The missed window is a
+defect whether the disposition is PASS or FAIL", and the batch
+processing window named in step 5 and in the period line. Those lines
+stay here as the record of the 13:50 CT correction. Step 1, step 2's
+three reason classes, the ban on parking an episode to protect the
+rate, and the exclusion of undecided episodes from the efficiency
+figure stay operative, with the additions below.
+
+### Time box — founder ruling, 2026-12-09 13:55 CT
+
+Governing source: founder ruling, 2026-12-09 13:55 CT. Decider: the
+founder. This ruling amends the closure discipline recorded above.
+Where the two disagree, this ruling governs.
+
+Every Data Floor episode input (a certified episode that enters
+Floor 2) is time-boxed from the moment Floor 2 starts processing it.
+It must close PASS within 24 hours of processing start, or it closes
+FAIL.
+
+- The clock is wall-clock. It does not pause for panel waits,
+  capacity, batching, or repairs.
+- A FAIL at the deadline carries reason class "time-box expiry",
+  unless the episode already closed FAIL earlier under another
+  recorded reason class (quality rejection, infeasible to standard,
+  or process failure after the full retry protocol).
+- A PASS counts only when the closure timestamp is at or before the
+  deadline. The deadline is the processing-start timestamp plus 24
+  hours. The procedure has no pause and no extend.
+- The packs ledger records, for every episode, the processing-start
+  timestamp, the deadline (processing start + 24 hours), and the
+  closure timestamp. At processing start the coordinator writes the
+  processing-start timestamp and the deadline. At closure the
+  coordinator writes the closure timestamp and the disposition,
+  including the reason class when the disposition is FAIL.
+- Admission control: the floor starts only as many episodes as it
+  can finish inside the box. Unstarted inputs are backlog. They are
+  counted in the coverage companion. They never enter the efficiency
+  figure.
+- Queued episodes, and episodes still inside an open box, including
+  episodes awaiting panels before the deadline, are not closures.
+  They stay out of the efficiency figure. At the deadline an episode
+  that is not yet PASS closes FAIL, including one still awaiting
+  panels.
+- On each routine quality-control run, flag every episode whose
+  processing-start timestamp is set, whose closure timestamp is
+  empty, and whose deadline has passed. File the flag as a defect in
+  that run's report. The flag means the close was not recorded. The
+  coordinator still records the FAIL at the deadline.
+
+Check: every episode with a processing-start timestamp has either a
+closure timestamp at or before its deadline, or an open defect on the
+current quality-control report for a missed close. The efficiency
+totals include only rows that have a closure timestamp. A row closed
+FAIL for time-box expiry is a FAIL in those totals.
+
+Owner: the Floor 2 lane coordinator. Counting source: the packs ledger
+`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+Period: the 24 hours of wall-clock time beginning at the episode's
+processing-start timestamp. The closure counts in the period that
+contains the closure timestamp. Last verified: not yet independently
+verified (entry recorded 2026-12-09; the builder does not certify this
+entry).
 
 ## 1. Charter output per certified original
 

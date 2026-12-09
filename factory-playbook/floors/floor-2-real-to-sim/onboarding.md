@@ -65,10 +65,14 @@ A new worker's first shift on the real-to-sim floor.
   turns an honest gap into a false record. Mark the gap; leave it marked.
 - **An episode parked in production.** An episode that has entered
   processing closes inside its batch window, as PASS or as FAIL with a
-  recorded reason class (`key-metrics.md`, closure discipline). Leaving
-  it in production to protect the efficiency rate is a defect.
-  Undecided episodes stay out of the efficiency figure. They are not a
-  reason to delay the closure.
+  recorded reason class (`key-metrics.md`, closure discipline). The
+  batch window in this sentence is superseded by the time box ruling,
+  2026-12-09 13:55 CT, in that section: the episode must close PASS
+  within 24 hours of processing start, or it closes FAIL. The clock
+  does not pause, and the procedure has no extend. Leaving it in
+  production to protect the efficiency rate is a defect. Undecided
+  episodes stay out of the efficiency figure. They are not a reason
+  to delay the closure.
 - **Enrichments are not training data.** An appearance fit can make a
   scene look like its original; it does not make the enrichment asset
   itself training material.

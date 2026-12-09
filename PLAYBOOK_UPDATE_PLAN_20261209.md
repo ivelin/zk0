@@ -46,6 +46,64 @@ the same logic as Floor 1, over closures dated in the period.
 Decider: the founder. Last verified: not yet independently verified
 (recorded 2026-12-09; the builder does not certify this entry).
 
+The processing-window lines in this entry are amended by the time box
+ruling, 2026-12-09 13:55 CT, in the next entry. The text above remains
+the record of the 13:50 CT correction.
+
+## Dated entry — 2026-12-09 13:55 CT — founder ruling (time box)
+
+Governing source: founder ruling, 2026-12-09 13:55 CT. This entry
+sits alongside the 13:50 CT correction above and amends the closure
+discipline stated there (A7). Where the two disagree, this ruling
+governs. The 13:50 CT text stays in place as the record of that
+correction.
+
+The lines this ruling supersedes in the 13:50 CT closure paragraph:
+
+- The processing window recorded for the batch.
+- The ledger field pair, entered-processing date and disposition
+  date, as the complete field list.
+- A miss of the window left only as a routine-QC defect, with no
+  FAIL recorded at the deadline.
+
+**Time box.** Every Data Floor episode input is time-boxed from the
+moment Floor 2 starts processing it. It must close PASS within 24
+hours of processing start, or it closes FAIL.
+
+- The clock is wall-clock. It does not pause for panel waits,
+  capacity, batching, or repairs.
+- A FAIL at the deadline carries reason class "time-box expiry",
+  unless the episode already closed FAIL earlier under another
+  recorded reason class.
+- The packs ledger records, for every episode, the processing-start
+  timestamp, the deadline (start + 24 hours), and the closure
+  timestamp.
+- Admission control: the floor starts only as many episodes as it
+  can finish inside the box. Unstarted inputs are backlog (the
+  coverage companion), never efficiency.
+- No pause or extend mechanism exists in the procedure.
+
+The 13:50 CT PASS definition stays operative. The three reason
+classes (quality rejection, infeasible to standard, process failure
+after the full retry protocol) stay operative for a close inside the
+box. Undecided episodes still never enter the efficiency figure. At
+the deadline an episode that is not yet PASS is decided: FAIL, reason
+class "time-box expiry", unless it already closed FAIL under one of
+those three classes. A PASS counts only when the closure timestamp is
+at or before the deadline.
+
+Written into Floor 2 `blueprint.md` and `key-metrics.md` under
+Closure discipline. The 13:50 CT record in each file stays visible
+and is marked superseded where this ruling disagrees. The same
+window is restated in Floor 2 `onboarding.md` (parked-in-production
+trap) and in `loops/routine-quality-control-loop.md` (closure-window
+check). Those restatements keep the 13:50 CT sentence and mark it
+superseded by this ruling. The quality-control loop still does not
+write the disposition. The coordinator does.
+
+Decider: the founder. Last verified: not yet independently verified
+(recorded 2026-12-09; the builder does not certify this entry).
+
 ## Branch check
 
 - Branch: `docs/factory-playbook-sustainability-20261209` (matches the

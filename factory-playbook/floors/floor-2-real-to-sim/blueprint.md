@@ -143,6 +143,8 @@ entry).
 
 ## Closure discipline
 
+### Record of the 2026-12-09 13:50 CT correction
+
 An episode that has entered processing closes inside the processing
 window recorded for its batch in the packs ledger. The ledger stores
 the entered-processing date and the disposition date. Owner: the
@@ -175,6 +177,62 @@ Provenance: ruling date 2026-12-09 13:50 CT; decider the founder;
 source the founder correction of that time. Last verified: not yet
 independently verified (entry recorded 2026-12-09; the builder does
 not certify this entry).
+
+The time box ruling below supersedes, in this record: the batch
+processing window, the ledger field pair (entered-processing date and
+disposition date) as the complete field list, and a miss of the
+window left only as a defect with no FAIL at the deadline. Those
+lines stay here as the record of the 13:50 CT correction. The PASS
+definition, the three reason classes in step 2, the ban on parking
+an episode to protect the rate, and the exclusion of undecided
+episodes from the efficiency figure stay operative, with the
+additions below.
+
+### Time box — founder ruling, 2026-12-09 13:55 CT
+
+Governing source: founder ruling, 2026-12-09 13:55 CT. Decider: the
+founder. This ruling amends the closure discipline recorded above.
+Where the two disagree, this ruling governs. Full counting rules are
+in `key-metrics.md`.
+
+Every Data Floor episode input (a certified episode that enters this
+floor) is time-boxed from the moment Floor 2 starts processing it.
+It must close PASS within 24 hours of processing start, or it closes
+FAIL.
+
+- The clock is wall-clock. It does not pause for panel waits,
+  capacity, batching, or repairs.
+- A FAIL at the deadline carries reason class "time-box expiry",
+  unless the episode already closed FAIL earlier under another
+  recorded reason class.
+- A PASS counts only when the closure timestamp is at or before the
+  deadline. The deadline is the processing-start timestamp plus 24
+  hours. The procedure has no pause and no extend.
+- The packs ledger records, for every episode, the processing-start
+  timestamp, the deadline (processing start + 24 hours), and the
+  closure timestamp. At processing start the coordinator writes the
+  processing-start timestamp and the deadline. At closure the
+  coordinator writes the closure timestamp and the disposition,
+  including the reason class when the disposition is FAIL.
+- Admission control: the floor starts only as many episodes as it
+  can finish inside the box. Unstarted inputs are backlog. They are
+  counted in the coverage companion. They never enter the efficiency
+  figure.
+- At the deadline an episode that is not yet PASS closes FAIL,
+  including one still awaiting panels. Before the deadline, queued
+  episodes and episodes awaiting panels are not closures and stay
+  out of the efficiency figure.
+
+Check: every episode with a processing-start timestamp has a closure
+timestamp at or before its deadline, or an open defect on the current
+quality-control report for a missed close.
+
+Owner: the Floor 2 lane coordinator. Counting source: the packs ledger
+`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+Period: the 24 hours of wall-clock time beginning at the
+processing-start timestamp. Last verified: not yet independently
+verified (entry recorded 2026-12-09; the builder does not certify this
+entry).
 
 ## Assets maintained
 
