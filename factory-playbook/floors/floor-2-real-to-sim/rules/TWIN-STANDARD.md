@@ -22,8 +22,11 @@ and the panel record for that pack.
 
 1. Measure the photorealism supporting signal as peak signal-to-noise
    ratio (PSNR) against held-out views of the original. Held-out views
-   are views excluded from scene construction. The supporting-signal
-   level ruled on 2026-12-09 is about 40 dB.
+   are views excluded from scene construction. Designate which views
+   are held out, and record the designation on the pack record, before
+   scene construction begins — a view used in construction cannot be
+   designated held out afterwards (panel reconciliation, 2026-12-09).
+   The supporting-signal level ruled on 2026-12-09 is about 40 dB.
 2. If the episode has no held-out views, do not make the 40 dB claim.
    Write "held-out views: none" on the pack record and leave the PSNR
    claim blank.
