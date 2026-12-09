@@ -28,6 +28,27 @@ Open-source federated learning platform for SmolVLA models on SO-100 datasets us
 | ✅ **Results (verify it yourself)** | [RESULTS.md](RESULTS.md) — one row per published result, with pinned evidence |
 | 🛠️ **For AI assistants** | [AGENTS.md](AGENTS.md) — the operating contract for assistants working on this repo |
 
+## Repository map — what lives where
+
+| Path | What it is |
+| --- | --- |
+| `src/` | The zk0 Python package: the node software, federated training (Flower), and evaluation code that operators run. |
+| `sim/` | The simulation workbench: MuJoCo scenes and arm models for the SO-101, reproduction notes (`REPRODUCE.md`), and staging for simulation assets before they are published to Hugging Face. |
+| `tools/` | Operator and maintenance scripts used to run nodes, training jobs, and fleet chores. |
+| `tests/` | The test suite for the package and the harness. |
+| `docs/` | The written record: `ARCHITECTURE.md` (how the system fits together), `ROADMAP.md`, `INSTALLATION.md`, `NODE-OPERATORS.md`, `RUNNING.md`, the white paper, and long-form write-ups of results and incidents. |
+| `website/` | Source of the zk0.bot website (the Jekyll site configured by the root `Gemfile`, `CNAME`, and `index.md`). |
+| `ci/` | Continuous-integration guards: the guard audit, leak scan, and self-check scripts, plus the pinned dependency constraints they enforce. |
+| `docker/` | Container definitions for running zk0 components. |
+| `RESULTS.md` | Every published result, one row each, with pinned evidence. |
+| `AGENTS.md` | The operating contract for AI assistants working in this repo. |
+| `datasets.yaml` | The dataset registry the training configs resolve against. |
+
+Experiment records do not live on `main`: each experiment publishes on its
+own `experiment/<name>` branch (for example `experiment/prim-001-20261202`,
+`experiment/fl-grid-20261128`), one experiment per branch, with its
+preregistration, records, and results in `experiments/<name>/`.
+
 ## See it
 
 <p align="center">
