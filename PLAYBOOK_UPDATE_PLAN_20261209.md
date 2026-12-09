@@ -289,9 +289,9 @@ the record.
 - `2d259ff8e3c6005fe9298e185d60c722fd1f8739` Record Floor 2 efficiency, twin, split, and batch rulings
 - `342b7c6485c7f641e8a3becbfddfb2800c949474` Record factory session, chain, and unblock rulings
 - `9cbca4fa81418f8a337dca67baaf6c901cd57a14` Add the provenance and decision-trace standard
+- `3131227941d3c97a183f2ddb91a126f22abe74b3` Record the 2026-12-09 playbook update plan and builder report
 
-No push. The plan-file commit is recorded in the builder report after
-it exists.
+No push.
 
 ## BUILDER REPORT
 
@@ -327,7 +327,7 @@ Verification section is left for an independent verifier.
 - `2d259ff8e3c6005fe9298e185d60c722fd1f8739` Record Floor 2 efficiency, twin, split, and batch rulings
 - `342b7c6485c7f641e8a3becbfddfb2800c949474` Record factory session, chain, and unblock rulings
 - `9cbca4fa81418f8a337dca67baaf6c901cd57a14` Add the provenance and decision-trace standard
-- Plan-file commit: filled in on the next line after that commit is made.
+- `3131227941d3c97a183f2ddb91a126f22abe74b3` Record the 2026-12-09 playbook update plan and builder report
 
 ### Gate-suite result
 
@@ -340,9 +340,9 @@ failures. `check_links` 19 relative links, none broken.
 
 - Branch: `docs/factory-playbook-sustainability-20261209`.
 - Not `main`. Not pushed. No pull request opened.
-- Ahead of `origin/main` by 8 commits after the three content commits
-  (5 pre-existing on the branch, plus these 3). The plan-file commit
-  makes it 9 once it lands.
+- Ahead of `origin/main` by 9 commits at `3131227` (5 pre-existing,
+  plus the three content commits, plus the plan-file commit). The
+  commit that inserts this hash does not change the playbook.
 - Untracked and left untracked: `PLAYBOOK_UPDATE_BRIEF_20261209.md`
   (the task brief). It is not playbook content.
 
