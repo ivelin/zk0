@@ -3,6 +3,194 @@
 Metrics of record for the real-to-sim floor. Each metric states how it is
 computed and from what source. Targets appear only where ruled.
 
+The efficiency definition of record has its canonical home at
+`~/workspace/research_notes/floor2-sustainability-20261209/FLOOR2_EFFICIENCY_DEFINITION.md`,
+with the counting ledger `PACKS_LEDGER.md` in the same folder. This file
+is the playbook summary. It does not replace that home. See the dated
+corrections below: the episode-level formula here governs if the
+definition file still states a packs-based efficiency formula.
+
+## Dated correction — 2026-12-09 13:37 CT
+
+Governing source: founder correction, 2026-12-09 13:37 CT. Decider: the
+founder. "Record-only" names a simulation-corpus segment population. It
+does not name a Floor 1 episode class. Every certified Floor 1 episode
+owes the full pack obligation below. This note does not change
+evaluation scoring of record-only segments under rule `SCORED-CLASSES`.
+
+## Dated correction — 2026-12-09 13:50 CT
+
+Governing source: founder correction, 2026-12-09 13:50 CT. Decider: the
+founder. This note supersedes any packs-based Floor 2 efficiency
+formula, including one still present in the definition file named
+above. That file is flagged for the same correction. The packs figure
+defined under "Coverage companion" is a labelled companion. It is never
+the efficiency headline. Last verified: not yet independently verified
+(entry recorded 2026-12-09; the builder does not certify this entry).
+
+## Headline metric — episode-level efficiency
+
+- **What it counts:** Floor 2 efficiency for a selected period.
+- **Formula:** PASS ÷ (PASS + FAIL), at the episode level. Same logic
+  as Floor 1: a rate over decided episodes, not over packs.
+- **PASS:** the episode ended with all 20 certified segmented sim
+  solution packs. That is 10 twin packs and 10 spec-scene packs,
+  including the 8 training + 2 eval slots on each ten
+  (`rules/TRAIN-EVAL-SPLIT.md`). The base twin is slot 1 of its 10.
+  Each certified episode carries at least 2 camera views.
+- **FAIL:** processing completed under the standard protocol and the
+  episode did not end with the full 20. The closure records one
+  reason class: quality rejection, infeasible to standard, or process
+  failure after the full retry protocol.
+- **Who enters the formula:** episodes whose disposition date falls in
+  the period. An episode enters only after Floor 2 has fully processed
+  it and closed it with PASS or FAIL.
+- **Who stays out:** episodes queued, in production, or awaiting
+  panels. They are on neither side of the ratio. An undecided episode
+  is not a failure. When PASS + FAIL = 0 for the period, report the
+  efficiency as unmeasured and state the reason "no closures dated in
+  the period". Do not fill the gap with zero or with the coverage
+  figure.
+- **What a counted pack is:** a pack counts toward the 20 only when it
+  has both a certified end-to-end solution and a certified segmented
+  solution. Segments are individually verified, and the whole plan is
+  verified, by an independent expert panel.
+- **Counting source:** the totals block of the packs ledger
+  `~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+  That ledger is the only counting source for this figure. The status
+  page reads the totals block. It does not recompute the ratio from
+  anywhere else.
+- **Period:** closures dated in the selected period (disposition date
+  inside the period). Decided episodes only. Point-in-time queue
+  counts are companions, not inputs to this ratio.
+- **Owner:** the Floor 2 lane coordinator maintains the totals block
+  (maintenance step below).
+- **Last verified:** not yet independently verified (entry recorded
+  2026-12-09; the builder does not certify this entry).
+- **Provenance:** ruling date 2026-12-09 13:50 CT; decider the
+  founder; source the founder correction of that time.
+
+## Display rule — Floor 2 page tile
+
+Owner: the Floor 2 lane coordinator, by keeping the totals block
+current. The page reads that block.
+
+For the selected period, the tile shows:
+
+1. **Headline:** episode-level efficiency, PASS ÷ (PASS + FAIL), for
+   closures dated in the period. Show the ratio and the PASS count and
+   the FAIL count beside it.
+2. **Coverage companion:** packs ÷ (20 × certified episodes), with the
+   visible label "share of total obligation fulfilled". Coverage is
+   cumulative over certified episodes. It is not a second efficiency
+   and it is not restricted to the period's closures.
+3. **Packs in production:** point-in-time count from the totals block
+   at page read.
+4. **Episodes in production / queued:** point-in-time count from the
+   totals block at page read. These episodes are outside the headline
+   ratio.
+5. **Packs completed in the period:** packs whose certification date
+   falls in the selected period.
+6. **New packs owed in the period:** 20 × the number of episodes whose
+   Floor 1 certification date falls in the period.
+
+The page headline is this efficiency ratio. Belt disposition counts
+and pack totals are not the headline. The phrase "segments reaching a
+verdict" is not a page stat.
+
+Provenance: ruling date 2026-12-09 13:50 CT; decider the founder;
+source the founder correction of that time. Last verified: not yet
+independently verified (entry recorded 2026-12-09; the builder does
+not certify this entry).
+
+## Coverage companion
+
+- **Formula:** packs ÷ (20 × certified episodes).
+- **Label:** "share of total obligation fulfilled". Required on every
+  display of the figure, including the page tile.
+- **Counting source:** the packs-ledger totals block named above.
+  A pack enters the numerator only when it has both certifications
+  named in the headline metric.
+- **Period:** cumulative over certified episodes. The period-scoped
+  pack counts are the separate companions "packs completed in the
+  period" and "new packs owed in the period".
+- **Provenance:** ruling date 2026-12-09 13:50 CT; decider the
+  founder; source the founder correction of that time. Last verified:
+  not yet independently verified (entry recorded 2026-12-09; the
+  builder does not certify this entry).
+
+## Packs ledger — counting source of record
+
+The packs ledger
+`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`
+is the only counting source for the efficiency figure. The status page
+reads its totals block.
+
+Owner: the Floor 2 lane coordinator.
+
+Maintenance step, run at every pack certification, in this order:
+
+1. Update the pack's row before the certification is filed as final:
+   outcome, slot and train/eval designation, batch id, and the
+   provenance fields required by `rules/BATCH-GROUPING.md`.
+2. In the same edit, update the totals block: PASS count, FAIL count,
+   coverage counts, packs in production, episodes in production,
+   episodes queued, packs completed in the open reporting periods, and
+   new packs owed.
+3. Re-count the ledger rows and compare them to the totals block.
+4. Hand the totals block to the status page only when the re-count
+   matches. A mismatch is a defect. The page keeps the last matching
+   block until the coordinator corrects it.
+
+Check: after each certification, the totals block equals a fresh count
+of the rows, and the certification record names the ledger revision it
+updated.
+
+Provenance: ruling date 2026-12-09; decider the founder; source the
+founder ruling of that date naming this ledger as the counting source.
+Last verified: not yet independently verified (entry recorded
+2026-12-09; the builder does not certify this entry).
+
+## Closure discipline
+
+An episode that has entered processing closes inside the processing
+window recorded for its batch in the packs ledger. The ledger carries
+the episode's entered-processing date and its disposition date.
+
+Owner: the Floor 2 lane coordinator closes the episode. Routine
+quality control flags a miss.
+
+1. Close with PASS when the episode ended with all 20 certified packs
+   defined in the headline metric.
+2. Otherwise, when processing has completed under the standard
+   protocol, close with FAIL and record one reason class: quality
+   rejection, infeasible to standard, or process failure after the
+   full retry protocol.
+3. Do not leave the episode in "in production" past the window in
+   order to protect the efficiency rate. A late closure is still a
+   closure. The missed window is a defect whether the disposition is
+   PASS or FAIL.
+4. Queued episodes, episodes still inside their window, and episodes
+   awaiting panels are not closures. They stay out of the efficiency
+   figure.
+5. On each routine quality-control run, flag every episode whose
+   entered-processing date is set, whose disposition date is empty,
+   and whose batch processing window has elapsed. File the flag as a
+   defect in that run's report.
+
+Check: every episode with an entered-processing date has either a
+disposition date inside its window or an open defect on the current
+quality-control report. The efficiency totals include only rows that
+have a disposition date.
+
+Provenance: ruling date 2026-12-09 13:50 CT; decider the founder;
+source the founder correction of that time (closure discipline issued
+with the efficiency correction). Counting source: the packs ledger.
+Period: the batch processing window recorded on the episode's batch
+row; the defect is raised on the first quality-control run after the
+window elapses. Last verified: not yet independently verified (entry
+recorded 2026-12-09; the builder does not certify this entry).
+
 ## 1. Charter output per certified original
 
 - **What it counts:** for each certified original, the number of
@@ -15,6 +203,17 @@ computed and from what source. Targets appear only where ruled.
   and at least 10 task-only spec scenes per certified original, plus a
   variation ladder and enrichments. Any target beyond these counts: not
   yet ruled.
+- **Dated note (founder correction, 2026-12-09 13:50 CT):** the
+  obligation counted by the headline metric is those 20 slots, 10 twin
+  and 10 spec, preassigned 8 training + 2 eval on each ten
+  (`rules/TRAIN-EVAL-SPLIT.md`). The base twin is slot 1 of its 10.
+  Each certified episode carries at least 2 camera views. There is no
+  record-only carve-out (dated correction 2026-12-09 13:37 CT above).
+  Pack counts for the efficiency figure come from the packs ledger,
+  not from a separate library tally. Anything beyond the 20 slots
+  remains not yet ruled.
+- **Period:** cumulative per certified original, re-counted at
+  reporting time.
 
 ## 2. Fidelity per scene family
 
@@ -61,3 +260,15 @@ computed and from what source. Targets appear only where ruled.
   floor as on every floor.
 - A metric the records cannot support is reported as unmeasured, with the
   reason — never estimated.
+- **Period semantics for metrics 1–4.** Metrics 1, 2, and 4 are
+  cumulative at reporting time. Metric 3 (segmentation belt state) is
+  a point-in-time census at reporting time. The headline efficiency
+  metric is the only one of these figures that uses closures dated in
+  a selected period. Provenance for this bullet: ruling date
+  2026-12-09 (period semantics required by the definitions rule);
+  decider the founder; last verified not yet independently verified
+  (entry recorded 2026-12-09; the builder does not certify this entry).
+- Metrics 1–4 name their source records in the bullets above. A single
+  filename for the scene library, the panel records, and the belt
+  state records was not part of the 2026-12-09 rulings. The packs
+  ledger is the named counting file for the efficiency figure only.

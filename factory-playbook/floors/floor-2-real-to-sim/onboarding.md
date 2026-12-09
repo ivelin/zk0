@@ -13,7 +13,16 @@ A new worker's first shift on the real-to-sim floor.
 4. Rule `rules/BIDIRECTIONAL-LINEAGE.md` — every derived scene names its
    source; every source lists its derivatives; provenance gaps are marked,
    never backfilled.
-5. `key-metrics.md` and `handover.md`.
+5. Rule `rules/TWIN-STANDARD.md` — the 40 dB supporting signal is
+   allowed only against held-out views, and certification needs physics
+   validation plus a blind panel.
+6. Rule `rules/TRAIN-EVAL-SPLIT.md` — slots 9–10 of each ten are eval,
+   preassigned before generation, and sealed at certification.
+7. Rule `rules/BATCH-GROUPING.md` — batches come from a workbench
+   fingerprint verified in the data, and reuse earns no pack credit.
+8. `key-metrics.md` and `handover.md` — the efficiency headline is
+   PASS ÷ (PASS + FAIL) at episode level; the packs figure is the
+   coverage companion.
 
 ## First tasks
 
@@ -54,6 +63,12 @@ A new worker's first shift on the real-to-sim floor.
 - **Backfilled provenance.** A package whose solver provenance was not
   recorded at the time has a gap. Writing in a plausible solver later
   turns an honest gap into a false record. Mark the gap; leave it marked.
+- **An episode parked in production.** An episode that has entered
+  processing closes inside its batch window, as PASS or as FAIL with a
+  recorded reason class (`key-metrics.md`, closure discipline). Leaving
+  it in production to protect the efficiency rate is a defect.
+  Undecided episodes stay out of the efficiency figure. They are not a
+  reason to delay the closure.
 - **Enrichments are not training data.** An appearance fit can make a
   scene look like its original; it does not make the enrichment asset
   itself training material.
