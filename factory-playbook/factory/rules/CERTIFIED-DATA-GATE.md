@@ -1,0 +1,55 @@
+---
+id: CERTIFIED-DATA-GATE
+kind: ruling
+state: ruled
+source: founder-ruling
+source_ref: founder ruling, 2026-11-23 (the founder's top-priority rule)
+scope: [training data admission, held-out evaluation, any training or evaluation run]
+owner: data certification lead
+implementation: none
+operative: No episode is used for training or evaluation without individual certification that it actually passes its task.
+---
+
+## What the rule requires
+
+- No episode — training or held-out — is used for training or
+  evaluation without individual certification.
+- Certification is per episode, not per dataset, per batch, or by
+  sampling. Each episode is certified on its own evidence.
+- Certification requires both:
+  - multi-frontier-model proof — two judges from different model
+    families, under the judge panel standard, and
+  - human-eyes approval.
+- There are no exceptions and no shortcuts.
+- This gate precedes every other gate for any run, including the
+  config-equivalence and centralized-first checks.
+- A run on uncertified data is stopped, not finished.
+
+## Why
+
+This is the founder's top-priority rule, ruled 2026-11-23. Training
+and evaluation are only as trustworthy as the episodes behind them.
+An episode that does not actually pass its task teaches the wrong
+behaviour in training and reports the wrong number in evaluation,
+and the error is invisible in aggregate statistics.
+
+Individual certification is the only level at which "this episode
+passes" is actually known.
+
+## What compliance looks like
+
+- Every episode in a training pool or a holdout carries its own
+  certification record before the run starts.
+- Run manifests list certified episodes only.
+- Discovery of an uncertified episode in a pool stops the run; the
+  episode is removed or certified, and the run restarts cleanly.
+- Certification status is reported from the certification records,
+  not inferred from dataset membership.
+
+## What this rule does not do
+
+- It does not define how judges score; the judge panel standard
+  governs panels.
+- It does not certify models, scenes, or results — only episodes.
+- It does not permit provisional use "pending certification"; there
+  is no pending state that allows use.
