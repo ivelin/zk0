@@ -439,5 +439,45 @@ failures. `check_links` 19 relative links, none broken.
   it a period rate. The period-scoped pack counts are the separate
   companions.
 
+## Amendment build record — time box, 2026-12-09 13:55 CT
+
+Builder only. This record does not certify the change. The
+Verification section below is left empty for an independent verifier.
+
+### Content commit
+
+- `44de10a2fdcc3ec2af9271102dfcd684974617dd` Record the Floor 2 time box on episode closure
+
+Files in that commit:
+
+- `factory-playbook/floors/floor-2-real-to-sim/blueprint.md` — time box under Closure discipline; the 13:50 CT record stays and is marked where the ruling supersedes it.
+- `factory-playbook/floors/floor-2-real-to-sim/key-metrics.md` — same closure amendment, plus the dated ruling at the top and the added FAIL reason class on the headline metric.
+- `factory-playbook/floors/floor-2-real-to-sim/onboarding.md` — parked-in-production trap keeps the batch-window sentence and marks it superseded by the time box.
+- `factory-playbook/loops/routine-quality-control-loop.md` — closure-window bullet kept; time box bullet governs the deadline, the ledger fields, and the flag. The loop still does not write the disposition.
+- `PLAYBOOK_UPDATE_PLAN_20261209.md` — dated founder ruling entry, 2026-12-09 13:55 CT, alongside the 13:50 CT correction. This build record is not in that commit.
+
+### Gate result
+
+`factory-playbook/tools/check_all.sh` on the tree at `44de10a`:
+
+- `rule_lint` OK, 40 rule files.
+- `brief_lint` 0 files, 0 failures.
+- `check_links` OK, 19 relative links, none broken.
+- `check_readme_tree` OK, 30 named paths, 95 files.
+- Final line: `check_all: ALL CHECKS PASS`.
+
+The same suite was run again on the working tree that contains this
+section, before the recording commit. Result: `check_all: ALL CHECKS
+PASS`, with the same four counts.
+
+### Recording commit
+
+The commit that adds this section records the content hash and the
+gate result. It does not change `factory-playbook/`. Its own hash is
+not written in this file.
+
+No push. Branch remains
+`docs/factory-playbook-sustainability-20261209`. Not `main`.
+
 ## Verification
 
