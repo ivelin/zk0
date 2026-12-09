@@ -22,6 +22,8 @@ before your first task, and keep it open during your first shift.
    If it reports that no rules are in force for that scope, that is
    itself a fact to surface to your lane coordinator before acting.
 
+The scope for a floor task is the floor pack's directory name under `floors/` — for a Floor 1 task, `floor-1-data-sourcing`. Scope words are exact: a near-miss word is not a scope, and the tool will report no rules in force for it. If you do not know the scope string for your task, ask your lane coordinator rather than guessing one.
+
 ## Standing rules digest
 
 One line each. The full rule files, found through the delivery tool,

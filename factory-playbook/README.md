@@ -61,7 +61,8 @@ factory-playbook/
 └── templates/
     ├── rule-file-template.md     — skeleton for proposing a new rule
     ├── loop-blueprint-template.md — skeleton for documenting a recurring loop
-    └── floor-pack-template.md    — skeleton for documenting a floor the same way as the others
+    ├── floor-pack-template.md    — skeleton for documenting a floor the same way as the others
+    └── tranche-record-template.md — skeleton for recording one tranche boundary
 ```
 
 Sections that belong to individual floors, handovers, and loops are

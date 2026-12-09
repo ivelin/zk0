@@ -29,11 +29,17 @@ this exact order:
    eviction, always.
 4. **Clear local bulk** — remove the local bulk data for that tranche.
 
+## Two flows carry this order — do not confuse them
+
+This rule is written about **certified output**: individually certified episodes, published to the public LeRobot dataset collection. The floor also runs a second flow in the same order: the preparation chain's completed prep bundles are published, verified at the source, and only then cleared locally. The two flows share the order and the prohibitions — verification precedes clearing, a sole copy is never evicted, the index stays local — and differ in everything else: the material (certified episodes vs preparation products), the destination (the public LeRobot dataset collection vs the preparation products' own published home), and the records. Preparation products are appearance-asset preparation; they are never training data and are never published as certified episodes. When a record says "tranche boundary", it names which flow it means; a worker who cannot tell which flow a record belongs to surfaces that before acting.
+
 Rules inside the routine:
 
+- **The publication standard applies to step 2.** Publishing a tranche is an upload to the public dataset hub, so the factory publication standard (rule `PUBLICATION-STANDARD`) binds this routine: the same pass that publishes updates the human-facing overviews — dataset card, collection card, organisation card, and the main README files — at every level the upload touches, or the publication is incomplete.
 - **Never evict a sole copy.** If the remote copy cannot be verified, the
   local copy stays, and the failure is treated as a bottleneck to clear,
   not a reason to delete and hope.
+- **The store that prompted this rule has a stated cap.** The laptop fleet store whose refill is this rule's founding failure is capped at 50 GB (see the factory safety procedure, "Thermal caution on the laptop"). A store approaching its cap is a signal to run this routine early, never a reason for the chain behind it to stall.
 - **The index stays local.** Registers, manifests, verdict records, and
   seal records are the local index of what was published; they are not
   bulk and are not cleared with it.
