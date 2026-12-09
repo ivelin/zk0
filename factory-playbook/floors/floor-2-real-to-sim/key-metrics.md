@@ -3,12 +3,15 @@
 Metrics of record for the real-to-sim floor. Each metric states how it is
 computed and from what source. Targets appear only where ruled.
 
-The efficiency definition of record has its canonical home at
-`~/workspace/research_notes/floor2-sustainability-20261209/FLOOR2_EFFICIENCY_DEFINITION.md`,
-with the counting ledger `PACKS_LEDGER.md` in the same folder. This file
-is the playbook summary. It does not replace that home. See the dated
-corrections below: the episode-level formula here governs if the
-definition file still states a packs-based efficiency formula.
+This file is the canonical home of the Floor 2 efficiency definition
+(rule `DEFINITIONS-LIVE-IN-SOPS`: definitions live in the playbook's
+procedures). The counting ledger is `PACKS_LEDGER.md` at
+`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+The earlier definition file in that folder,
+`FLOOR2_EFFICIENCY_DEFINITION.md`, is a dated snapshot, not the
+definition's home; where it still states a packs-based efficiency
+formula, the episode-level formula in this file governs. (Canonical
+home aligned in the panel reconciliation, 2026-12-09.)
 
 ## Dated correction — 2026-12-09 13:37 CT
 
@@ -66,8 +69,9 @@ Last verified: not yet independently verified (entry recorded
   is not a failure. Dated ruling 2026-12-09 13:55 CT: the clock does
   not pause for panel waits. When the deadline passes without a PASS,
   the episode closes FAIL and leaves this exclusion. When PASS + FAIL
-  = 0 for the period, report the efficiency as unmeasured and state
-  the reason "no closures dated in the period". Do not fill the gap
+  = 0 for the period, the efficiency is undefined and is reported as
+  "—" (founder ruling, 2026-12-09 13:50 CT), with the reason stated:
+  "no closures dated in the period". Do not fill the gap
   with zero or with the coverage figure.
 - **What a counted pack is:** a pack counts toward the 20 only when it
   has both a certified end-to-end solution and a certified segmented
@@ -149,8 +153,11 @@ Owner: the Floor 2 lane coordinator.
 Maintenance step, run at every pack certification, in this order:
 
 1. Update the pack's row before the certification is filed as final:
-   outcome, slot and train/eval designation, batch id, and the
-   provenance fields required by `rules/BATCH-GROUPING.md`.
+   outcome, slot and train/eval designation, batch id, the pack's
+   evidence-class stamp (`RIG-REPRODUCIBLE` or `SIM-ONLY`, rule
+   `EVIDENCE-CLASSES` — the stamp travels into every ledger that cites
+   the item), and the provenance fields required by
+   `rules/BATCH-GROUPING.md`.
 2. In the same edit, update the totals block: PASS count, FAIL count,
    coverage counts, packs in production, episodes in production,
    episodes queued, packs completed in the open reporting periods, and
@@ -356,5 +363,8 @@ entry).
   (entry recorded 2026-12-09; the builder does not certify this entry).
 - Metrics 1–4 name their source records in the bullets above. A single
   filename for the scene library, the panel records, and the belt
-  state records was not part of the 2026-12-09 rulings. The packs
-  ledger is the named counting file for the efficiency figure only.
+  state records was not part of the 2026-12-09 rulings: those counting
+  sources are flagged not yet ruled, per rule
+  `DEFINITIONS-LIVE-IN-SOPS` (panel reconciliation, 2026-12-09). The
+  packs ledger is the named counting file for the efficiency figure
+  only.
