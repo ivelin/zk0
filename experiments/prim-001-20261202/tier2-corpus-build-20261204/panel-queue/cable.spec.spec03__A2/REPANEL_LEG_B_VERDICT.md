@@ -1,0 +1,26 @@
+# Re-panel Leg B verdict — cable.spec.spec03__A2 (cable family, cable_clip)
+
+Composition: Re-panel Leg B — Muse (Muse Wonder), sandboxed blind subagent, isolated context, 2026-12-09 re-panel wave under founder orders 2026-12-09 06:53 + 07:00 CT; panel composition: two independent sandboxed Muse frontier-model seats (founder doctrine restated 2026-12-09 07:00 CT).
+
+Engine: Muse Wonder (as reported by this runtime). Judged blind — no prior verdict file in this package was opened.
+
+Video access: decoded `multiview.mp4` myself with ffmpeg (ffprobe count + full extraction to JPEG frames, all 441 frames), and inspected the decoded stream across the whole episode in all three panels (top | front | wrist), with enlarged reads at the seating, release and EOS frames.
+
+## Gates
+
+- **S-0 — input parity / completeness: PASS.** ffprobe: 441 frames, 1152×288, 20 fps, 22.05 s. Candidate `gt` = (441, 6). `n_frames` = 441 in both `execution_record.json` and `execution_record_enforce.json`. All three panels live across the full stream, measured from the decoded frames: per-panel changed-frame counts over the 440 frame-to-frame transitions were top 440, front 440, wrist 437 (mean abs diffs 1.671 / 0.375 / 3.270).
+- **S-1 — source screening: PASS.** sha256 of `candidate.npz` verified by me: `57429637ab9afc468c3baa732a9d09a104e9860efe7f013216d6df91461615f9` — matches PACKAGE.md exactly. Both records name this scene (`cable_raised_clip__spec03_v1__v4cam.xml`, cable.spec.spec03) and this package's trajectory (`cable.spec.spec03__A2.npz`); executors are the disclosed wave-14 route (`exec_cable_wave14.py`; enforce_replay certification mode with `CABLE_WAVE14_DRIVE=1`).
+- **S-2 — manifest parity: PASS.** At the EOS instant all three sources agree: `execution_record.json` `end_of_stream_criterion` seated_segments [25] (seg25 local [-4.8, 1.4, 61.0] mm, in_volume True, contacts block_geom + clip_jaw_a), `grip_qpos_rad_end_of_stream` 1.1999 rad; `execution_record_enforce.json` `completion_read_v2`: attach TRUE, `eos_seated_segs` ['cable_seg_25'], first seated frame 170, last seated frame 440; and the decoded video at f440 shows the cable seated in the clip channel. This matches the certified baseline for this scene (T=462, seated cable_seg_25) under the base-relative read.
+
+## Evidence (frame-anchored, 20 fps)
+
+- **Grasp / carry / seat:** one grasp at f61 (grasp_events_chain, closedness 1.0) and one release at f316 in the enforce record — same counts as the baseline (grasp f61, release f315). Video: f0 cable lying free beside the white clip block; by f120 the arm is carrying the cable to the block; from f170 the wrist panel shows the black cable lying in the channel between the two black clip jaws on the white block, and the top panel shows it seated across the block — continuously thereafter.
+- **Completion frame (my read):** first seated f170 per the family read (completion_read_v2, frames_with_seated_seg 214, seated through f440); visually seated in all panels from f170 to EOS.
+- **Release and tail:** anchor = release f316 (wave-14 grip_qpos rises 0.4708 rad at f315 → 0.5506 at f316 → 1.1998 by f400 → 1.1999 at f440, the certified open pose of 1.2 rad). Tail = f316 → f440 = **124 frames (6.2 s)**. Video at f330–f360 shows the gripper opening and pulling away from the block; at f400 and at EOS f440 the top panel shows the open, empty gripper retreated well clear of the clip block, the front panel shows the arm withdrawn, and the wrist panel shows the seated cable loop hanging free with the yellow jaw tips at the frame edge, not holding it. Enforce record corroborates disengagement: `attached` False throughout the tail and `grip_static_pairs_m` empty from f414 to EOS.
+- **Gripper visibly open at the end:** YES — f440 in all panels: jaws open and empty, grip_qpos 1.1999 rad.
+- **No fail-after-complete:** in the observable post-completion span f170 → f440 (and specifically the post-release span f316 → f440) the cable never leaves the channel; enforce seated_segs include cable_seg_25 at every checked frame through f440, and the final contact pair is only cable_seg_25 × clip_block.
+- **Qualifications noted, not penalised:** (1) The wave-14 record's post-settle samples show seg25 drifting out of the volume at +4000/+6000/+8000 substeps; the governing founder read judges the seat at the EOS instant, not after settle, and the enforce record's own postsettle read still reports cable_seg_25 seated — so this does not change the verdict. (2) The enforce per-frame `jaw_chain_contact` flag reads True on f364–f440; the decoded video (decisive per the brief), the fully open grip pose, the rising site_z retreat, and the empty grip-static pairs at EOS establish that the gripper jaws are disengaged and not holding the cable in that span, so I do not read that telemetry flag as a gripper–cable engagement.
+
+## Verdict: PASS
+
+Task complete per the cable family read at the EOS instant, base-relative against the certified baseline (seated cable_seg_25 in both): the cable segment ends visibly seated in the clip channel, the gripper visibly opens/releases at f316, the jaws disengage with a 124-frame contact-free tail (f316→f440), the gripper is visibly open at the end, and there is no fail-after-complete in the observable span.
