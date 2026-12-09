@@ -4,7 +4,7 @@
 
 | What | From whom | Under which gate |
 |---|---|---|
-| Candidate community datasets (discovery and vetting records) | The floor's own scout, from its standing weekly sweep | Scout register entry only. A register entry is not an admission: the scout does not download episode data wholesale and admits nothing into a training pool. |
+| Candidate community datasets (discovery and vetting records) | The floor's own scout, from its standing weekly sweep | Scout register entry only. A register entry is not an admission: the scout does not download episode data wholesale and admits nothing into a training pool. The register records the named-list check for each dataset: a dataset on the named list is permanently excluded from every training pool and may be used only for clearing and for labelled evaluation or screening use (founder ruling, 2026-12-09). |
 | Fetched episodes, into the floor's custody | Community source datasets, via the floor's intake lane | Per-episode fetch record written at fetch time; schema compatibility with the target arm checked before the data is treated as usable. |
 | Certification verdicts, per episode | The floor's judging limbs; split verdicts go to the adjudication path | Factory certified-data gate (founder ruling, 2026-11-23): every episode is individually certified before it can be used. |
 

@@ -38,10 +38,18 @@ See rule `DATA-SOURCING-NEVER-STOPS`.
 1. **Scout.** A standing weekly sweep discovers and vets candidate community
    datasets. Its register records discovery and vetting only. The scout does
    not download episode data wholesale and does not admit anything into a
-   training pool.
+   training pool. Vetting checks every candidate dataset against the
+   named list: datasets on the base model's pretraining named list are
+   permanently excluded from every training pool (founder ruling,
+   2026-12-09). A named-list dataset may be used only for clearing and
+   for labelled evaluation or screening use, with that caveat carried on
+   every use. The register records the named-list check for each dataset
+   vetted.
 2. **Intake and fetch.** Downloads vetted datasets episode by episode into
    the floor's custody. Each fetch is recorded per episode; those records are
-   the source for the ingested-hours metric.
+   the source for the ingested-hours metric. The named-list check is
+   repeated at fetch: a dataset on the named list is never fetched into a
+   training pool.
 3. **Compatibility check.** Before any dataset is treated as usable, its
    schema is checked against the target arm. Data from a different robot
    embodiment — a different joint count or action dimension — does not
