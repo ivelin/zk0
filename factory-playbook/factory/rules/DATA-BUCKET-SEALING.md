@@ -1,0 +1,93 @@
+---
+id: DATA-BUCKET-SEALING
+kind: procedure
+state: ruled
+source: founder-ruling
+source_ref: founder ruling, 2026-12-09
+scope: [datasets, training data admission, held-out evaluation, holdout-sets, corpus-snapshots]
+owner: data operations lead
+implementation: none
+operative: The training, evaluation-sealed, holdout-lockbox, and certification-evidence buckets are immutable hashed snapshots, and a training job mounts only the training bucket and records the sealed hash it consumed.
+---
+
+# Data bucket sealing
+
+## The rule
+
+Owner: the data operations lead.
+
+The four buckets are training, evaluation-sealed (eval-sealed),
+holdout-lockbox, and certification-evidence.
+
+1. Each bucket is an immutable snapshot with a manifest. The manifest
+   carries content hashes. A changed bucket is a new snapshot. It is
+   never an edit in place.
+2. Split slots are preassigned before generation and fixed in the
+   ledger. The slot rule is `TRAIN-EVAL-SPLIT`: eight training and
+   two evaluation per ten (founder ruling, 2026-12-09). No
+   retroactive reclassification. Split changes are prospective only.
+3. Evaluation custody follows rule `TRAIN-EVAL-SPLIT`: evaluation
+   artifacts are sealed at certification (hash recorded, artifacts in
+   validator custody, solutions withheld). A contributor never trains
+   on evaluation packs they contributed.
+4. Lineage rule: holdout lineage travels with every variation derived
+   from a source. The same lineage never appears in two buckets.
+   Splits are made at session or lineage level, never at frame level.
+5. Preprocessing and normalization statistics are computed on the
+   training bucket only. The statistics hash is part of the
+   config-equivalence gate record (rule `CONFIG-EQUIVALENCE-GATE`).
+6. A near-duplicate audit runs across buckets before a snapshot is
+   sealed. The audit method and any threshold are not yet ruled.
+7. Training jobs mount only the training bucket. Every training run
+   records the sealed bucket hash it consumed.
+8. Checkpoint selection against the holdout is adaptive overfitting.
+   Model selection uses the eval-sealed bucket under its custody
+   rules. Final reads happen on the lockbox only (rule
+   `HOLDOUT-INTEGRITY`).
+9. Each bucket snapshot gets a seal-registry entry under the
+   claim-sealing conventions (rule `CLAIM-SEALING`). A snapshot is
+   reused without re-verification only while its seal is intact.
+10. The certification-evidence bucket holds the full-evidence records
+    (telemetry, traces) behind certifications. A training job never
+    mounts it.
+
+## Why
+
+Founder ruling, 2026-12-09 (evidence/inputs doctrine). A bucket that
+can be edited in place, reclassified after the fact, or mounted by a
+training job it was sealed away from, stops being a holdout or a
+certification record.
+
+## What it governs, and what it does not
+
+It governs snapshot immutability, bucket custody, lineage across
+buckets, which bucket a training job may mount, and the seal on a
+bucket snapshot.
+
+It does not assign the eight-and-two slot pattern. Rule
+`TRAIN-EVAL-SPLIT` does that. It does not define holdout draws or the
+evaluation-only fence beyond the cross-reference above. Rule
+`HOLDOUT-INTEGRITY` does that. It does not define the
+config-equivalence comparison. Rule `CONFIG-EQUIVALENCE-GATE` does
+that. It does not define who may rule that a seal broke. Rule
+`CLAIM-SEALING` does that. It does not choose what a training record
+contains. Rules `EVIDENCE-AND-INPUTS-SEPARATION` and
+`OBSERVATION-CONTRACT` do that.
+
+## Evidence and records
+
+Each bucket snapshot has a manifest of content hashes and a
+seal-registry entry. The ledger records the preassigned split before
+generation. The near-duplicate audit record is filed before the seal;
+until a method and a threshold are ruled, the record says the method
+is not yet ruled and still records that the audit ran or that it
+could not run. Every training run record includes the sealed training
+bucket hash it mounted. A training run record that names any other
+bucket as mounted fails this rule.
+
+## Provenance
+
+- **Ruling date:** 2026-12-09
+- **Decider:** the founder
+- **Source:** founder ruling, 2026-12-09 (evidence/inputs doctrine)
+- **Last verified:** not yet independently verified — the builder does not certify this entry

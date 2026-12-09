@@ -39,7 +39,7 @@ factory-playbook/
 ├── factory/
 │   ├── blueprint.md              — what the factory is and how it fits together
 │   ├── onboarding.md             — how any new worker starts, in any role
-│   ├── rules/                    — the 22 factory-wide rule files
+│   ├── rules/                    — the 29 factory-wide rule files
 │   └── procedures/
 │       ├── quality-end-to-end.md     — quality across the whole pipeline
 │       ├── safety-end-to-end.md      — safety across machines, data, and the physical arm
