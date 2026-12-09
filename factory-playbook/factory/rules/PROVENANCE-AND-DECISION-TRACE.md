@@ -64,9 +64,14 @@ Governing source: founder correction, 2026-12-09 13:37 CT. Decider:
 the founder. "Record-only" names a simulation-corpus segment
 population. It does not name a Floor 1 episode class, and it does not
 reduce a certified episode's pack obligation. The note is written in
-Floor 2 `key-metrics.md` as a dated correction. The evaluation rule
-`SCORED-CLASSES` is unchanged: it still reports record-only segments
-on their own line. The correction did not silently rewrite that rule.
+Floor 2 `key-metrics.md` as a dated correction. As first written, this
+example also said the evaluation rule `SCORED-CLASSES` "is unchanged:
+it still reports record-only segments on their own line" — that was a
+misquote: the rule's own text at the time said "record-only episodes".
+In the panel reconciliation of 2026-12-09 the rule's wording was
+brought into line with the correction by a dated note in that rule,
+not by a silent rewrite, and it now reports record-only segments on
+their own line.
 
 ### Worked example — efficiency correction, 2026-12-09 13:50 CT
 
