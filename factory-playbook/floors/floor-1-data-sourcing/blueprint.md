@@ -84,8 +84,12 @@ builder does not certify this entry.
   every training-bound label before the episode can ship.
 - Rule `OBSERVATION-CONTRACT`: this floor's training records contain
   only inputs that contract admits.
-- Rule `DATA-BUCKET-SEALING`: this floor places each episode into the
-  bucket snapshot assigned before generation.
+- Rule `DATA-BUCKET-SEALING`: this floor places each episode into its
+  bucket snapshot. Episodes on this floor are fetched, not generated,
+  so the pack rule's "assigned before generation" wording does not
+  apply to them as written. The procedure that assigns a fetched
+  episode to its bucket is not yet ruled — flagged here, per rule
+  `DEFINITIONS-LIVE-IN-SOPS` (panel reconciliation, 2026-12-09).
 - Rule `ACTION-AND-TIMESTAMP`: this floor ships commanded actions as
   the training target and logs timestamps at capture.
 - Rule `SERVO-REGISTER-PROBE`: this floor records the arm identifier
