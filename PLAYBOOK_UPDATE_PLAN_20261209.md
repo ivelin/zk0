@@ -481,3 +481,222 @@ No push. Branch remains
 
 ## Verification
 
+
+
+Independent verifier, separate context from the builder, 2026-12-09.
+Overall verdict: **CERTIFIED WITH CORRECTIONS** — one partial FAIL
+(item 13) requiring a builder fix pass; all other items PASS.
+The verifier checked the files directly (git diff fa7517e^..HEAD,
+file reads, greps) and ran the gate suite; no builder claim was
+taken on trust.
+
+### Per-item verdicts
+
+1. **Efficiency (13:50 CT correction) — PASS.**
+   `factory-playbook/floors/floor-2-real-to-sim/key-metrics.md` L45:
+   formula PASS ÷ (PASS + FAIL) at episode level; L47 PASS = all 20
+   certified segmented sim solution packs; L52 FAIL = processing
+   completed under the standard protocol without the full 20;
+   queued / in-production / awaiting-panel excluded. Packs ratio
+   appears only at L101–102 and L126–127, both under "Coverage
+   companion" with the required label "share of total obligation
+   fulfilled". Tree-wide grep: no other statement of packs ÷
+   (20 × certified episodes) as efficiency.
+2. **Obligation — PASS.** key-metrics.md headline + §1 charter note
+   and blueprint.md dated note (13:37/13:50 CT): every certified
+   episode owes 20 packs, base twin = slot 1 of its 10, each episode
+   ≥2 camera views, no record-only carve-out (record-only = sim-corpus
+   segments). Pack counts only with both certified end-to-end and
+   certified segmented solutions (segments + whole verified,
+   independent panel) — key-metrics.md "What a counted pack is".
+3. **Twin standard — PASS.** `rules/TWIN-STANDARD.md`: ~40 dB PSNR
+   only vs held-out views, claim forbidden with no held-out views
+   ("held-out views: none", PSNR blank), supporting signal only;
+   gate = blind expert panel indistinguishability + physics
+   validation; owner Floor 2 lane coordinator; check stated.
+4. **Display rule — PASS.** key-metrics.md L96–114: headline =
+   episode-level PASS ÷ (PASS + FAIL) for closures in period;
+   companions = coverage (labelled), packs in production, episodes
+   in production/queued, packs completed in period (L110), new packs
+   owed in period (L112). "Segments reaching a verdict" survives
+   only at L116 as a negation ("is not a page stat") and in this
+   plan's search note — as a figure it is removed everywhere.
+5. **8+2 split — PASS.** `rules/TRAIN-EVAL-SPLIT.md`: 8 train + 2
+   eval on each ten, slots 9–10 preassigned in the packs ledger
+   before generation, replacement inherits slot, eval sealed (hash
+   at certification, validator custody, solutions withheld,
+   contributor barred from training on own eval packs), eval twins
+   = in-distribution holdout, eval specs = generalization test, no
+   retroactive reclassification (prospective only), robot-less
+   contributors enter via spec-scene training slots under the same
+   certification. Check stated (slot timestamps, hash/custody).
+6. **Batch grouping — PASS.** `rules/BATCH-GROUPING.md` steps 1–7:
+   contributor + task + workbench fingerprint verified from data
+   (camera geometry, background, table — not metadata alone);
+   shared artifacts once per batch (workbench/background
+   reconstruction, camera geometry, lighting, object asset library
+   with dimensions/materials/physics, canonical scene graph);
+   per-episode deltas only; variations sampled from observed
+   sibling deltas; leave-one-out blind tests; sibling trajectories
+   = plan seeds only, every pack solved + verified in sim physics;
+   reuse earns no pack credit; provenance fields named (batch id,
+   shared artifacts reused, siblings informing variation
+   distribution, held-out siblings). Mirrored in blueprint.md.
+7. **Packs ledger — PASS.** key-metrics.md L140–170: ledger is the
+   counting source of record; maintenance step at every pack
+   certification (update row, update totals block, re-count,
+   hand to page only on match); owner = Floor 2 lane coordinator.
+8. **Closure discipline + 24-hour time box (13:50 + 13:55 CT) —
+   PASS.** key-metrics.md "Closure discipline" + "Time box" (L225+)
+   and blueprint.md same: reason classes quality rejection /
+   infeasible to standard / process failure after full retry
+   protocol / time-box expiry; 24-hour wall-clock from processing
+   start, never pauses (panel waits, capacity, batching, repairs);
+   FAIL at deadline = time-box expiry unless already closed FAIL;
+   ledger records processing-start, deadline (start+24h), closure
+   timestamps; admission control (unstarted = backlog/coverage,
+   never efficiency); no pause/extend mechanism; QC flags episodes
+   past deadline unclosed as defects (also
+   `loops/routine-quality-control-loop.md` time-box bullet).
+9. **Session persistence (13:36 CT) — PASS.**
+   `factory/rules/SESSION-PERSISTENCE.md`: no long-lasting
+   sessions/processes on the Muse VM; fleet boxes (DGX, popos!,
+   NUC, Mac) under persistent accounts + reboot-surviving
+   supervision; VM = coordination + short tasks; watchdog as
+   procedure (ensure script + durable schedule + init-level
+   supervision; silent when healthy; relaunch + verify + log on
+   dead-with-work); Floor 1 drain → NUC worked example with
+   end-to-end proof unit before cutover. Boundary with the
+   2026-11-18 no-boot-services clause stated, not silently repealed.
+10. **Tranche boundary — PASS (builder claim verified).** Plan §B8
+    claim checked against the files: both
+    `factory/rules/LOCAL-DISKS-ARE-CACHE.md` (L27: "Never evict a
+    sole copy. Verification precedes eviction, always") and
+    `floors/floor-1-data-sourcing/rules/TRANCHE-BOUNDARY-PUBLISH-AND-CLEAR.md`
+    already carried merge → publish → verify at source → clear
+    local bulk, local = cache, sole-copy ban. The only gap was the
+    store name; both files now name Hugging Face as canonical.
+    Claim "verified complete except naming" is accurate.
+11. **Standing chains + markers — PASS.**
+    `factory/procedures/standing-chains-and-markers.md`: cross-lane
+    returns consumed by standing routine steps keyed on marker
+    contracts in `~/workspace/sop-registry/markers/`, never by chair
+    occupancy; consumer roles named; QC guarantor every cycle.
+    Worked examples present: 2D (scene-fix return → tier-2 panel
+    re-panels the package whole) and 2E (`UNPROMOTED_CERTIFIED`;
+    filing coordinator promotes per belt procedure §4; QC
+    guarantor, does not perform the promotion). Belt §4's text is
+    NOT invented — the procedure explicitly declines to restate it
+    and cites it as external, which matches its source being
+    outside this repo.
+12. **Unblock + reporting — PASS (builder claim verified).** Plan
+    §B10 claim checked: `factory/rules/UNBLOCK.md` already carried
+    the one-report rule, unblock records, and named-violation
+    language; `escalation/unblocking-and-escalation.md` L84 carries
+    never-bypass (fix / fire / replace through the coordinator's
+    own channel). The two stated gaps were patched in both files:
+    stoppage-only report = defect, never a deliverable; unblock
+    record requires a remedy dispatched AND its outcome (or panel
+    record / lawful escalation); second remedy-less report = named
+    violation of rule UNBLOCK.
+13. **Definitions live in documented SoPs — FAIL (partial).**
+    The factory rule itself is present and actionable:
+    `factory/rules/DEFINITIONS-LIVE-IN-SOPS.md` (founder ruling
+    2026-12-09 11:31 CT; owner factory operations lead; formula +
+    counting source + period semantics required; missing field =
+    defect). Floor 2's headline metric and companions satisfy it
+    fully. BUT the universal claim does not yet hold across the
+    playbook: this plan's own B11 audit table (kept intact above)
+    flags Floor 1 key-metrics (counting source described, not a
+    named file), Floors 3–6 key-metrics (no named counting file;
+    period semantics missing or undefined), and Floor 2 metrics
+    1–4 (no ruled filename for scene library / panel records /
+    belt state records — noted in key-metrics.md reporting rules).
+    The builder flagged rather than invented filenames, which is
+    the correct interim compliance under the rule itself, but the
+    item as ruled — every metric carries formula + counting
+    source + period semantics — is not yet satisfied.
+    **Correction needed (builder fix pass):** obtain ruled
+    counting-file names and period semantics for every metric
+    flagged in the B11 table (Floor 1; Floors 3–6; Floor 2 metrics
+    1–4) and write them into the respective key-metrics files as
+    dated provenance entries; until then keep every flagged metric
+    listed as an open defect in the B11 table and do not describe
+    item 13 as complete in any summary.
+
+### Provenance standard — PASS
+
+`factory/rules/PROVENANCE-AND-DECISION-TRACE.md` plus the entries
+themselves: every rule/definition entry added or touched carries
+ruling date + decider + source; every new metric carries formula +
+source-of-count + period + a last-verified field (honestly reading
+"not yet independently verified" until this verification — the
+builder did not self-certify); corrections are dated notes naming
+the governing source with superseded text kept visible (13:37,
+13:50 and 13:55 CT notes in key-metrics.md, blueprint.md,
+onboarding.md, routine-quality-control-loop.md); record homes
+stated (playbook + SOP registry local; zk0 repo remote via this
+branch until the held PR merges; Hugging Face for large
+artifacts). This plan file records the 13:50 CT correction and the
+13:55 CT time-box ruling as dated entries at its top (L3 and L53).
+
+### VM-side definition file — PASS
+
+`~/workspace/research_notes/floor2-sustainability-20261209/FLOOR2_EFFICIENCY_DEFINITION.md`
+(read directly on the Muse VM): carries the 13:50 CT correction
+note at the top (episode-level PASS ÷ (PASS + FAIL); packs ratio
+demoted to "obligation coverage", §4, never called efficiency) and
+the 13:55 CT 24-hour time box as §2A (wall-clock, no pauses, no
+extension, admission control, past-deadline unclosed = ledger
+defect). §9 lists the display companions and records "segments
+reaching a verdict" as superseded. Consistent with the playbook.
+
+### Gate suite — verbatim result (run by the verifier, 2026-12-09)
+
+```
+=== rule_lint ===
+rule_lint: OK - 40 rule file(s) valid
+PASS: rule_lint
+
+=== brief_lint ===
+brief_lint: 0 file(s) checked, 0 failure(s)
+PASS: brief_lint
+
+=== check_links ===
+check_links: OK — 19 relative link(s) checked, none broken
+PASS: check_links
+
+=== check_readme_tree ===
+check_readme_tree: OK — 30 named path(s) exist, 95 file(s) accounted for
+PASS: check_readme_tree
+
+check_all: ALL CHECKS PASS
+```
+Exit code 0.
+
+### Branch state (verified)
+
+- Branch `docs/factory-playbook-sustainability-20261209`, HEAD
+  2732964 before this verification commit; no upstream branch on
+  origin for it (tracked as ahead of `origin/main` by 12 commits:
+  5 pre-existing + the 7 update commits fa7517e..2732964 in the
+  task list, fa7517e included in the branch history). Unpushed.
+  No PR opened by the verifier.
+- `main` untouched (still at the shared-clone state; this worktree
+  never checked it out or wrote to it).
+- Working tree: no modified tracked files before this verification
+  append. Two untracked files, both task briefs, not playbook
+  content and not committed: `PLAYBOOK_UPDATE_BRIEF_20261209.md`
+  and `PLAYBOOK_TIMEBOX_AMENDMENT_20261209.md` (the latter arrived
+  after the builder's branch check, which recorded only the
+  first). No other unexpected changes.
+
+### Corrections list (for the builder fix pass)
+
+1. Item 13 only: complete the B11 remediation — ruled counting-file
+   names + period semantics for Floor 1 key-metrics, Floors 3–6
+   key-metrics, and Floor 2 metrics 1–4 — as dated provenance
+   entries; keep the flags as open defects until ruled. Do not
+   invent filenames.
+2. No other corrections. Items 1–12 and the provenance standard
+   are certified as written.
