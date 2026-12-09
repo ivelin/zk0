@@ -39,7 +39,7 @@ factory-playbook/
 ├── factory/
 │   ├── blueprint.md              — what the factory is and how it fits together
 │   ├── onboarding.md             — how any new worker starts, in any role
-│   ├── rules/                    — the 14 factory-wide rule files
+│   ├── rules/                    — the 18 factory-wide rule files
 │   └── procedures/
 │       ├── quality-end-to-end.md     — quality across the whole pipeline
 │       ├── safety-end-to-end.md      — safety across machines, data, and the physical arm
@@ -52,7 +52,12 @@ factory-playbook/
 ├── tools/
 │   ├── README.md                 — what the tools do and how to run them
 │   ├── rule_lint.py              — validates every rule file against the rule format
-│   └── rules_for.py              — prints the rules in force for a given scope
+│   ├── rules_for.py              — prints the rules in force for a given scope
+│   ├── brief_lint.py             — gates a brief's constraints against the provenance rule
+│   ├── check_links.py            — verifies every relative link in the playbook resolves
+│   ├── check_readme_tree.py      — verifies this map against the actual tree
+│   ├── reconcile_rules.py        — reconciles the playbook against the internal rule registry, given its path
+│   └── check_all.sh              — runs the whole check suite (rule lint, brief lint, links, tree map)
 └── templates/
     ├── rule-file-template.md     — skeleton for proposing a new rule
     ├── loop-blueprint-template.md — skeleton for documenting a recurring loop
@@ -105,8 +110,9 @@ Three distinctions matter, and the playbook never blurs them:
 
 ## How to use the tools
 
-Two small tools, both standard-library Python 3, run from the
-repository root. See [tools/README.md](tools/README.md) for detail.
+Small tools, standard-library Python 3 (plus one shell entry point),
+run from the repository root. See [tools/README.md](tools/README.md)
+for detail.
 
 - Lint every rule file before a rule change is committed:
 
@@ -125,6 +131,17 @@ repository root. See [tools/README.md](tools/README.md) for detail.
 
   It prints one line per rule at state `ruled` or beyond that is not
   superseded, and says so explicitly when no rule is in force.
+
+- Run the whole check suite — the rule lint, the brief lint (every
+  brief's constraints checked against the provenance rule), the link
+  check, and this map's agreement with the actual tree:
+
+  ```
+  factory-playbook/tools/check_all.sh
+  ```
+
+  It prints a verdict per check and exits non-zero if any check
+  fails.
 
 ## Publication convention
 
