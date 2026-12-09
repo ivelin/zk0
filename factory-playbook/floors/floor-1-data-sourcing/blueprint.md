@@ -62,6 +62,27 @@ See rule `DATA-SOURCING-NEVER-STOPS`.
    weekly from the fetch records and the corpus entry log (see
    `key-metrics.md`).
 
+## Evidence and inputs — founder ruling, 2026-12-09
+
+**Dated note (founder ruling, 2026-12-09).** On this floor, certified
+episode production applies the evidence and inputs doctrine. Decider:
+the founder. Last verified: not yet independently verified — the
+builder does not certify this entry.
+
+- Rule `EVIDENCE-AND-INPUTS-SEPARATION`: this floor records full
+  evidence for the verdict and ships training records in LeRobot
+  dataset format.
+- Rule `INPUT-DISTINGUISHABILITY`: this floor applies that rule to
+  every training-bound label before the episode can ship.
+- Rule `OBSERVATION-CONTRACT`: this floor's training records contain
+  only inputs that contract admits.
+- Rule `DATA-BUCKET-SEALING`: this floor places each episode into the
+  bucket snapshot assigned before generation.
+- Rule `ACTION-AND-TIMESTAMP`: this floor ships commanded actions as
+  the training target and logs timestamps at capture.
+- Rule `SERVO-REGISTER-PROBE`: this floor records the arm identifier
+  on each episode, and the probe runs on this floor's rig time.
+
 ## Assets maintained
 
 - The clean certified dataset (canonical home: the public remote dataset

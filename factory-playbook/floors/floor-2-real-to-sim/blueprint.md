@@ -89,6 +89,45 @@ the builder does not certify this entry).
    splats) run as standing idle-fill work on spare capacity. Enrichment
    assets are never training data directly.
 
+## Evidence and inputs — founder ruling, 2026-12-09
+
+**Dated note (founder ruling, 2026-12-09).** On this floor, scene,
+solution, and pack production applies the evidence and inputs
+doctrine. Decider: the founder. Last verified: not yet independently
+verified — the builder does not certify this entry.
+
+- Rule `EVIDENCE-AND-INPUTS-SEPARATION`: this floor records full
+  evidence for the verdict and ships training records in LeRobot
+  dataset format.
+- Rule `INPUT-DISTINGUISHABILITY`: this floor applies that rule when
+  it designs solution trajectories and scenes and when it ships
+  training-bound labels.
+- Rule `OBSERVATION-CONTRACT`: this floor admits a simulated state
+  dimension into a training record only as that contract allows.
+- Rule `DATA-BUCKET-SEALING`: this floor keeps pack slots in the
+  bucket assigned before generation.
+- Rule `ACTION-AND-TIMESTAMP`: this floor ships training records whose
+  action is the commanded actuator target, with timestamps logged.
+- Rule `SERVO-REGISTER-PROBE`: this floor's system-identification
+  record consumes that probe's measured inter-arm variation.
+- Rule `EVIDENCE-CLASSES`: this floor stamps each certified item with
+  its evidence class.
+- Rule `REPLAY-BUNDLE`: this floor certifies a full-task solution only
+  as that bundle.
+
+## Pack-stage postconditions
+
+**Dated note (consolidation-pass design record, 2026-12-09).** Every
+pack stage's postcondition check must be runtime-observable — checked
+from what the running system can observe at that stage, not from
+physics-engine ground truth alone. Origin: the consolidation-pass
+design record, 2026-12-09 (the long certified chains live in
+record-only segments whose stages no camera checks). The note cites
+rules `INPUT-DISTINGUISHABILITY`, `OBSERVATION-CONTRACT`,
+`EVIDENCE-AND-INPUTS-SEPARATION`, and `EVIDENCE-CLASSES`. Last
+verified: not yet independently verified — the builder does not
+certify this entry.
+
 ## Batch grouping
 
 Episodes that share a real workbench share that workbench's
