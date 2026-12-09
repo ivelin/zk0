@@ -147,6 +147,15 @@ memory. The binding statement is rule `DEFINITIONS-LIVE-IN-SOPS`:
 every metric carries its formula, its counting source, and its period
 semantics. A metric missing one of the three is a defect.
 
+## Provenance and decision trace
+
+Rule `PROVENANCE-AND-DECISION-TRACE` is the binding standard. Every
+rule or definition entry carries its ruling date, its decider, and
+its source. Every metric also carries last-verified. A correction is
+a dated note that names the governing source. Record homes — local
+records of record, the remote repository home, and Hugging Face for
+large artifacts — are stated in that rule.
+
 ## Records the factory keeps
 
 The factory runs on its records. If a record does not show it, it did
