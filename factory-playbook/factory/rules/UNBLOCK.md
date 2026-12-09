@@ -1,12 +1,12 @@
 ---
 id: UNBLOCK
 kind: ruling
-state: ruled
+state: implemented
 source: founder-ruling
 source_ref: founder ruling, 2026-12-09 (standing unblock doctrine, restated with force); founder ruling, 2026-12-08; founder pre-authorization, 2026-12-07
 scope: [status-reports, job-launch, sourcing, judging, certification, brief-writing, panel-seating, spend]
 owner: main agent
-implementation: none
+implementation: factory-playbook/escalation/unblocking-and-escalation.md
 operative: A blocker is attacked by the agent that detects it, in the same cycle; it reaches the founder only with an expert panel's no-consensus record attached, and it may never be reported a second time without a remedy attempt or a panel record.
 ---
 
@@ -56,6 +56,30 @@ restated the doctrine the same morning (source_ref above) and ordered
 its mechanical form: this rule, plus a forcing step in the routines
 that report blockers, so that a report without an unblock record is
 incomplete by construction rather than by someone's memory.
+
+## Implementation
+
+Two parts (built 2026-12-09):
+
+1. **The forcing step in the reporting routines.** The routine quality-control job carries step **2H** and the factory drift audit carries an **UNBLOCK RECORD** section:
+   for every blocker, stalled marker, or idle-with-backlog condition the
+   run reports, its report must carry one `UNBLOCK RECORD:` line —
+   blocker · remedy attempted this cycle (or panel convened, with its
+   record path) · or the escalation with the no-consensus record. A run
+   whose draft reports a blocker with none of the three is instructed to
+   treat its own report as incomplete and dispatch the remedy before
+   closing — through the owning coordinator per the no-bypass rule;
+   where the vacancy is the coordinator, seating the coordinator is the
+   remedy.
+2. **The gate.** The unblock-record check in this playbook's escalation manual scans a draft report
+   for blocker signals and rejects it (non-zero exit) when it carries
+   no well-formed `UNBLOCK RECORD:` line — the same enforcement shape
+   as the blocker-claim check for JUDGE-FALLBACK, including the
+   exempt verbatim regions (a well-formed judge-capacity verdict block,
+   rules_for output lines) so mandated pasted blocks do not
+   false-positive. Both cron steps instruct the run to execute this
+   checker on its own draft before filing whenever the draft reports a
+   blocker.
 
 ## Limits
 

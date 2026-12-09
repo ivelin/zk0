@@ -39,11 +39,11 @@ trimmed.
 SUBSTITUTION TABLE — exact-string replacements, applied to the
 registry side in the order listed, converting internal wording to the
 published public form. The playbook files carry the substituted text
-verbatim. Three of the source strings (items 16, 18, 19) contain a
-personal name or a private path; those are described in words below
-and assembled from fragments in the code, so that this file — the
-identical file in the internal registry and in the public playbook —
-never reproduces them.
+verbatim. Five of the source strings (items 16, 18, 19, 20, 21)
+contain a personal name, a private path, or an internal job name;
+those are described in words below and assembled from fragments in
+the code, so that this file — the identical file in the internal
+registry and in the public playbook — never reproduces them.
 
   1. The CONSTRAINT-PROVENANCE implementation note that cited an
      internal build report and an internal machine name:
@@ -97,6 +97,21 @@ never reproduces them.
  19. The private home-directory path of the pile-count script, in
      the same form, ending in "pr_pile_count.sh"
      -> "a pile-count script".
+ 20. The UNBLOCK Implementation sentence naming the routine
+     quality-control job by its internal scheduled-job name, in a
+     backticked parenthetical after "The routine QC cron"
+     -> "The routine quality-control job" (the parenthetical and the
+        word "cron" drop out).
+ 21. The UNBLOCK Implementation phrase naming the factory drift
+     audit by its internal scheduled-job name, in a backticked
+     parenthetical after "the factory drift audit"
+     -> "the factory drift audit" (the parenthetical drops out).
+ 22. "`tools/check_unblock_record.py`" (registry-relative tool path)
+     -> "The unblock-record check in this playbook's escalation
+        manual" — the published manual that carries the check's
+        procedure out.
+ 23. "`tools/check_blocker_claim.sh`" (registry-relative tool path)
+     -> "the blocker-claim check".
 
 Divergence categories:
 
@@ -153,6 +168,16 @@ SUBSTITUTIONS = [
      "not yet linked as\nthis rule's implementation in this playbook"),
     ("`~/" "workspace/tools/pr_preflight.sh`", "a pre-flight script"),
     ("`~/" "workspace/tools/pr_pile_count.sh`", "a pile-count script"),
+    # Items 20, 21: the source strings contain internal scheduled-job
+    # names, so they are assembled from fragments (see the header's
+    # substitution table, which describes them in words).
+    ("The routine QC cron\n   (`zk0-" "routine-qc-6h`)",
+     "The routine quality-control job"),
+    ("the factory drift audit\n   (`zk0-" "factory-drift-audit`)",
+     "the factory drift audit"),
+    ("`tools/check_unblock_record.py`",
+     "The unblock-record check in this playbook's escalation manual"),
+    ("`tools/check_blocker_claim.sh`", "the blocker-claim check"),
 ]
 
 FAIL_CATEGORIES = ["MISSING-IN-REPO", "STATE-MISMATCH", "SCOPE-MISMATCH",
