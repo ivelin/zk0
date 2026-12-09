@@ -14,6 +14,10 @@ All blockers are inventoried in **one census**, maintained by routine quality co
 
 Source: the factory's standing unblock discipline (adopted 2026-11-29; sharpened 2026-12-04, after a stall in which a blocked claim was carried for cycles without being verified at the source), itself hardened after a utilisation failure in which a blocker was reported every cycle for hours while no order to fix it was ever issued. A quality fix that sits for more than one cycle becomes a direct order through the owning coordinator, not another report. At the third cycle, the census entry must show either a workaround attempt or an escalation that meets the escalation standard below. "Still blocked" is not an entry state; it is a failure of the loop.
 
+A report whose only content is that work has stopped, and which carries no unblock record, is a stoppage-only report. It is a defect, never a deliverable. The unblock record is one of three: a remedy dispatched and its outcome; a panel record; or a lawful escalation. A blocker reported a second time without a remedy record is a named violation of rule `UNBLOCK`.
+
+Provenance for this paragraph: ruling date 2026-12-09; decider the founder; source the founder ruling of that date restating the unblock doctrine. Last verified: not yet independently verified (entry recorded 2026-12-09; the builder does not certify this entry).
+
 ### Verify the blocked claim at the source
 
 A blocked claim — "the key is missing", "the quota is exhausted", "the access was denied", "the file is not there" — is a **state-of-world claim**, and it is verified at the primary source before it is accepted.

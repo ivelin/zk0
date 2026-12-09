@@ -22,8 +22,9 @@ this exact order:
 
 1. **Merge** the tranche's certified output into the dataset to be
    published.
-2. **Publish** the merged tranche to the canonical remote store (the
-   public LeRobot dataset collection).
+2. **Publish** the merged tranche to the canonical remote store on
+   Hugging Face (the public LeRobot dataset collection). Hugging Face
+   is canonical for large blobs. Local disks are cache.
 3. **Verify at the source** — re-read the published copy in the remote
    store and confirm it is complete and correct. Verification precedes
    eviction, always.
@@ -45,6 +46,12 @@ Rules inside the routine:
   bulk and are not cleared with it.
 - **The routine is a routine.** It runs at every tranche boundary as part
   of the work, not as occasional cleanup.
+
+Provenance of the store name: the four-step order and the sole-copy
+ban are the founder ruling of 2026-12-08. The 2026-12-09 playbook
+update names that store as Hugging Face. Decider: the founder. Last
+verified: not yet independently verified (entry recorded 2026-12-09;
+the builder does not certify this entry).
 
 Why this rule exists (postmortem of record, 2026-12-09): the routine had
 never run as a routine, so a laptop's fleet store refilled to 49 GB

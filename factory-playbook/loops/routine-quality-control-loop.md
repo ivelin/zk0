@@ -15,6 +15,8 @@ Be the factory's hourly guarantor: census the fleet, verify what lanes claim, ch
 - Live load and capacity samples from every box — read second, as a cross-check on the ledgers.
 - Lane records: blocker claims, chain records, marker register, parked-item register.
 - Floor 1 fetch records and certification records, for the metrics ledger.
+- The Floor 2 packs ledger `~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`, for the closure-window check.
+- The marker registry `~/workspace/sop-registry/markers/`, for standing steps 2D and 2E.
 - The previous cycle's report, for ageing: blockers, markers, and escalations carry their age from cycle to cycle.
 
 ## State it persists
@@ -41,6 +43,10 @@ Be the factory's hourly guarantor: census the fleet, verify what lanes claim, ch
 - **Every state-of-world claim in a cycle report carries its source, the field checked, and the time.** A claim without that line fails the cycle's own gate and is either verified before filing or filed explicitly as unverified.
 - **Blocked claims are verified, not relayed:** each cycle, every blocker claim in the census is either re-verified at its primary source or carries a live verification from a previous cycle with its age shown.
 - **Utilisation classification rule:** a box is classified worked / gated-idle / empty-idle from the launch ledger and guard directories first. Empty-idle beside a non-empty dispatchable backlog is filed as a defect in the same report, not as a neutral observation.
+- **Floor 2 closure window:** read the packs ledger. Any episode whose entered-processing date is set, whose disposition date is empty, and whose batch processing window has elapsed is filed as a defect in the same report. The defect is the missed closure. The episode is not given a FAIL disposition by this loop. Undecided episodes stay out of the efficiency figure. The counting rules are in Floor 2 `key-metrics.md`.
+- **Standing marker steps 2D and 2E:** every run performs the checks in the standing-chains procedure ([standing-chains-and-markers.md](../factory/procedures/standing-chains-and-markers.md)). Step 2D matches a scene-fix return to a whole-package re-panel. Step 2E matches each open `UNPROMOTED_CERTIFIED` marker to a promotion record from the coordinator filing the reconciliation. A miss at max-age is dispatched through that consumer's coordinator and reported with its age.
+
+Provenance for the two bullets above: ruling date 2026-12-09; decider the founder; source the founder rulings of that date on closure discipline and standing marker steps. Last verified: not yet independently verified (entry recorded 2026-12-09; the builder does not certify this entry).
 
 ## Escalation exits
 

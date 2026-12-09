@@ -42,8 +42,19 @@ blocker with neither attached is a **violation of this rule, and is
 named as such** in the report that commits it. Standing blockers are
 still re-reported with their age (the drift audit's reporting-age rule
 stands) — but every re-report after the first must carry its unblock
-record: the remedy attempted, or the panel record, or the lawful
-escalation. Age is never a substitute for action.
+record: a remedy dispatched and its outcome, or the panel record, or
+the lawful escalation. A remedy line with no outcome is not an unblock
+record. Age is never a substitute for action.
+
+A report that states only that work has stopped, and that carries no
+unblock record, is a stoppage-only report. It is a defect. It is never
+a deliverable.
+
+Provenance for the stoppage-only sentence and the outcome requirement:
+ruling date 2026-12-09; decider the founder; source the founder ruling
+of that date restating the unblock doctrine. Last verified: not yet
+independently verified (entry recorded 2026-12-09; the builder does
+not certify this entry).
 
 ## Why this rule exists
 
@@ -64,8 +75,10 @@ Two parts (built 2026-12-09):
 1. **The forcing step in the reporting routines.** The routine quality-control job carries step **2H** and the factory drift audit carries an **UNBLOCK RECORD** section:
    for every blocker, stalled marker, or idle-with-backlog condition the
    run reports, its report must carry one `UNBLOCK RECORD:` line —
-   blocker · remedy attempted this cycle (or panel convened, with its
-   record path) · or the escalation with the no-consensus record. A run
+   blocker · remedy dispatched this cycle and its outcome (or panel
+   convened, with its record path) · or the escalation with the
+   no-consensus record. A line that names a remedy and omits the
+   outcome does not satisfy the check. A run
    whose draft reports a blocker with none of the three is instructed to
    treat its own report as incomplete and dispatch the remedy before
    closing — through the owning coordinator per the no-bypass rule;
