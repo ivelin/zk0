@@ -19,7 +19,8 @@ operative: No episode is used for training or evaluation without individual cert
 - Certification requires both:
   - multi-frontier-model proof — two judges from different model
     families, under the judge panel standard, and
-  - human-eyes approval.
+  - human eyes only on disputes (founder ruling, 2026-12-09
+    19:33 CT; next bullet).
 - A certification issued by a fallback panel that does not meet the
   different-families composition is provisional (founder ruling,
   2026-12-09 17:53 CT; rule `JUDGE-FALLBACK`): the episode is
@@ -27,6 +28,14 @@ operative: No episode is used for training or evaluation without individual cert
   different-family panel confirms it. Provisional names the seal's
   finality. It is not a pending state that allows use of uncertified
   data — no such state exists.
+- Human eyes (founder ruling, 2026-12-09 19:33 CT): a unanimous
+  two-judge verdict certifies on its own — no human look is
+  required. Human eyes are reserved for split verdicts,
+  indeterminate verdicts, flagged items, and the adjudication
+  queue. This amends the original form of this gate (2026-11-23),
+  which required human-eyes approval on every episode with no
+  exceptions; that clause is superseded. The two-judge,
+  different-families requirement above stands unchanged.
 - There are no exceptions and no shortcuts.
 - This gate precedes every other gate for any run, including the
   config-equivalence and centralized-first checks.
@@ -52,6 +61,9 @@ passes" is actually known.
   episode is removed or certified, and the run restarts cleanly.
 - Certification status is reported from the certification records,
   not inferred from dataset membership.
+- Split, indeterminate, or flagged certifications carry a
+  human-eyes adjudication record; unanimous certifications carry
+  the two verdicts alone.
 
 ## What this rule does not do
 
@@ -60,6 +72,9 @@ passes" is actually known.
 - It does not certify models, scenes, or results — only episodes.
 - It does not permit provisional use "pending certification"; there
   is no pending state that allows use.
+- It does not require human review of a unanimous certification;
+  human eyes enter only on disputes (founder ruling, 2026-12-09
+  19:33 CT).
 - It does not make a fallback panel's provisional seal final;
   confirmation by a different-family panel does (founder ruling,
   2026-12-09 17:53 CT).

@@ -47,6 +47,10 @@ operative: Certification panels run two blind judges from different model famili
   grain-of-salt caveat: its certification legs are subject to a
   scheduled blind audit, first sitting 2026-12-23.
 - A split between legs is resolved by a fresh independent re-panel.
+- Human eyes enter only on disputes (founder ruling, 2026-12-09
+  19:33 CT): a unanimous verdict certifies on its own, with no
+  human look required; split, indeterminate, and flagged items,
+  and the adjudication queue, are what human reviewers see.
 - A re-split goes to the founder as tiebreak. It never defaults to
   either leg.
 
