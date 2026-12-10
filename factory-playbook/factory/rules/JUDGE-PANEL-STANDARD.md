@@ -17,8 +17,13 @@ operative: Certification panels run two blind judges from different model famili
 - Judges see the full evidence: all camera views' video plus full
   physics telemetry.
 - Judges are blind to each other and to prior verdicts.
-- A camera-checkable PASS requires the gripper visibly open at the
-  end of the trajectory.
+- A camera-checkable PASS requires the task's finish condition to
+  be visibly met at the end of the trajectory. The default finish
+  condition is the gripper visibly open at the end. Each task's own
+  record defines its finish before judging (rule `SCENE-CONTRACT`);
+  a task whose correct finish is closed or in contact — a hold, an
+  insert — carries its own end-state predicate in its record, and
+  that predicate governs (founder ruling, 2026-12-09 18:08 CT).
 - Segments that cannot be camera-checked are certified on the
   telemetry path. The rubric states both paths explicitly.
 - A single-judge verdict is never final.

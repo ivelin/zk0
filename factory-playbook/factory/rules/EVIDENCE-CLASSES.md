@@ -18,7 +18,11 @@ Owner: the data certification lead.
 
 One success definition: the task predicates never change between
 evidence classes. What changes is only how a predicate may be
-established.
+established. The task's predicates — including its finish
+predicate — are the ones in the task's own record, defined before
+judging (rule `SCENE-CONTRACT`; founder ruling, 2026-12-09
+18:08 CT): the classes change how a predicate may be established,
+never which predicates the task has.
 
 Every certified item is stamped with its evidence class.
 
