@@ -94,7 +94,7 @@ You generate and certify sim data - twins of real scenes, spec scenes, and the s
 **All five paths start at the same door:**
 
 1. Read the [Node Operators Guide](https://zk0.bot/docs/NODE-OPERATORS.html) — requirements, setup, and how federation works.
-2. Apply on GitHub (reviews typically within 1–3 days): the [node operator application](https://github.com/ivelin/zk0/issues/new?template=node-operator-application.md) for data, compute, validator, and sim data contributors, or the [founding design partner application](https://github.com/ivelin/zk0/issues/new?template=founding-design-partner-application.md) for the founding cohort.
+2. Apply on GitHub (reviews typically within 1–3 days): the [node operator application](https://github.com/zk0bot/zk0/issues/new?template=node-operator-application.md) for data, compute, validator, and sim data contributors, or the [founding design partner application](https://github.com/zk0bot/zk0/issues/new?template=founding-design-partner-application.md) for the founding cohort.
 3. Say hello in the [zk0 Discord](https://discord.gg/dhMnEne7RP), or write to [operators@zk0.bot](mailto:operators@zk0.bot?subject=Join+Network).
 
 The model gets better when the community's data does. Bring yours.

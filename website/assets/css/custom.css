@@ -253,3 +253,23 @@ pre {
     max-height: none;
   }
 }
+/* Homepage Operator hero image -> agent onboarding page link */
+.bot-hero-link {
+  display: block;
+}
+
+.bot-hero-link img {
+  border-radius: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.bot-hero-link:hover img,
+.bot-hero-link:focus-visible img {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 4px var(--primary-light), 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.bot-hero-link:focus-visible {
+  outline: 3px solid var(--primary-dark);
+  outline-offset: 4px;
+}

@@ -17,7 +17,9 @@ permalink: /
 </div>
 
 <div class="concept-diagram" style="text-align: center;">
-  <img src="/assets/images/zk0-operator-avatar.png" alt="zk0 Operator avatar" style="max-width: 80%; height: auto;" />
+  <a class="bot-hero-link" href="/agents/" title="Meet the zk0 Operator — how AI agents and humans onboard to zk0" aria-label="Meet the zk0 Operator — go to the zk0 agent onboarding page">
+    <img src="/assets/images/zk0-operator-avatar.png" alt="The zk0 Operator — the orange robot-arm bot that greets new contributors to the zk0 network. Go to the agent onboarding page to meet the Operator and learn how AI agents join zk0." style="max-width: 80%; height: auto;" />
+  </a>
 </div>
 
 <h1>Discover zk0</h1>

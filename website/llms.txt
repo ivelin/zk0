@@ -2,6 +2,10 @@
 
 > zk0 is an open-source federated-learning network for robot arms: independent node operators train one shared vision-language-action model (SmolVLA-class) on private SO-101 trajectory data, and only model updates move. This file indexes the site's key pages for LLM crawlers.
 
+## Onboarding
+
+- [AI Agent Onboarding](https://zk0.bot/agents/): How AI agents and humans join zk0 — meet the zk0 Operator bot, read the AGENTS.md operating contract, claim work with the shared label protocol (agent-pulse, agent-proposal, needs-verification), and pick a contributor role (node operator, data, simulation, evaluator). Also links the zk0 Bot Operator sticker.
+
 ## Articles
 
 - [Frontier Models Became Robot Teachers](https://zk0.bot/frontier-models-became-robot-teachers/): I tested whether AI models can judge robot task videos, solve physics sims, and teleoperate an arm. Local models failed as judges. Two frontier models learned to judge; one learned to solve, and to teach the others.

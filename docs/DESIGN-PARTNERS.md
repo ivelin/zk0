@@ -33,13 +33,13 @@ zk0 pools compute, not data, from independent nodes into one shared model. The n
    - A stable internet connection
    - Basic familiarity with Conda and tmux
 
-2. **Submit Application**: Create a new issue using our [Founding Design Partner Application Template](https://github.com/ivelin/zk0/issues/new?template=founding-design-partner-application.md)
+2. **Submit Application**: Create a new issue using our [Founding Design Partner Application Template](https://github.com/zk0bot/zk0/issues/new?template=founding-design-partner-application.md)
 
 3. **Wait for Approval**: Our team will review your application and contact you via Discord
 
 ## Other Ways to Contribute
 
-Not joining the founding cohort? You can still contribute as a [data or compute contributor](DATA-BEATS-PARAMETERS) through the standard [node operator application](https://github.com/ivelin/zk0/issues/new?template=node-operator-application.md).
+Not joining the founding cohort? You can still contribute as a [data or compute contributor](DATA-BEATS-PARAMETERS) through the standard [node operator application](https://github.com/zk0bot/zk0/issues/new?template=node-operator-application.md).
 
 ## Community and Support
 

@@ -174,7 +174,7 @@ The engine choice will age. The verification discipline is the actual deliverabl
 
 All runs state-logged; every scored run has two-viewpoint video rendered from the same run that produced its state log. Working reports (local research notes, mirrored to the zk0 Drive SSOT): *zk0-sim-scorecard-final-20261115*, *zk0-s6b-forensics-20261116*, *zk0-gated-rescore-20261116*, *zk0-s6b-collision-render-20261116*, *zk0-sim-assets-publish-20261116*, *zk0-wall-pinch-test-20261116* (+ verifier audit), *zk0-maniskill-force-rerun-20261116* (+ verifier audit).
 
-Code: [github.com/ivelin/zk0](https://github.com/ivelin/zk0) (Apache-2.0). The asset collection — **"zk0 Simulation Assets"** on Hugging Face, including `so101-realistic`, the measured YCB mug package, and the sealed generated mug — is live: [huggingface.co/collections/zk0bot/zk0-simulation-assets](https://huggingface.co/collections/zk0bot/zk0-simulation-assets).
+Code: [github.com/zk0bot/zk0](https://github.com/zk0bot/zk0) (Apache-2.0). The asset collection — **"zk0 Simulation Assets"** on Hugging Face, including `so101-realistic`, the measured YCB mug package, and the sealed generated mug — is live: [huggingface.co/collections/zk0bot/zk0-simulation-assets](https://huggingface.co/collections/zk0bot/zk0-simulation-assets).
 
 ## Get involved
 
