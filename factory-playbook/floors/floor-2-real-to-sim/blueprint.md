@@ -266,7 +266,13 @@ FAIL.
 - Admission control: the floor starts only as many episodes as it
   can finish inside the box. Unstarted inputs are backlog. They are
   counted in the coverage companion. They never enter the efficiency
-  figure.
+  figure. The start limit is measured, not set (founder ruling,
+  2026-12-09 18:09 CT): it derives from the floor's real closing
+  rate — closures per period counted from the packs ledger's
+  closure timestamps. Until the first closures produce a rate, the
+  floor admits one episode at a time per production line; those
+  first closures are the measurement. No capacity number is
+  written anywhere before the measurement exists.
 - At the deadline an episode that is not yet PASS closes FAIL,
   including one still awaiting panels. Before the deadline, queued
   episodes and episodes awaiting panels are not closures and stay

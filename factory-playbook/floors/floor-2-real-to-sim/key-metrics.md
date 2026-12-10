@@ -260,7 +260,11 @@ FAIL.
 - Admission control: the floor starts only as many episodes as it
   can finish inside the box. Unstarted inputs are backlog. They are
   counted in the coverage companion. They never enter the efficiency
-  figure.
+  figure. The start limit derives from the floor's measured closing
+  rate over the packs ledger's closure timestamps (founder ruling,
+  2026-12-09 18:09 CT); until a rate exists, admission is one
+  episode at a time per production line. The ledger's closure
+  timestamps are the measurement source.
 - Queued episodes, and episodes still inside an open box, including
   episodes awaiting panels before the deadline, are not closures.
   They stay out of the efficiency figure. At the deadline an episode
