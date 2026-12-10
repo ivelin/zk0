@@ -157,6 +157,10 @@ Named file: the packs ledger
    poses, arm start state, clutter, small background changes).
 3. Sample twin variations from observed deltas across sibling episodes
    of the batch. Do not invent placements the siblings did not show.
+   Sampling is fenced by bucket (founder ruling, 2026-12-09
+   20:04 CT): variations and plan seeds draw only from siblings in
+   the pack's own bucket — train from train, dev from dev, test
+   from test.
 4. Run blind indistinguishability tests leave-one-out. Exclude the
    target episode's held-out specifics from the variation distribution
    used for its test.
@@ -164,9 +168,9 @@ Named file: the packs ledger
    pack inside sim physics. A copied sibling motion earns nothing.
 6. Reuse earns no pack credit. A pack counts only on its own
    episode-specific certification.
-7. Record on each pack row: batch id, shared artifacts reused, sibling
-   episodes that informed the variation distribution, and held-out
-   siblings.
+7. Record on each pack row: batch id, shared artifacts reused, the
+   exact sibling episodes sampled from (each with its bucket), and
+   held-out siblings.
 
 Check: a counted pack has those four fields filled, and its batch
 record contains the fingerprint verification. Provenance: ruling date

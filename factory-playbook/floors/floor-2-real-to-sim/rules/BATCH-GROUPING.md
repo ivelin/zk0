@@ -34,7 +34,13 @@ its batch.
 3. Sample twin variations from the observed deltas across sibling
    episodes of the batch: real placements, arm positions, and
    background, clutter, and lighting changes. Do not invent
-   variations that the sibling episodes did not show.
+   variations that the sibling episodes did not show. Sampling is
+   fenced by bucket (founder ruling, 2026-12-09 20:04 CT): a pack's
+   variations, and the sibling trajectories used as its plan seeds
+   (step 5), draw only from siblings in the pack's own bucket —
+   train from train, dev from dev, test from test. The shared
+   artifacts of step 2 are built once per batch across buckets;
+   the fence sits at sampling time, not at construction.
 4. Run blind indistinguishability tests leave-one-out. Exclude the
    target episode's held-out specifics from the variation
    distribution used for its test. Record which siblings were held
@@ -45,8 +51,8 @@ its batch.
 6. Give a pack credit only on its own episode-specific certification.
    Reuse of a shared artifact earns no pack credit.
 7. On every pack row, record the provenance fields: batch id; shared
-   artifacts reused; sibling episodes that informed the variation
-   distribution; held-out siblings.
+   artifacts reused; the exact sibling episodes sampled from (each
+   with its bucket); held-out siblings.
 
 Check: a batch with no verification evidence is not a batch, and a
 pack whose provenance fields are blank does not count toward the
@@ -89,5 +95,10 @@ provenance field as a defect.
 - **Decider:** the founder
 - **Source:** founder ruling, 2026-12-09 (batch grouping in the
   factory sustainability rulings)
+- **Amendment:** founder ruling, 2026-12-09 20:04 CT — sampling
+  fenced by bucket (step 3); per-pack provenance names the exact
+  siblings sampled from (step 7). The alternatives — a total fence
+  (nothing shared) and no fence (sampling across buckets) — were
+  put to the founder and not chosen.
 - **Last verified:** not yet independently verified (entry recorded
   2026-12-09; the builder does not certify this entry)
