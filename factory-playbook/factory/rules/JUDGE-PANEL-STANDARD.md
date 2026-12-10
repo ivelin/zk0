@@ -34,10 +34,15 @@ operative: Certification panels run two blind judges from different model famili
   seal requires; a fallback panel's verdict is confirmed by a
   different-family panel before its seal is final.
 
-## Scene integrity before merits
+## Scene integrity check before merits
 
-- Three ordered scene-integrity gates — S-0, S-1, and S-2, in the
-  lane's verdict format — are checked before merits judging.
+- Before merits judging, the scene passes a scene-integrity check,
+  in the lane's verdict format: the scene is complete, renders as
+  built, and matches its scene contract. (This check carried the
+  labels S-0, S-1, and S-2 until 2026-12-09. No definition of those
+  labels exists anywhere in the record, and the founder struck
+  them on 2026-12-09 20:10 CT: undefined labels are dropped, and
+  the checks they pointed at are named in plain language.)
 - A scene defect routes the work to repair and re-render, not to a
   merits verdict. Judges do not score a defective scene.
 

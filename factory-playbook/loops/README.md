@@ -58,3 +58,4 @@ Every cycle writes its records before it ends, including cycles that found nothi
 | `corpus-build-loop.md` | Corpus entries from segmentation output, plus bench extension |
 | `continuous-training-loop.md` | Train → evaluate → adjust, indefinitely, upstream first |
 | `postmortem-cycles.md` | End-of-run, end-of-day, and end-of-week postmortems |
+| `factory-cleaning-crew-loop.md` | Weekly sweep that removes stale requirements, unjustifiable metrics, undefined labels, and the work they cause |
