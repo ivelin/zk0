@@ -26,7 +26,7 @@ To join the zk0 network:
 
    Joining as a validator or a sim data contributor? You need neither a physical arm nor a private dataset - those roles run on the sim and evaluation stack, not on hardware.
 
-2. **Submit Application**: Create a new issue using our [Node Operator Application Template](https://github.com/ivelin/zk0/issues/new?template=node-operator-application.md)
+2. **Submit Application**: Create a new issue using our [Node Operator Application Template](https://github.com/zk0bot/zk0/issues/new?template=node-operator-application.md)
 
    **Joining as a founding design partner?** If you have a physical arm and your own data and want to help shape the node design as part of the founding cohort, apply through the [Founding Design Partners](DESIGN-PARTNERS) page instead.
 
@@ -38,7 +38,7 @@ Once approved, install the zk0bot CLI tool:
 
 ```bash
 # Install the node package from a repo checkout
-git clone https://github.com/ivelin/zk0.git
+git clone https://github.com/zk0bot/zk0.git
 cd zk0
 node/dev/bootstrap.sh
 ```
@@ -65,14 +65,14 @@ WANDB_API_KEY=your_wandb_key_here  # optional, server-side only
 
 **Server Machine:**
 ```bash
-git clone https://github.com/ivelin/zk0.git
+git clone https://github.com/zk0bot/zk0.git
 cd ~/zk0
 zk0bot server start  # Auto-activates zk0 env; SuperLink ready
 ```
 
 **Client Machines (same LAN, add to ~/.bashrc: export ZK0_SERVER_IP=server_ip):**
 ```bash
-git clone https://github.com/ivelin/zk0.git
+git clone https://github.com/zk0bot/zk0.git
 cd ~/zk0
 zk0bot client start shaunkirby/record-test  # Auto-activates zk0 env; or your private dataset
 zk0bot client start ethanCSL/direction_test
@@ -150,7 +150,7 @@ zk0bot client log
 **Conda zk0 not active**: conda activate zk0
 **Dataset not found**: Verify dataset path/URL and credentials
 **Connection failed**: Check internet connection and server availability
-**Installer fails**: Check GitHub status, ensure curl available, or git clone https://github.com/ivelin/zk0.git ~/zk0; cd ~/zk0; node/dev/bootstrap.sh
+**Installer fails**: Check GitHub status, ensure curl available, or git clone https://github.com/zk0bot/zk0.git ~/zk0; cd ~/zk0; node/dev/bootstrap.sh
 
 ## Dataset Requirements
 
@@ -290,8 +290,8 @@ The core architecture uses Flower's Deployment Engine, with client data privacy 
 Join our Discord community for support and updates: [zk0 Discord](https://discord.gg/dhMnEne7RP)
 
 ### GitHub
-- Report issues: [GitHub Issues](https://github.com/ivelin/zk0/issues)
-- Documentation: [zk0 Docs](https://github.com/ivelin/zk0/tree/main/docs)
+- Report issues: [GitHub Issues](https://github.com/zk0bot/zk0/issues)
+- Documentation: [zk0 Docs](https://github.com/zk0bot/zk0/tree/main/docs)
 
 ### Contact
 - Email: [operators@zk0.bot](mailto:operators@zk0.bot?subject=Join+Network)
