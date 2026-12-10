@@ -39,7 +39,7 @@ Decentralize humanoid AI: Train on your data, earn audited, value-weighted contr
 
 ## Get Started in Minutes
 
-1. Clone: `git clone https://github.com/ivelin/zk0`
+1. Clone: `git clone https://github.com/zk0bot/zk0`
 2. Setup: `conda create -n zk0 python=3.10 && pip install -e .`
 3. Run Simulation: `./train-fl-simulation.sh`
 
@@ -47,13 +47,13 @@ Decentralize humanoid AI: Train on your data, earn audited, value-weighted contr
 
 ## Explore zk0
 
-- [Results — verify it yourself](https://github.com/ivelin/zk0/blob/main/RESULTS.md)
+- [Results — verify it yourself](https://github.com/zk0bot/zk0/blob/main/RESULTS.md)
 - [Project Overview](/README.html)
 - [Architecture](/docs/ARCHITECTURE.html)
 - [Contribute](/CONTRIBUTING.html)
 - [License](/LICENSE)
 
-**Repository**: [GitHub/ivelin/zk0](https://github.com/ivelin/zk0)
+**Repository**: [GitHub/zk0bot/zk0](https://github.com/zk0bot/zk0)
 
 <script type="application/ld+json">
 {
@@ -65,7 +65,7 @@ Decentralize humanoid AI: Train on your data, earn audited, value-weighted contr
   "offers": {"@type": "Offer", "price": "0"},
   "author": {"@type": "Person", "name": "ivelin.eth"},
   "url": "https://zk0.bot",
-  "sameAs": ["https://github.com/ivelin/zk0"]
+  "sameAs": ["https://github.com/zk0bot/zk0"]
 }
 </script>
 

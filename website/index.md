@@ -37,7 +37,7 @@ Currently focused on SmolVLA with SO-100 manipulation tasks, zk0 aspires to evol
 
 <p>Roadmap: <a href="/docs/ROADMAP.html">zk0 Roadmap: Pool Compute and Data for Physical AI</a> — the phased public roadmap (Prove It, Grow It, Sustain It, Open It Up): tangible wins first, and acceleration as traction earns it, with honest status on what is and is not yet measured. The detailed research behind it stays in private systems.</p>
 
-<p>Results: <a href="https://github.com/ivelin/zk0/blob/main/RESULTS.md">Verify it yourself (RESULTS.md)</a> — one row per published result, with pinned public evidence.</p>
+<p>Results: <a href="https://github.com/zk0bot/zk0/blob/main/RESULTS.md">Verify it yourself (RESULTS.md)</a> — one row per published result, with pinned public evidence.</p>
 
 <div class="features">
   <div class="feature-card">
@@ -74,14 +74,14 @@ Currently focused on SmolVLA with SO-100 manipulation tasks, zk0 aspires to evol
   <a href="/docs/INSTALLATION.html">For Developers</a>
   <a href="/docs/NODE-OPERATORS.html">For Node Operators</a>
   <a href="/docs/DESIGN-PARTNERS.html">For Founding Design Partners</a>
-  <a href="https://github.com/ivelin/zk0">View on GitHub</a>
+  <a href="https://github.com/zk0bot/zk0">View on GitHub</a>
 </div>
 
 <h2>Quick Start</h2>
 
 ```bash
 # Clone and install
-git clone https://github.com/ivelin/zk0.git
+git clone https://github.com/zk0bot/zk0.git
 cd zk0
 conda create -n zk0 python=3.10
 conda activate zk0

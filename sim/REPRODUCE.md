@@ -6,7 +6,7 @@ of which the replay itself takes ~1 minute.
 ## 1. Get the code (this repo) and the episode package (the dataset)
 
 ```bash
-git clone https://github.com/ivelin/zk0.git
+git clone https://github.com/zk0bot/zk0.git
 # the certified episode package:
 #   https://huggingface.co/datasets/zk0bot/sim-scene-solutions
 #   -> folder certified/ep453/
