@@ -249,7 +249,12 @@ Where the two disagree, this ruling governs.
 Every Data Floor episode input (a certified episode that enters
 Floor 2) is time-boxed from the moment Floor 2 starts processing it.
 It must close PASS within 24 hours of processing start, or it closes
-FAIL.
+FAIL. Processing start is the first production action on the
+episode — the first scene build or the first replay run (founder
+ruling, 2026-12-09 20:36 CT). Time the episode spends waiting in
+the queue is not inside the box; queue time is governed by the
+admission rule (founder ruling, 2026-12-09 18:09 CT), not by the
+time box.
 
 - The clock is wall-clock. It does not pause for panel waits,
   capacity, batching, or repairs.
@@ -261,8 +266,9 @@ FAIL.
   deadline. The deadline is the processing-start timestamp plus 24
   hours. The procedure has no pause and no extend.
 - The packs ledger records, for every episode, the processing-start
-  timestamp, the deadline (processing start + 24 hours), and the
-  closure timestamp. At processing start the coordinator writes the
+  timestamp — the moment of the first production action, written
+  when that action happens — the deadline (processing start + 24
+  hours), and the closure timestamp. At processing start the coordinator writes the
   processing-start timestamp and the deadline. At closure the
   coordinator writes the closure timestamp and the disposition,
   including the reason class when the disposition is FAIL.

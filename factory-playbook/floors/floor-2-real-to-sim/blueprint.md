@@ -274,7 +274,10 @@ in `key-metrics.md`.
 Every Data Floor episode input (a certified episode that enters this
 floor) is time-boxed from the moment Floor 2 starts processing it.
 It must close PASS within 24 hours of processing start, or it closes
-FAIL.
+FAIL. Processing start is the first production action on the
+episode — the first scene build or the first replay run (founder
+ruling, 2026-12-09 20:36 CT); queue time before that action is
+governed by the admission rule, not by the time box.
 
 - The clock is wall-clock. It does not pause for panel waits,
   capacity, batching, or repairs.
