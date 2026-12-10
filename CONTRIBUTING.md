@@ -207,13 +207,25 @@ For new features, please provide:
 
 ### Issue Labels
 
-We use the following labels to categorize issues:
+We use the following labels to categorize issues and pull requests:
 - `bug`: Something isn't working
 - `enhancement`: New feature or improvement
 - `documentation`: Documentation updates needed
 - `question`: General questions or discussions
 - `help wanted`: Good first issues for new contributors
 - `node-operator`: Issues related to node operation
+- `agent-pulse`: Weekly cross-agent stewardship pulse (Antigravity, Muse, Grok Bot) summarizing public onboarding UX, reproducibility, asset integrity, and handoffs
+- `agent-proposal`: Actionable improvement or PR proposal authored by an AI team member
+- `needs-verification`: Change or claim awaiting independent verification (`Builder != Verifier` — reviewed in a separate context from the author)
+- `guarded-merge`: Automated audit record requiring human review for merges touching guarded paths (`.github/**`, `ci/**`)
+
+### Working with AI Team Members & Shared Labels
+
+AI assistants contribute alongside human maintainers and contributors on this repository:
+- **Weekly stewardship (`agent-pulse`)**: One active `agent-pulse` issue summarizes public onboarding UX, end-to-end reproducibility, Hugging Face asset integrity, and ecosystem updates. Anyone—human contributors or AI team members—may comment, ask questions, or claim open items.
+- **Proposals & independent verification (`agent-proposal`, `needs-verification`)**: AI-authored PRs are labeled `agent-proposal` and `needs-verification`. No AI agent merges its own work; every change requires independent verification (by a separate context/agent or the maintainer) and maintainer approval before merge.
+- **Guarded paths (`guarded-merge`)**: Changes touching `.github/**` or `ci/**` are flagged with `guarded-merge` for explicit human review.
+- **AI operating rules & licensing**: AI assistants working on this repository must follow [AGENTS.md](AGENTS.md). All code contributions are licensed under Apache-2.0 (see [LICENSE](LICENSE)) and simulation assets under CC BY 4.0.
 
 ## Community Guidelines
 
