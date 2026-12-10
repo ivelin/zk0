@@ -208,10 +208,15 @@ Floor 2 lane coordinator. Routine quality control flags a miss.
    episode's single assigned bucket). A pack counts only with both a certified end-to-end
    solution and a certified segmented solution (segments individually
    verified and the whole plan verified, independent expert panel).
-2. FAIL means processing completed under the standard protocol and the
-   episode did not end with the full 20. Record one reason class:
-   quality rejection, infeasible to standard, or process failure after
-   the full retry protocol.
+2. FAIL means processing completed and the episode did not end with
+   the full 20. Record one reason class: quality rejection,
+   infeasible to standard, or process failure. (The phrases
+   "standard protocol" and "full retry protocol" are struck —
+   defined nowhere in the record; founder ruling, 2026-12-09
+   20:19 CT.) A FAIL stands and counts in its period; the
+   case-by-case review may grant one linked re-entry with its own
+   full 24-hour time box (founder ruling, 2026-12-09 20:18 CT;
+   full text in `key-metrics.md`).
 3. Do not leave an episode in "in production" past its window to
    protect the rate. Queued episodes, episodes still inside the
    window, and episodes awaiting panels are not closures and do not

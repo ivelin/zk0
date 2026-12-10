@@ -53,11 +53,15 @@ Last verified: not yet independently verified (entry recorded
   (`rules/TRAIN-EVAL-SPLIT.md`; founder ruling, 2026-12-09
   18:00 CT). The base twin is slot 1 of its 10.
   Each certified episode carries at least 2 camera views.
-- **FAIL:** processing completed under the standard protocol and the
-  episode did not end with the full 20. The closure records one
-  reason class: quality rejection, infeasible to standard, or process
-  failure after the full retry protocol. The 13:50 CT list in this
-  bullet stays. Dated ruling 2026-12-09 13:55 CT adds the reason class
+- **FAIL:** processing completed and the episode did not end with
+  the full 20. The closure records one reason class: quality
+  rejection, infeasible to standard, or process failure. The
+  13:50 CT list in this bullet stays. (The phrases "standard
+  protocol" and "full retry protocol" that earlier versions of
+  this bullet used are struck — they are defined nowhere in the
+  record; founder ruling, 2026-12-09 20:19 CT. The procedure is
+  the one stated in the closure discipline below: closure record,
+  case-by-case review, at most one linked re-entry.) Dated ruling 2026-12-09 13:55 CT adds the reason class
   "time-box expiry" when the deadline passes without a PASS, unless
   the episode already closed FAIL under one of those three classes.
   That ruling is under "Closure discipline" below.
@@ -197,10 +201,9 @@ quality control flags a miss.
 
 1. Close with PASS when the episode ended with all 20 certified packs
    defined in the headline metric.
-2. Otherwise, when processing has completed under the standard
-   protocol, close with FAIL and record one reason class: quality
-   rejection, infeasible to standard, or process failure after the
-   full retry protocol.
+2. Otherwise, when processing has completed, close with FAIL and
+   record one reason class: quality rejection, infeasible to
+   standard, or process failure.
 3. Do not leave the episode in "in production" past the window in
    order to protect the efficiency rate. A late closure is still a
    closure. The missed window is a defect whether the disposition is
@@ -253,7 +256,7 @@ FAIL.
 - A FAIL at the deadline carries reason class "time-box expiry",
   unless the episode already closed FAIL earlier under another
   recorded reason class (quality rejection, infeasible to standard,
-  or process failure after the full retry protocol).
+  or process failure).
 - A PASS counts only when the closure timestamp is at or before the
   deadline. The deadline is the processing-start timestamp plus 24
   hours. The procedure has no pause and no extend.
@@ -316,6 +319,19 @@ same fields at episode level (Floor 1 `key-metrics.md`).
 A FAIL is a closure with a review, not a silent discard: failed
 packages are reviewed case by case, with an attempt to fix them
 (founder ruling, 2026-12-09 19:54 CT).
+
+### Re-entry after a FAIL — founder ruling, 2026-12-09 20:18 CT
+
+Governing source: founder ruling, 2026-12-09 20:18 CT. Decider: the
+founder.
+
+A FAIL closure stands and counts in its period; it is never
+rewritten. The case-by-case review of a failed package may grant
+one re-entry: a fresh production run, linked in the ledger to the
+original FAIL record, with its own full 24-hour time box — no
+extension of the original box. A re-entry that reaches the full
+20 packs closes PASS in its own period. A failed re-entry makes
+the FAIL final; there are no further re-entries.
 
 ## 1. Charter output per certified original
 
