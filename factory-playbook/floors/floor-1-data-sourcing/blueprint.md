@@ -114,6 +114,12 @@ builder does not certify this entry.
   day (panel reconciliation, 2026-12-09).
 - Rule `ACTION-AND-TIMESTAMP`: this floor ships commanded actions as
   the training target and logs timestamps at capture.
+- Certification evidence on this floor is what the community dataset
+  contains — camera streams plus the action/state stream,
+  timestamps, and task metadata (founder ruling, 2026-12-09
+  20:20 CT). Missing physics telemetry is noted in the closure
+  record and is never a bar to PASS; community datasets carry none
+  to demand (rule `CERTIFIED-DATA-GATE`).
 - Rule `SERVO-REGISTER-PROBE`: this floor records the arm identifier
   on each episode, and the probe runs on this floor's rig time.
 

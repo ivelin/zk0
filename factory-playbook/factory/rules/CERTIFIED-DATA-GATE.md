@@ -36,6 +36,19 @@ operative: No episode is used for training or evaluation without individual cert
   which required human-eyes approval on every episode with no
   exceptions; that clause is superseded. The two-judge,
   different-families requirement above stands unchanged.
+- Certification evidence is the evidence the dataset actually
+  contains (founder ruling, 2026-12-09 20:20 CT). Floor 1 sources
+  are community datasets the factory does not control: a typical
+  LeRobot SO-101 dataset carries two to three camera streams, the
+  action/state stream (joint positions, gripper commands),
+  timestamps, and task metadata — and no physics telemetry (no
+  force/torque traces, no dynamics model) exists to demand.
+  Certification judges the video and the action/state stream that
+  are there. The absence of physics telemetry is noted in the
+  episode's closure record; it is never a bar to PASS. The
+  full-video-plus-full-telemetry judging standard binds the
+  factory's own sim and rig evidence, where telemetry exists by
+  construction — not community intake.
 - There are no exceptions and no shortcuts.
 - This gate precedes every other gate for any run, including the
   config-equivalence and centralized-first checks.
