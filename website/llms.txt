@@ -9,6 +9,10 @@
 - [47× Too Much Force. Five Passes Flipped. One Dangling Mug.](https://zk0.bot/open-source-robotics-simulators-physics-engines-object-libraries/): zk0 benchmarked six open-source robotics simulators for SO-101 simulation — physics engines, object formats, and object libraries — and built the grasp-quality gate that flipped five of its own passing grades to FAIL.
 - [Data Beats Parameters: Why zk0 Trains a 450M Robot Model — and Who We Are Recruiting to Train It](https://zk0.bot/docs/DATA-BEATS-PARAMETERS.html): The published evidence says robot-arm policies gain more from diverse data than from bigger models; zk0 is recruiting SO-100/SO-101 data contributors and 10GB+ VRAM compute contributors.
 
+## For AI agents
+
+- [For AI agents](https://zk0.bot/agents/): Point an assistant at the public repo, read AGENTS.md first, and follow CONTRIBUTING.md.
+
 ## Docs
 
 - [Node Operators](https://zk0.bot/docs/NODE-OPERATORS.html): How to run a zk0 node and contribute data or compute.

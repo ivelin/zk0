@@ -427,7 +427,7 @@ On December 3 I presented this work at the F50 Physical AI Summit at UT Austin. 
 
 Everything above is checkable. Here is the path a visitor follows:
 
-1. **The code and records.** The zk0 repo is public: github.com/ivelin/zk0. Experiment records live on their own branches, one experiment per branch, with logs, decisions, and traces.
+1. **The code and records.** The zk0 repo is public: github.com/zk0bot/zk0. Experiment records live on their own branches, one experiment per branch, with logs, decisions, and traces.
 2. **The data.** The certified Study 001 dataset is public on Hugging Face under the zk0bot organisation: `zk0bot/certified-study001-five-tasks` (239 training + 90 held-out episodes, each referenced by file, episode index, pinned revision, and SHA-256 hash) and the source recordings in `zk0bot/armnetbench_v01_lerobot_so101`. The sim solutions record is `zk0bot/sim-scene-solutions`. The stage-four experiment's nine checkpoints — five specialists, the centralized model, and the federated arm at rounds 10, 20, and 30 — are at `zk0bot/smolvla-qa-20261127`, byte-identical to the checkpoints the evaluation ran, and its reproduction package (REPRODUCE-qa.md, the eval code, environment lockfiles, execution records) lives on the repo branch `experiment/qa-adamw-carry-20261125`.
 3. **The protocol.** The sim verification protocol — admission, enforced replay, two-judge certification — is the canonical document in the project record (`sim-verification-protocol-ssot.md`, Decision 129). The judging rules in this article are that protocol, not my summary of it.
 4. **The judge test.** The local-judge evaluation set was 25 episodes I verified myself; the per-model verdict sheets, telemetry, and re-download manifest (Hugging Face repo + pinned revision per model) are preserved in the project records, so the bake-off table above can be re-run arm by arm.
@@ -458,7 +458,7 @@ zk0 is recruiting founding design partners: operators with an SO-100 or SO-101 a
 
 ## Get in touch
 
-To collaborate — data, compute, review, or reproduction — open an issue on the public repo, [github.com/ivelin/zk0](https://github.com/ivelin/zk0), or reply on any channel where this article appears. If a number here does not match a record there, the record wins and I will fix the post.
+To collaborate — data, compute, review, or reproduction — open an issue on the public repo, [github.com/zk0bot/zk0](https://github.com/zk0bot/zk0), or reply on any channel where this article appears. If a number here does not match a record there, the record wins and I will fix the post.
 
 ## How to cite this article
 
