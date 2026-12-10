@@ -2,8 +2,10 @@ title: zk0 - Decentralized Robotics AI
 description: Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.
 url: "https://zk0.bot"
 og_image: /docs/images/lerobot_flower_splash.png
+image: /docs/images/lerobot_flower_splash.png
 twitter:
   username: ivelini
+  card: summary_large_image
 theme: minima
 plugins:
   - jekyll-seo-tag
@@ -18,8 +20,10 @@ defaults:
       path: ""
     values:
       layout: custom
+      image: /docs/images/lerobot_flower_splash.png
   - scope:
       type: pages
       path: "docs"
     values:
       layout: custom
+      image: /docs/images/lerobot_flower_splash.png
