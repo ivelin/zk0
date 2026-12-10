@@ -16,8 +16,10 @@ A new worker's first shift on the real-to-sim floor.
 5. Rule `rules/TWIN-STANDARD.md` — the 40 dB supporting signal is
    allowed only against held-out views, and certification needs physics
    validation plus a blind panel.
-6. Rule `rules/TRAIN-EVAL-SPLIT.md` — slots 9–10 of each ten are eval,
-   preassigned before generation, and sealed at certification.
+6. Rule `rules/TRAIN-EVAL-SPLIT.md` — the whole episode is assigned
+   to training or to eval before generation, all 20 of its packs
+   follow that assignment, and eval material sits in validator
+   custody from generation, never in shared folders.
 7. Rule `rules/BATCH-GROUPING.md` — batches come from a workbench
    fingerprint verified in the data, and reuse earns no pack credit.
 8. `key-metrics.md` and `handover.md` — the efficiency headline is

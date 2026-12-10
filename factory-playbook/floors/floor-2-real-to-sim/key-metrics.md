@@ -49,8 +49,9 @@ Last verified: not yet independently verified (entry recorded
   as Floor 1: a rate over decided episodes, not over packs.
 - **PASS:** the episode ended with all 20 certified segmented sim
   solution packs. That is 10 twin packs and 10 spec-scene packs,
-  including the 8 training + 2 eval slots on each ten
-  (`rules/TRAIN-EVAL-SPLIT.md`). The base twin is slot 1 of its 10.
+  all 20 in the episode's single assigned bucket, training or eval
+  (`rules/TRAIN-EVAL-SPLIT.md`; founder ruling, 2026-12-09
+  18:00 CT). The base twin is slot 1 of its 10.
   Each certified episode carries at least 2 camera views.
 - **FAIL:** processing completed under the standard protocol and the
   episode did not end with the full 20. The closure records one
@@ -153,7 +154,8 @@ Owner: the Floor 2 lane coordinator.
 Maintenance step, run at every pack certification, in this order:
 
 1. Update the pack's row before the certification is filed as final:
-   outcome, slot and train/eval designation, batch id, the pack's
+   outcome, slot, and the episode's bucket assignment (one
+   assignment per episode; every pack row carries it), batch id, the pack's
    evidence-class stamp (`RIG-REPRODUCIBLE` or `SIM-ONLY`, rule
    `EVIDENCE-CLASSES` — the stamp travels into every ledger that cites
    the item), and the provenance fields required by
@@ -298,8 +300,10 @@ entry).
   yet ruled.
 - **Dated note (founder correction, 2026-12-09 13:50 CT):** the
   obligation counted by the headline metric is those 20 slots, 10 twin
-  and 10 spec, preassigned 8 training + 2 eval on each ten
-  (`rules/TRAIN-EVAL-SPLIT.md`). The base twin is slot 1 of its 10.
+  and 10 spec, assigned wholly to the episode's one bucket before
+  generation (`rules/TRAIN-EVAL-SPLIT.md`; founder ruling,
+  2026-12-09 18:00 CT, superseding the 8+2 slot pattern ruled
+  earlier that day). The base twin is slot 1 of its 10.
   Each certified episode carries at least 2 camera views. There is no
   record-only carve-out (dated correction 2026-12-09 13:37 CT above).
   Pack counts for the efficiency figure come from the packs ledger,

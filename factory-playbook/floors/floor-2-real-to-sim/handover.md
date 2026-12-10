@@ -12,8 +12,8 @@
 | What | To whom | Under which gate |
 |---|---|---|
 | Matched eval scenes | Floor 4 (evaluation) | Scene contract in place (rule `SCENE-CONTRACT`): each scene carries its record-derived contract with immutable success predicates. This floor produces the scenes; Floor 4 scores them. Producing a scene is not a score. |
-| Certified segments and corpus entries from training slots | Floor 3 (training) | Segmentation belt disposition plus panel certification of the package. Only training-slot packs cross (slots 1–8 of each ten). Eval-slot packs do not cross as training data. Floor 3 owns the corpus snapshots as it consumes these entries; this floor's delivery is the entries themselves, with solver-model provenance recorded per package (or the gap marked). |
-| Sealed eval-slot packs | Validator custody, then Floor 4 when a matched eval scene is scored | Rule `TRAIN-EVAL-SPLIT`: at certification the hash is recorded, the artifacts are in validator custody, and the solutions are withheld. A contributor does not receive their own eval packs as training material. This floor still does not score them. |
+| Certified segments and corpus entries from training episodes | Floor 3 (training) | Segmentation belt disposition plus panel certification of the package. Only packs from training-assigned episodes cross. Packs from eval-assigned episodes do not cross as training data. Floor 3 owns the corpus snapshots as it consumes these entries; this floor's delivery is the entries themselves, with solver-model provenance recorded per package (or the gap marked). |
+| Eval-episode packs | Validator custody, then Floor 4 when a matched eval scene is scored | Rule `TRAIN-EVAL-SPLIT`: the packs are generated directly into validator custody, the hash is recorded at generation, and the solutions are withheld from birth. A contributor does not receive their own eval packs as training material. This floor still does not score them. |
 | Twin and spec scenes, with lineage | The annotated scene library (maintained by this floor) | Bidirectional lineage complete at entry (rule `BIDIRECTIONAL-LINEAGE`): the scene names its certified source, and the source's record lists the scene. |
 | Enrichment assets | The annotated scene library | Enrichments are delivered as appearance assets only. They are never delivered as, or substituted for, training data. |
 
@@ -27,7 +27,9 @@
   to Floor 4. The PASS and FAIL dispositions in this floor's efficiency
   metric (`key-metrics.md`) are episode-closure dispositions for the
   20-pack obligation. They are not evaluation scores.
-- Provenance for the training-slot and eval-slot rows: ruling date
-  2026-12-09; decider the founder; source the train/eval split ruling
-  of that date. Last verified: not yet independently verified (entry
+- Provenance for the training-episode and eval-episode rows: ruling
+  date 2026-12-09; decider the founder; source the train/eval split
+  ruling of that date, as superseded the same day (18:00 CT:
+  whole-episode assignment, lineage outright; 18:12 CT: custody
+  from birth). Last verified: not yet independently verified (entry
   recorded 2026-12-09; the builder does not certify this entry).

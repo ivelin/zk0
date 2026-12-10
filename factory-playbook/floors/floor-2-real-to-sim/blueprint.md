@@ -29,8 +29,9 @@ Target beyond the counts above: not yet ruled.
 
 **Dated note (founder correction, 2026-12-09 13:37 CT and 13:50 CT).**
 The obligation the efficiency figure uses is these 20 slots per
-certified episode: 10 twins and 10 spec scenes, preassigned 8
-training + 2 eval on each ten (rule `TRAIN-EVAL-SPLIT`). The base
+certified episode: 10 twins and 10 spec scenes, all 20 assigned to
+the episode's single bucket — training or eval — before generation
+(rule `TRAIN-EVAL-SPLIT`). The base
 twin is slot 1 of its 10. Each certified episode carries at least 2
 camera views. "Record-only" names a simulation-corpus segment
 population, not a Floor 1 episode class, so no certified episode owes
@@ -38,6 +39,15 @@ fewer than 20 packs on that name. The formula, the period, and the
 counting source are in `key-metrics.md`. Decider: the founder. Last
 verified: not yet independently verified (entry recorded 2026-12-09;
 the builder does not certify this entry).
+
+**Dated note (founder ruling, 2026-12-09 18:00 CT).** The
+per-episode 8+2 slot pattern recorded earlier the same day
+(13:44 CT — 8 training + 2 eval on each ten) is superseded by this
+ruling: lineage wins outright, there is no within-episode split,
+and eval packs come only from whole episodes held out entirely.
+The 8+2 pattern survives only as a historical reference. Decider:
+the founder. Last verified: not yet independently verified (entry
+recorded 2026-12-09; the builder does not certify this entry).
 
 ## Inputs
 
@@ -104,8 +114,8 @@ verified — the builder does not certify this entry.
   training-bound labels.
 - Rule `OBSERVATION-CONTRACT`: this floor admits a simulated state
   dimension into a training record only as that contract allows.
-- Rule `DATA-BUCKET-SEALING`: this floor keeps pack slots in the
-  bucket assigned before generation.
+- Rule `DATA-BUCKET-SEALING`: this floor keeps every pack in its
+  episode's bucket, assigned before generation.
 - Rule `ACTION-AND-TIMESTAMP`: this floor ships training records whose
   action is the commanded actuator target, with timestamps logged.
 - Rule `SERVO-REGISTER-PROBE`: this floor's system-identification
@@ -190,8 +200,8 @@ the entered-processing date and the disposition date. Owner: the
 Floor 2 lane coordinator. Routine quality control flags a miss.
 
 1. PASS means the episode ended with all 20 certified segmented sim
-   solution packs (10 twins and 10 spec scenes, including the 8+2
-   slots). A pack counts only with both a certified end-to-end
+   solution packs (10 twins and 10 spec scenes, all in the
+   episode's single assigned bucket). A pack counts only with both a certified end-to-end
    solution and a certified segmented solution (segments individually
    verified and the whole plan verified, independent expert panel).
 2. FAIL means processing completed under the standard protocol and the
