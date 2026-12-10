@@ -77,6 +77,9 @@ Reported daily, and weekly for the week Monday–Sunday, America/Chicago.
 - **Who stays out:** episodes whose certification has not closed with a
   decision — pending, split, or indeterminate episodes are excluded
   from both sides of the ratio. An undecided episode is not a failure.
+  Episodes the intake sanity battery logged not-eligible never
+  entered certification and are not closures either (founder
+  rulings, 2026-12-09 20:38–20:39 CT).
 - **Counting source:** the floor's certification closure records. No
   filename has been ruled for those records — flagged not yet ruled,
   per rule `DEFINITIONS-LIVE-IN-SOPS` (panel reconciliation,

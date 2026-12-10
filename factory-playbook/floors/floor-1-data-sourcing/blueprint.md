@@ -76,15 +76,33 @@ See rule `DATA-SOURCING-NEVER-STOPS`.
    embodiment-incompatible: its two-arm joint values do not transfer to the
    single-arm target. Genuine SO-100 follower data is shape-compatible with
    SO-101, because the two share motors and schema.
-4. **Certification.** Every episode is individually certified before it can
+4. **Intake sanity battery.** Before judging, every fetched episode
+   passes a quick intake sanity battery, alongside the license and
+   arm-shape checks (founder rulings, 2026-12-09 20:38–20:39 CT). An
+   episode that fails the battery never enters the judging queue: it
+   is logged not-eligible, with the reason, and it does not count as
+   a certification FAIL — battery outcomes are intake eligibility
+   outcomes, not certification outcomes. The battery's fixed floor
+   is the two-camera minimum: an episode with fewer than 2 usable
+   camera views is not eligible. Declared camera counts are not
+   trusted — a declared view can be occluded for the whole episode
+   and record nothing useful — so the battery also verifies that
+   each declared view is legitimate, and it extends to the whole
+   incoming package, the action set and the rest of the dataset, so
+   bad data stops at intake instead of flowing downstream. The
+   method for the view-legitimacy verification and the
+   whole-package checks is per the intake sanity panel's design:
+   an expert design is commissioned, and no specific checks,
+   signals, or thresholds are stated here until that design exists.
+5. **Certification.** Every episode is individually certified before it can
    be used (factory certified-data gate, founder ruling, 2026-11-23). The
    floor runs a certification closure programme in tiers, ordered by dataset
    size, with judging limbs and an adjudication path for split verdicts.
-5. **Publication and tranche boundary.** Certified output is merged,
+6. **Publication and tranche boundary.** Certified output is merged,
    published, verified at the source, and only then cleared locally, at
    every tranche boundary. See rule
    `TRANCHE-BOUNDARY-PUBLISH-AND-CLEAR`.
-6. **Metrics ledger.** The floor's metrics of record are computed daily and
+7. **Metrics ledger.** The floor's metrics of record are computed daily and
    weekly from the fetch records and the corpus entry log (see
    `key-metrics.md`).
 
