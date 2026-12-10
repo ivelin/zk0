@@ -26,8 +26,9 @@ operative: Heavy files live in the canonical remote store; local copies are work
   The bucket split and seal happen at the tranche boundary, before
   any upload (rule `DATA-BUCKET-SEALING`). The public hub gets the
   training bucket and the complete public record — manifests,
-  hashes, cards. Eval-sealed and holdout-lockbox content lives in
-  private, validator-custodied repositories on the same hub.
+  hashes, cards. Dev and test content lives in private,
+  validator-custodied repositories on the same hub (terminology:
+  founder ruling, 2026-12-09 19:29 CT).
   Hugging Face stays the canonical home for every blob; custody
   decides which repositories are public.
 - Registers, manifests, verdicts, and seal records stay local as the

@@ -105,9 +105,13 @@ builder does not certify this entry.
 - Rule `DATA-BUCKET-SEALING`: this floor places each episode into its
   bucket snapshot. Episodes on this floor are fetched, not generated,
   so the pack rule's "assigned before generation" wording does not
-  apply to them as written. The procedure that assigns a fetched
-  episode to its bucket is not yet ruled — flagged here, per rule
-  `DEFINITIONS-LIVE-IN-SOPS` (panel reconciliation, 2026-12-09).
+  apply to them as written. The assignment procedure was ruled on
+  2026-12-09 19:10 CT: a stratified lottery — a seeded, recorded
+  random draw within each task-and-contributor stratum, written to
+  the ledger before generation, immutable after (rules
+  `DATA-BUCKET-SEALING` and `TRAIN-EVAL-SPLIT`). This note
+  supersedes the not-yet-ruled flag recorded here earlier the same
+  day (panel reconciliation, 2026-12-09).
 - Rule `ACTION-AND-TIMESTAMP`: this floor ships commanded actions as
   the training target and logs timestamps at capture.
 - Rule `SERVO-REGISTER-PROBE`: this floor records the arm identifier
