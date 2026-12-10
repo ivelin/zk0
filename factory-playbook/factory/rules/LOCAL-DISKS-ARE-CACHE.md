@@ -22,6 +22,14 @@ operative: Heavy files live in the canonical remote store; local copies are work
   2. publish to the canonical store (Hugging Face),
   3. verify at the source, and
   4. clear local bulk.
+- **Split before publish (founder ruling, 2026-12-09 17:57 CT).**
+  The bucket split and seal happen at the tranche boundary, before
+  any upload (rule `DATA-BUCKET-SEALING`). The public hub gets the
+  training bucket and the complete public record — manifests,
+  hashes, cards. Eval-sealed and holdout-lockbox content lives in
+  private, validator-custodied repositories on the same hub.
+  Hugging Face stays the canonical home for every blob; custody
+  decides which repositories are public.
 - Registers, manifests, verdicts, and seal records stay local as the
   index.
 - Never evict a sole copy. Verification precedes eviction, always.

@@ -50,6 +50,12 @@ holdout-lockbox, and certification-evidence.
 10. The certification-evidence bucket holds the full-evidence records
     (telemetry, traces) behind certifications. A training job never
     mounts it.
+11. Publication follows sealing (founder ruling, 2026-12-09
+    17:57 CT). A tranche is split into its buckets and sealed before
+    anything is published. The public hub receives the training
+    bucket and the public record — manifests, hashes, and cards.
+    Eval-sealed and holdout-lockbox content is published only to
+    private, validator-custodied repositories on the same hub.
 
 ## Why
 

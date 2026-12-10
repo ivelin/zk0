@@ -17,14 +17,27 @@ the canonical remote store; a local copy is a working copy, kept while a
 job actively uses it and cleared afterwards. Local disks filling up must
 never stall the floor's work.
 
+**Split before publish (founder ruling, 2026-12-09 17:57 CT).** At
+the tranche boundary the split comes first: the tranche's episodes
+are in their assigned buckets and the buckets are sealed (rule
+`DATA-BUCKET-SEALING`) before anything uploads. The public
+publication in step 2 carries the training bucket and the public
+record (manifests, hashes, cards). Eval and holdout content is
+published in the same pass to private, validator-custodied
+repositories on the same hub — canonical there, never public.
+Custody that begins only after a public upload is not custody.
+
 At every tranche boundary, certified output goes through the routine in
 this exact order:
 
 1. **Merge** the tranche's certified output into the dataset to be
    published.
 2. **Publish** the merged tranche to the canonical remote store on
-   Hugging Face (the public LeRobot dataset collection). Hugging Face
-   is canonical for large blobs. Local disks are cache.
+   Hugging Face: the training bucket and the manifests to the public
+   LeRobot dataset collection, and the eval and holdout content to
+   its private validator-custodied repositories in the same pass
+   (split before publish, founder ruling, 2026-12-09 17:57 CT).
+   Hugging Face is canonical for large blobs. Local disks are cache.
 3. **Verify at the source** — re-read the published copy in the remote
    store and confirm it is complete and correct. Verification precedes
    eviction, always.
