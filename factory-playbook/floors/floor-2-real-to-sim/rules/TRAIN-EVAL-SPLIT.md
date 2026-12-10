@@ -42,8 +42,8 @@ ten twins.
    `DATA-BUCKET-SEALING`); an episode's packs are never divided
    between train and dev or test.
 3. When a pack fails and is replaced, the replacement inherits the
-   episode's assignment. A training episode's packs stay training.
-   An eval episode's packs stay eval.
+   episode's assignment. A train episode's packs stay train. A dev
+   or test episode's packs stay in their assigned bucket.
 4. Custody from birth (founder ruling, 2026-12-09 18:12 CT): dev and
    test material is generated directly into validator custody and never
    passes through shared folders. The artifact hash is recorded at
@@ -67,25 +67,25 @@ generation. A failed check blocks the pack from counting.
 
 ## Why
 
-Founder rulings, 2026-12-09 18:00 CT and 18:12 CT. Eval that is
+Founder rulings, 2026-12-09 18:00 CT and 18:12 CT. A holdout that is
 chosen after the results are known is not a holdout, and a lineage
 that appears on both sides of the split leaks: variations of one
-episode in the training bucket make that episode's eval packs a
+episode in the train bucket make that episode's dev or test packs a
 memorization test, not a measurement. Assigning the whole episode
 before generation, and refusing retroactive reclassification, keeps
 the training pool and the holdout distinct. Custody from birth
-closes the second gap: eval material that sits in shared folders
+closes the second gap: dev or test material that sits in shared folders
 between generation and certification can shape training material
 built alongside it, without anyone intending it.
 
 ## What it governs, and what it does not
 
-It governs episode assignment, replacement inheritance, and eval
-custody, for this floor's 20-pack obligation.
+It governs episode assignment, replacement inheritance, and dev and
+test custody, for this floor's 20-pack obligation.
 
-It does not score eval packs. Floor 4 scores matched eval scenes.
-Producing an eval pack is not a readout. It does not move an eval
-pack onto the training belt. It does not change the Floor 4
+It does not score dev or test packs. Floor 4 scores matched eval scenes.
+Producing a dev or test pack is not a readout. It does not move a dev or
+test pack onto the training belt. It does not change the Floor 4
 scored-classes rule for record-only segments.
 
 ## Evidence and records
