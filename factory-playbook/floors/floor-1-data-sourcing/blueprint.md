@@ -49,7 +49,25 @@ See rule `DATA-SOURCING-NEVER-STOPS`.
    the floor's custody. Each fetch is recorded per episode; those records are
    the source for the ingested-hours metric. The named-list check is
    repeated at fetch: a dataset on the named list is never fetched into a
-   training pool.
+   training pool. Duplicate recognition runs at fetch, before any
+   certification spend (founder ruling, 2026-12-09 18:35 CT): each
+   fetched episode is checked against the episodes the floor already
+   holds. The method of record is the similarity panel's design
+   (`~/workspace/research_notes/episode-similarity-panel-20261209/SYNTHESIS.md`):
+   one embedding pass per episode at fetch, a product-set
+   representation, the trajectory carried as a separate non-fused
+   channel, and three measured operating points. A duplicate is the
+   same *capture* — the same recording re-uploaded, re-encoded,
+   trimmed, or re-posted — never merely the same task: episodes of
+   the same task from different sessions are variety and are never
+   flagged. A found duplicate is linked to its original and
+   excluded from every count (hours, episode counts, source
+   totals); it is never deleted and never certified twice. No
+   similarity threshold or cutoff is stated here: thresholds are
+   adopted only from the panel design's calibration measurement
+   and the founder's ruling on its open policy items (intake
+   auto-reject vs quarantine; the false-duplicate ceiling; the
+   missed-leak floor; the review load).
 3. **Compatibility check.** Before any dataset is treated as usable, its
    schema is checked against the target arm. Data from a different robot
    embodiment — a different joint count or action dimension — does not
@@ -101,6 +119,8 @@ builder does not certify this entry.
   collection; local copies are working cache only).
 - The scout's intake register (discovery and vetting records).
 - Per-episode fetch records (the custody record for ingested hours).
+- The duplicate-link record: each duplicate recognized at fetch,
+  linked to its original episode, with the check's evidence.
 - The corpus entry log (the record for certified hours, by entry date).
 - Certification registers, manifests, and verdict records — these stay as
   the local index even after local bulk data is cleared at a tranche

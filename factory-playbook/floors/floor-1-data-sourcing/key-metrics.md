@@ -15,7 +15,11 @@ Reported daily, and weekly for the week Monday–Sunday, America/Chicago.
   frame rate is ever assumed. For the source of record the stated rate is
   20 frames per second (measurement specification, 2026-12-09), so for
   that source one hour is 72,000 frames and an episode's hours are its
-  frame count divided by 72,000. Each episode is counted once.
+  frame count divided by 72,000. Each episode is counted once. A
+  duplicate recognized at fetch (founder ruling, 2026-12-09
+  18:35 CT) is not counted at all: it is linked to its original, and
+  the original is the one counted — in ingested hours here and in
+  certified hours below.
 - **Source records:** per-episode fetch records; the source dataset's frame
   records. Counting source: no filename has been ruled for the fetch
   records — flagged not yet ruled, per rule `DEFINITIONS-LIVE-IN-SOPS`
@@ -51,6 +55,14 @@ Reported daily, and weekly for the week Monday–Sunday, America/Chicago.
 - **No other target applies.** Apart from the reporting cadence above, no
   numeric target for either metric has been ruled; where a target is
   needed, write "target: not yet ruled".
+- **Per-source duplicate rate.** The share of a source's fetched
+  episodes recognized at fetch as duplicates of episodes already
+  held — duplicates recognized divided by episodes fetched from
+  that source in the period — is reported per source on the source
+  scoreboard, beside the source's certification rate (founder
+  ruling, 2026-12-09 18:35 CT). The duplicated episodes are
+  excluded from the source's counted episodes and hours in both
+  metrics above.
 
 ## 3. Floor 1 efficiency
 
