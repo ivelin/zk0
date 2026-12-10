@@ -77,5 +77,9 @@ quality control can re-count certified twin packs from those fields.
 - **Decider:** the founder
 - **Source:** founder ruling, 2026-12-09 (twin standard in the factory
   sustainability rulings)
+- **Amendment:** founder ruling, 2026-12-09 20:08 CT — the
+  about-40 dB band's computation protocol is a tracked measurement
+  item under rule `PROVENANCE-AND-DECISION-TRACE`; the band stands
+  as ruled on 2026-12-09 until that measurement reports.
 - **Last verified:** not yet independently verified (entry recorded
   2026-12-09; the builder does not certify this entry)

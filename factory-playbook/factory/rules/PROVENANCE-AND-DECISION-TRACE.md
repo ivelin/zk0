@@ -7,7 +7,7 @@ source_ref: founder ruling, 2026-12-09 (provenance block and dated corrections)
 scope: [rule entries, metric definitions, corrections, record homes]
 owner: factory operations lead
 implementation: none
-operative: Every rule and definition entry carries its ruling date, decider, and source, and a correction is a dated note that names the governing source.
+operative: Every rule and definition entry carries its ruling date, decider, and source; every number, requirement, metric, rule, and policy carries provenance to its origin — a measurement or a founder decision — or is marked provisional with a measurement task and an owner; and a correction is a dated note that names the governing source.
 ---
 
 # Provenance and decision trace
@@ -51,6 +51,26 @@ the entry.
    - **Large artifacts:** Hugging Face. Datasets, video, checkpoints,
      and other heavy blobs live there. Local disks are cache (rule
      `LOCAL-DISKS-ARE-CACHE`).
+
+5. Every number, requirement, metric, rule, and policy carries
+   provenance to its origin (founder ruling, 2026-12-09 20:08 CT):
+   a measurement or a founder decision, cited beside the item, with
+   a trail a later reader can re-walk and question at any time. An
+   item with no derivation is marked provisional where it stands
+   and carries a measurement task with a named owner; work
+   continues on the provisional value as a first approximation —
+   provenance is never a reason to stop. A number is never filled
+   in by invention, and "it has always been there" is not
+   provenance: when an item's provenance no longer justifies it,
+   the item is removed as stale (the weekly factory cleaning crew,
+   `../../loops/factory-cleaning-crew-loop.md`). Tracked
+   measurement items under this ruling include: the about-40 dB
+   PSNR band and its computation protocol, the twin blind-panel
+   test format, the zero-yield breaker's minimum trial count, the
+   operability probe's pass criterion, the servo probe's frame
+   rate, the utilization averaging window, and the 50 GB laptop
+   store cap's derivation. Each is taken one at a time; none is
+   settled by this entry.
 
 Check: an entry a worker is about to follow shows ruling date,
 decider, and source. A metric also shows formula, counting source,
@@ -120,5 +140,9 @@ itself, which is read at its record home.
 - **Source:** founder ruling, 2026-12-09 (provenance and decision-trace
   standard in the factory sustainability rulings). Worked corrections
   cited above: 2026-12-09 13:37 CT and 2026-12-09 13:50 CT.
+- **Amendment:** founder ruling, 2026-12-09 20:08 CT — provenance
+  extended to every number, requirement, metric, rule, and policy
+  (step 5); underived items are provisional with a measurement
+  task and an owner, never invented.
 - **Last verified:** not yet independently verified (entry recorded
   2026-12-09; the builder does not certify this entry)
