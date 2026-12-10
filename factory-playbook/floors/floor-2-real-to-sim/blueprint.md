@@ -138,6 +138,16 @@ rules `INPUT-DISTINGUISHABILITY`, `OBSERVATION-CONTRACT`,
 verified: not yet independently verified — the builder does not
 certify this entry.
 
+**Dated note (founder ruling, 2026-12-09 20:34 CT).** The base twin
+of every episode passes an action-replay postcondition before
+variation sampling and before solving: the certified episode's
+recorded action sequence is replayed on the base twin, and the
+divergence from the recorded joint states, end state, and views is
+measured and logged with the physics-engine and harness version
+(rule `TWIN-STANDARD`). Variations are not replayed. Last
+verified: not yet independently verified — the builder does not
+certify this entry.
+
 ## Batch grouping
 
 Episodes that share a real workbench share that workbench's
