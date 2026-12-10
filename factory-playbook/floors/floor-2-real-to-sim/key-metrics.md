@@ -128,6 +128,11 @@ not certify this entry).
 
 ## Coverage companion
 
+- **Denominator (founder ruling, 2026-12-09 19:54 CT):** every
+  episode that comes onto this floor after Floor 1 certification
+  owes its 20 packs — train, dev, and test episodes alike; no
+  bucket is excluded from owing. A package passes only at the full
+  20 packs as designed, and fails if it cannot reach the full 20.
 - **Formula:** packs ÷ (20 × certified episodes).
 - **Label:** "share of total obligation fulfilled". Required on every
   display of the figure, including the page tile.
@@ -138,7 +143,8 @@ not certify this entry).
   pack counts are the separate companions "packs completed in the
   period" and "new packs owed in the period".
 - **Provenance:** ruling date 2026-12-09 13:50 CT; decider the
-  founder; source the founder correction of that time. Last verified:
+  founder; source the founder correction of that time. Denominator
+  ruled 2026-12-09 19:54 CT (card 11). Last verified:
   not yet independently verified (entry recorded 2026-12-09; the
   builder does not certify this entry).
 
@@ -289,6 +295,27 @@ processing-start timestamp. The closure counts in the period that
 contains the closure timestamp. Last verified: not yet independently
 verified (entry recorded 2026-12-09; the builder does not certify this
 entry).
+
+### FAIL-closure record — founder ruling, 2026-12-09 20:02 CT
+
+Governing source: founder ruling, 2026-12-09 20:02 CT. Decider: the
+founder.
+
+Every closure — PASS or FAIL — is recorded in this ledger, the same
+ledger the PASS/FAIL counts are drawn from. There is no separate
+fail file. A failed package's closure record breaks down per
+component: every episode and every scene (pack) inside the failed
+package is individually written down with its own outcome. Each
+entry carries: the judges (named, with engines and verdicts), the
+fail-reason class, the closure date, the dispute and adjudication
+status, and links to the evidence, the decision traces, and the
+logs — enough for a later auditor to trace the failure to its root
+cause without re-running the work. Floor 1 episode FAILs carry the
+same fields at episode level (Floor 1 `key-metrics.md`).
+
+A FAIL is a closure with a review, not a silent discard: failed
+packages are reviewed case by case, with an attempt to fix them
+(founder ruling, 2026-12-09 19:54 CT).
 
 ## 1. Charter output per certified original
 

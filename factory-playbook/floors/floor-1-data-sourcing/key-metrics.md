@@ -82,4 +82,11 @@ Reported daily, and weekly for the week Monday–Sunday, America/Chicago.
   per rule `DEFINITIONS-LIVE-IN-SOPS` (panel reconciliation,
   2026-12-09). Until the filename is ruled, this metric carries that
   flag wherever it is reported.
+- **Closure record (founder ruling, 2026-12-09 20:02 CT):** every
+  closed episode carries a closure record in the same records this
+  metric counts from. A FAIL entry carries the judges (named, with
+  engines and verdicts), the fail-reason class, the closure date,
+  the dispute and adjudication status, and links to the evidence,
+  the decision traces, and the logs — the same fields Floor 2
+  package closures carry, at episode level.
 - **Target:** not yet ruled.

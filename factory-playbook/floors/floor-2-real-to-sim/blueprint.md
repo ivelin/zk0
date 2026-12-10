@@ -217,6 +217,14 @@ Floor 2 lane coordinator. Routine quality control flags a miss.
    rules are in `key-metrics.md`.
 5. Each routine quality-control run flags any episode past its window
    with no disposition date, and files that flag as a defect.
+6. Every closure is recorded per the FAIL-closure record (founder
+   ruling, 2026-12-09 20:02 CT; fields in `key-metrics.md`): a
+   failed package's record breaks down per component — every
+   episode and every scene inside it, each with its own outcome,
+   judges, reason class, and links to the evidence, the decision
+   traces, and the logs, auditable to the root cause. Failed
+   packages are reviewed case by case, with an attempt to fix them
+   (founder ruling, 2026-12-09 19:54 CT).
 
 Check: every episode with an entered-processing date has a disposition
 date inside its window or an open defect on the current
