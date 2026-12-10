@@ -40,8 +40,19 @@ holdout-lockbox, and certification-evidence.
 5. Preprocessing and normalization statistics are computed on the
    training bucket only. The statistics hash is part of the
    config-equivalence gate record (rule `CONFIG-EQUIVALENCE-GATE`).
-6. A near-duplicate audit runs across buckets before a snapshot is
-   sealed. The audit method and any threshold are not yet ruled.
+6. A near-duplicate audit runs twice: early, at bucket assignment,
+   when episodes are first sorted into buckets, and again across
+   buckets before a snapshot is sealed. The check is built not to
+   fail: it has a fallback route on a second machine when the first
+   route errors. A day the audit still cannot run is recorded as a
+   factory defect with an owner and a fix — never as a routine
+   note. On such a day the snapshot seals provisionally (founder
+   ruling, 2026-12-09 18:07 CT): work proceeds on it, it is cited
+   as provisional, and the seal becomes final only when the audit
+   runs clean. If the audit later finds cross-boundary
+   near-duplicates, the affected items are re-bucketed and the
+   seal is re-issued. The audit method and any threshold are not
+   yet ruled.
 7. Training jobs mount only the training bucket. Every training run
    records the sealed bucket hash it consumed.
 8. Checkpoint selection against the holdout is adaptive overfitting.
@@ -87,11 +98,14 @@ contains. Rules `EVIDENCE-AND-INPUTS-SEPARATION` and
 ## Evidence and records
 
 Each bucket snapshot has a manifest of content hashes and a
-seal-registry entry. The ledger records the preassigned split before
-generation. The near-duplicate audit record is filed before the seal;
-until a method and a threshold are ruled, the record says the method
-is not yet ruled and still records that the audit ran or that it
-could not run. Every training run record includes the sealed training
+seal-registry entry. The ledger records the preassigned assignment
+before generation. The near-duplicate audit record is filed before
+the seal; until a method and a threshold are ruled, the record says
+the method is not yet ruled and records that the audit ran or that
+it could not run. A could-not-run record carries the factory
+defect's owner and fix, and the snapshot's seal-registry entry is
+marked provisional until the audit runs clean (founder ruling,
+2026-12-09 18:07 CT). Every training run record includes the sealed training
 bucket hash it mounted. A training run record that names any other
 bucket as mounted fails this rule.
 
@@ -102,5 +116,6 @@ bucket as mounted fails this rule.
 - **Source:** founder ruling, 2026-12-09 (evidence/inputs doctrine)
 - **Amendments:** founder rulings, 2026-12-09 17:57 CT (publication
   follows sealing — item 11), 18:00 CT (whole-episode assignment —
-  item 2), 18:12 CT (custody from birth — item 3)
+  item 2), 18:07 CT (near-duplicate audit: prevention first,
+  provisional seal — item 6), 18:12 CT (custody from birth — item 3)
 - **Last verified:** not yet independently verified — the builder does not certify this entry
