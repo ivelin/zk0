@@ -17,7 +17,7 @@ permalink: /
 </div>
 
 <div class="concept-diagram" style="text-align: center;">
-  <img src="/assets/images/zk0-fl-concept.png" alt="zk0 Federated Learning Concept Diagram" style="max-width: 80%; height: auto;" />
+  <img src="/assets/images/zk0-operator-avatar.png" alt="zk0 Operator avatar" style="max-width: 80%; height: auto;" />
 </div>
 
 <h1>Discover zk0</h1>
