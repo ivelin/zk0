@@ -20,6 +20,13 @@ operative: No episode is used for training or evaluation without individual cert
   - multi-frontier-model proof — two judges from different model
     families, under the judge panel standard, and
   - human-eyes approval.
+- A certification issued by a fallback panel that does not meet the
+  different-families composition is provisional (founder ruling,
+  2026-12-09 17:53 CT; rule `JUDGE-FALLBACK`): the episode is
+  certified and usable, and its seal becomes final only when a
+  different-family panel confirms it. Provisional names the seal's
+  finality. It is not a pending state that allows use of uncertified
+  data — no such state exists.
 - There are no exceptions and no shortcuts.
 - This gate precedes every other gate for any run, including the
   config-equivalence and centralized-first checks.
@@ -53,3 +60,6 @@ passes" is actually known.
 - It does not certify models, scenes, or results — only episodes.
 - It does not permit provisional use "pending certification"; there
   is no pending state that allows use.
+- It does not make a fallback panel's provisional seal final;
+  confirmation by a different-family panel does (founder ruling,
+  2026-12-09 17:53 CT).

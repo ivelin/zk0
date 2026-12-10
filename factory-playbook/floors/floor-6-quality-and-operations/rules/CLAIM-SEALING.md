@@ -16,6 +16,17 @@ A claim verified against a recorded input set is sealed to that exact input set.
 
 The seal covers the verification package too: the process, the code, and the rules and thresholds the verification used — not only the claim's wording.
 
+## Provisional seals
+
+A seal whose verification package includes a fallback panel — a panel
+not composed of two judges from different model families — is
+recorded as a provisional seal (founder ruling, 2026-12-09 17:53 CT).
+Panel composition is part of the verification package a seal covers.
+A provisional seal becomes final when a different-family panel
+confirms the claim on the same input set; the confirmation is
+recorded in the registry alongside the seal. While a seal is
+provisional, citing the claim cites the provisional state with it.
+
 ## Reuse
 
 A sealed claim is reused without re-verification while the seal is intact. Check the seal registry before relying on, re-verifying, or quoting a claim: re-verifying an intact sealed claim wastes the capacity the seal exists to save.

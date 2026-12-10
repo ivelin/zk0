@@ -22,6 +22,12 @@ operative: Certification panels run two blind judges from different model famili
 - Segments that cannot be camera-checked are certified on the
   telemetry path. The rubric states both paths explicitly.
 - A single-judge verdict is never final.
+- A panel seated under the judge fallback rule whose composition is
+  not two judges from different families issues a provisional
+  certification (founder ruling, 2026-12-09 17:53 CT). The
+  different-families composition in this standard is what a final
+  seal requires; a fallback panel's verdict is confirmed by a
+  different-family panel before its seal is final.
 
 ## Scene integrity before merits
 
