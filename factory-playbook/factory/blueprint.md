@@ -107,7 +107,9 @@ run in the launch ledger. The safety rules that bind the fleet —
 whole-box utilisation across all tenants, memory floors, no boot
 services, thermal caution — are stated in
 [safety-end-to-end.md](procedures/safety-end-to-end.md). No job runs
-outside the guard.
+outside the guard. A long-lived process is placed by rule
+`SESSION-PERSISTENCE`: not on the coordination VM; on a fleet box,
+under a persistent account, with reboot-surviving supervision.
 
 ## The standing compute backlog and bottleneck-first allocation
 
@@ -137,6 +139,22 @@ Three oversight mechanisms sit above the floors:
   pull requests, and results in a separate context from whoever built
   them, and seals verified claims to their exact input set in the
   seal registry.
+
+## Definitions live in procedures
+
+Metrics are defined in standing procedures, not reconstructed from
+memory. The binding statement is rule `DEFINITIONS-LIVE-IN-SOPS`:
+every metric carries its formula, its counting source, and its period
+semantics. A metric missing one of the three is a defect.
+
+## Provenance and decision trace
+
+Rule `PROVENANCE-AND-DECISION-TRACE` is the binding standard. Every
+rule or definition entry carries its ruling date, its decider, and
+its source. Every metric also carries last-verified. A correction is
+a dated note that names the governing source. Record homes — local
+records of record, the remote repository home, and Hugging Face for
+large artifacts — are stated in that rule.
 
 ## Records the factory keeps
 

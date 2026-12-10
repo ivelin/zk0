@@ -13,14 +13,24 @@ operative: Heavy files live in the canonical remote store; local copies are work
 ## What the rule requires
 
 - Datasets, video, image sets, checkpoints, and other heavy files
-  live in the canonical remote store — the public dataset hub.
+  live in the canonical remote store — Hugging Face, the public
+  dataset hub. Hugging Face is canonical for large blobs.
 - Local copies on any fleet machine are working cache only: kept
   while a job actively uses them, and evicted after.
 - At every tranche boundary, the routine runs in order:
   1. merge,
-  2. publish to the canonical store,
+  2. publish to the canonical store (Hugging Face),
   3. verify at the source, and
   4. clear local bulk.
+- **Split before publish (founder ruling, 2026-12-09 17:57 CT).**
+  The bucket split and seal happen at the tranche boundary, before
+  any upload (rule `DATA-BUCKET-SEALING`). The public hub gets the
+  training bucket and the complete public record — manifests,
+  hashes, cards. Dev and test content lives in private,
+  validator-custodied repositories on the same hub (terminology:
+  founder ruling, 2026-12-09 19:29 CT).
+  Hugging Face stays the canonical home for every blob; custody
+  decides which repositories are public.
 - Registers, manifests, verdicts, and seal records stay local as the
   index.
 - Never evict a sole copy. Verification precedes eviction, always.
@@ -44,6 +54,15 @@ remote home, with local copies as cache, removes both failures.
   using it.
 - The index — registers, manifests, verdicts, seals — survives every
   clearing, so cleared bulk remains findable at its canonical home.
+
+## Provenance of the store name
+
+The four-step order, the cache rule, and the sole-copy ban are the
+founder ruling of 2026-12-08. This update names that canonical store
+as Hugging Face so the publish step states the hub by name. Decider:
+the founder. Ruling date for the naming: 2026-12-09, confirming the
+2026-12-08 store. Last verified: not yet independently verified
+(entry recorded 2026-12-09; the builder does not certify this entry).
 
 ## What this rule does not do
 

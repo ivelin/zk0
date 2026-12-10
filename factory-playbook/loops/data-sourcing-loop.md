@@ -23,6 +23,7 @@ Keep Floor 1 sourcing, always: on its input side, continuously bringing in new r
 - **The intake register:** the scout's discovery and vetting record, kept strictly separate from fetch records.
 - **The metrics ledger:** ingested hours and certified hours per day and per week, finalised by routine quality control from the fetch and certification records (see the routine quality control blueprint).
 - **Per-episode completion records:** for every episode, which chain stages are complete — fetch, preparation, certification, publication — and which is next.
+- **Preparation-bundle split:** in a preparation bundle, the bundle's completion record and download record are index — they are never cleared. The bundle's payload and working files are bulk, cleared only after the bundle's published form is verified at the source. Derived frames a bundle produces are publishable output, not bulk: they are published and verified first, and cleared only as part of the verified bundle.
 - **The chain heartbeat record:** updated by the running chain at a stated interval, so staleness is measurable.
 
 ## Checkpoint and resume procedure
@@ -35,6 +36,7 @@ Keep Floor 1 sourcing, always: on its input side, continuously bringing in new r
 ## Sandbox bounds
 
 - The chain runs in its own working area under the job guard, with disk use bounded by the host's fleet allowance: local bulk is cache, and the tranche-boundary routine — not disk pressure — is what clears it. A store approaching its allowance is a signal to run a tranche boundary early, never a reason for the chain to stall.
+- **Seating cadence on the laptop preparation chain:** a new seating tranche is seated only when the laptop's fleet store reads at or below 47 GB, and a seating tranche is sized at most half the headroom between the store's current reading and its 50 GB cap. A tranche that does not fit that size waits for the publish → verify → clear drain to make room; it is never seated over the cap.
 - Fetch only from sources the scout has vetted and recorded. No source enters the chain on a worker's initiative.
 - Certification seats run sandboxed and blind, per the judging standard: judges see the episode material, not the chain's expectations for it.
 
@@ -55,5 +57,6 @@ Keep Floor 1 sourcing, always: on its input side, continuously bringing in new r
 
 - Fetch records and per-episode completion records, continuously.
 - The intake register, per scout sweep, with discovered hours labelled as prospective.
-- Tranche records: merge, publish, verify, clear — each step dated, with the verification evidence.
+- Tranche records: merge, publish, verify, clear — each step dated, with the verification evidence. Use the tranche record template in `templates/`.
+- Where two records of the same boundary disagree — a count in one that does not match the files or entries in another — the difference is reported as-is in the cycle record. Neither figure is quietly adjusted to match the other.
 - Cycle records: episodes fetched, prepared, certified, and published; heartbeat checks and any restarts; store occupancy before and after tranche boundaries.

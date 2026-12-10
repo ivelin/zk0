@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-12-07 (cards and READMEs on every upload)
-scope: [public uploads, dataset hub publication, code repo publication]
+scope: [public uploads, dataset hub publication, code repo publication, floor-1-data-sourcing]
 owner: publication lead
 implementation: none
 operative: Every upload updates the human-facing overviews at every level it touches, in the same pass, or the upload is incomplete.

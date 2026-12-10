@@ -1,10 +1,13 @@
 # Tools
 
-Two small tools support the rule files in this playbook. Both are
-self-contained Python 3, standard library only, and both are run
-from the repository root.
+Small tools support the rule files and the published tree of this
+playbook. They are self-contained Python 3, standard library only
+(check_all.sh is the one shell script), and all of them resolve their
+paths relative to their own location, so a copied tree works
+unchanged. Run them from the repository root unless a tool says
+otherwise.
 
-## rule_lint.py — the lint
+## rule_lint.py — the rule-schema lint
 
 ```
 python3 factory-playbook/tools/rule_lint.py
@@ -55,3 +58,86 @@ your lane coordinator before acting.
 
 Use this tool — not memory, not a summary, not a search — to find
 what binds a decision before you make it.
+
+## brief_lint.py — the brief-constraints lint
+
+```
+python3 factory-playbook/tools/brief_lint.py <file-or-dir> [...]
+```
+
+Implements the CONSTRAINT-PROVENANCE rule for briefs that follow the
+constraints-section convention: a brief carries a `## Constraints`
+section, and every bullet in it is one constraint. Each constraint
+must carry, on its face, either a `[rule: <ID>]` citation resolving
+to a rule in this playbook whose source is founder-ruling and whose
+state is `ruled` or beyond, or the literal label `writer's caution`.
+
+A file passed explicitly fails closed when it has no Constraints
+section — an uncheckable brief does not dispatch. For a directory,
+every `*.md` file under it that contains a Constraints section is
+linted, and the report states how many files were checked. Exits
+non-zero on any violation.
+
+## check_links.py — the link check
+
+```
+python3 factory-playbook/tools/check_links.py
+```
+
+Scans every `*.md` file in the playbook, extracts the relative
+markdown links, and verifies that each target exists on disk,
+resolved relative to the linking file. Absolute URLs, `mailto:`
+links, and pure `#anchor` links are ignored; `#fragment` suffixes are
+stripped. Exits non-zero listing every broken target.
+
+## check_readme_tree.py — the tree-map check
+
+```
+python3 factory-playbook/tools/check_readme_tree.py
+```
+
+Verifies the playbook map in [the README](../README.md) against the
+actual tree, in both directions: every path named in the "## The
+tree" code block exists on disk, and every file in the tree is
+accounted for — named in the block itself, or inside a directory
+whose block line describes its contents collectively (the `floors/`
+line describes every floor pack; each `rules/` directory line
+describes that directory's rule files). Exits non-zero listing every
+disagreement. When you add, move, or remove a file in the playbook,
+update the map and run this check.
+
+## reconcile_rules.py — registry reconciliation
+
+```
+python3 factory-playbook/tools/reconcile_rules.py --registry <path-to-registry-checkout>
+```
+
+The playbook is the published form of the factory's rules; a subset
+of them also lives in an internal rule registry, which is their
+source of record. This check proves the two have not drifted: for
+every registry rule it compares presence, state, scope, the operative
+sentence, and a hash of the normative body (the rule text after the
+frontmatter, excluding any trailing verification-record section,
+with the internal wording converted to the published public form by
+the substitution table documented in the script's header). Rules
+that exist only in the playbook are listed as published-only —
+informational, not failures; the registry is a growing subset.
+
+The registry is not part of this repository, so its path is always
+given explicitly with `--registry`; the playbook side defaults to
+the tree this copy of the script lives in. The same script also
+lives in the registry's own tools directory, where the defaults are
+reversed. Exits non-zero if any shared rule has drifted.
+
+## check_all.sh — the whole suite
+
+```
+factory-playbook/tools/check_all.sh
+```
+
+Runs the checks in order — rule_lint, brief_lint (against the whole
+playbook tree, which covers the templates directory and any other
+file carrying a Constraints section), check_links, and
+check_readme_tree — prints a verdict per check, and exits non-zero
+if any check fails. Run it before committing any change to the
+playbook.
