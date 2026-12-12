@@ -40,7 +40,7 @@ Every loop checkpoints as it goes, at a granularity that bounds the work lost to
 
 ### Loops run sandboxed
 
-Each loop runs in its own worktree or directory, under resource caps enforced by the job guard, within the shared-machine ceiling that binds all tenants. A loop never writes outside its bounds, never overwrites another loop's or lane's records, and never installs anything that starts itself at boot. A named long-lived process placed under rule `SESSION-PERSISTENCE` (founder ruling, 2026-12-09 13:36 CT) is the exception: it runs on a fleet box under a persistent account with reboot-surviving supervision. That sentence does not authorize any other boot start. When a loop needs work done in another lane, it goes through that lane's coordinator — loops do not reach around coordinators either.
+Each loop runs in its own worktree or directory, under resource caps enforced by the job guard, within the shared-machine ceiling that binds all tenants. A loop never writes outside its bounds, never overwrites another loop's or lane's records, and never installs anything that starts itself at boot. When a loop needs work done in another lane, it goes through that lane's coordinator — loops do not reach around coordinators either.
 
 ### Loops write records a fresh agent can pick up cold
 
@@ -58,4 +58,3 @@ Every cycle writes its records before it ends, including cycles that found nothi
 | `corpus-build-loop.md` | Corpus entries from segmentation output, plus bench extension |
 | `continuous-training-loop.md` | Train → evaluate → adjust, indefinitely, upstream first |
 | `postmortem-cycles.md` | End-of-run, end-of-day, and end-of-week postmortems |
-| `factory-cleaning-crew-loop.md` | Weekly sweep that removes stale requirements, unjustifiable metrics, undefined labels, and the work they cause |

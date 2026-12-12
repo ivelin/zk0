@@ -1,0 +1,21 @@
+{
+  "probe_timestamp": "2026-12-12T15:30:00Z",
+  "stale_after_seconds": 3600,
+  "header_updated_at": "2026-12-12T15:30:00Z",
+  "body_written_at": "2026-12-12T15:30:00Z",
+  "boxes": {
+    "box-a": "worked",
+    "box-b": { "classification": "empty-idle" },
+    "box-c": { "classifications": ["gated-idle"] },
+    "box-d": "SENSING_BROKEN"
+  },
+  "blockers": [
+    {
+      "id": "b1",
+      "reports": [
+        { "cycle": 1, "has_unblock_outcome": false },
+        { "cycle": 2, "has_unblock_outcome": true }
+      ]
+    }
+  ]
+}

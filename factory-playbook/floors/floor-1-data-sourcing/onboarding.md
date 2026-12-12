@@ -11,8 +11,7 @@ A new worker's first shift on the data sourcing floor.
    Read this before reporting any number.
 4. Rule `rules/TRANCHE-BOUNDARY-PUBLISH-AND-CLEAR.md` — how local data is
    merged, published, verified, and cleared.
-5. Factory rule `factory/rules/PUBLICATION-STANDARD.md` — every upload, including a tranche publication, updates the human-facing overviews at every level it touches, in the same pass.
-6. `handover.md` — what this floor receives, what it delivers, and under
+5. `handover.md` — what this floor receives, what it delivers, and under
    which gates.
 
 ## First tasks

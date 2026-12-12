@@ -7,7 +7,7 @@ Detect and correct the slow divergence between what the factory's records say an
 ## Trigger and cadence
 
 - **Hourly limb:** every hour, auditing all five drift classes across every floor.
-- **Panel limb:** every 72 hours, an independent three-family expert panel audits the drift ledger and a sample of the underlying records, blind — the panel is briefed with the records, not with the hourly limb's conclusions.
+- **Panel limb:** every 72 hours, an independent three-family expert panel, convened by the oversight runtime, audits the drift ledger and a sample of the underlying records, blind — the panel is briefed with the records, not with the hourly limb's conclusions.
 
 (Cadence of record: founder order, 2026-12-05 — the hourly audit with the independent panel as part of the audit process.)
 

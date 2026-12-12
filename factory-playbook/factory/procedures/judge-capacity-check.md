@@ -15,13 +15,13 @@ impression.
 
 On every run, the check probes **every** judge route:
 
-1. **Each Antigravity (agy) pool, separately** — the live quota state of every
-   configured agy account pool, probed live at check time. Pools are
+1. **Each judging account pool, separately** — the live quota state of every
+   configured judging account pool, probed live at check time. Pools are
    independent: one pool's wall says nothing about another's.
 2. **The sandboxed-model route** — the route that seats sandboxed
    frontier models as judges, probed for availability.
-3. **The Grok fallback route** — the fallback judging route, probed
-   for availability.
+3. **The fallback judging route** — the route that seats judges from
+   the designated fallback model family, probed for availability.
 
 A route counts as available only on live evidence from the probe
 itself, never on a cached status, a remembered quota, or another
@@ -45,9 +45,9 @@ evidence: <what the probes returned, with timestamps>
   block. One route being down is the normal case the fallback rule
   exists for; it is never, by itself, a block.
 - **`BLOCKED` is producible only with operator-supplied evidence that
-  ALL routes failed**: every agy pool, the sandboxed-model route,
-  and the Grok fallback route, each with its probe result or failure
-  evidence attached. The check does not manufacture a `BLOCKED`
+  ALL routes failed**: every judging account pool, the
+  sandboxed-model route, and the fallback judging route, each with
+  its probe result or failure evidence attached. The check does not manufacture a `BLOCKED`
   verdict from its own probes alone.
 - **The check never prints a quota reset date as a block.** A reset
   date is information about one route; printing it in place of a
