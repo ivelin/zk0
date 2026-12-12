@@ -39,3 +39,7 @@ overlap against every other open PR of ours; a pile-count script
 counts our open PRs across the working repos. The pr-shipping playbook
 runs both and prints their output into the todo artifact before any new PR
 opens.
+
+## Merge authority (founder ruling, 2026-12-12)
+
+A pull request with a recorded independent Verified PASS — the expert-panel approval route for design-bearing work, the separate-context verification for the rest — is merged without a founder decision card. The founder is asked only when a dispute cannot be reconciled, one item at a time. Waiting for a founder tap on an approved merge is a defect of the loop, not diligence. This is the merge instance of the panel-consensus authority: where the panel converges, Muse decides and acts.
