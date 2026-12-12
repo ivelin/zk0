@@ -14,10 +14,6 @@ All blockers are inventoried in **one census**, maintained by routine quality co
 
 Source: the factory's standing unblock discipline (adopted 2026-11-29; sharpened 2026-12-04, after a stall in which a blocked claim was carried for cycles without being verified at the source), itself hardened after a utilisation failure in which a blocker was reported every cycle for hours while no order to fix it was ever issued. A quality fix that sits for more than one cycle becomes a direct order through the owning coordinator, not another report. At the third cycle, the census entry must show either a workaround attempt or an escalation that meets the escalation standard below. "Still blocked" is not an entry state; it is a failure of the loop.
 
-A report whose only content is that work has stopped, and which carries no unblock record, is a stoppage-only report. It is a defect, never a deliverable. The unblock record is one of three: a remedy dispatched and its outcome; a panel record; or a lawful escalation. A blocker reported a second time without a remedy record is a named violation of rule `UNBLOCK`.
-
-Provenance for this paragraph: ruling date 2026-12-09; decider the founder; source the founder ruling of that date restating the unblock doctrine. Last verified: not yet independently verified (entry recorded 2026-12-09; the builder does not certify this entry).
-
 ### Verify the blocked claim at the source
 
 A blocked claim — "the key is missing", "the quota is exhausted", "the access was denied", "the file is not there" — is a **state-of-world claim**, and it is verified at the primary source before it is accepted.
@@ -26,6 +22,10 @@ A blocked claim — "the key is missing", "the quota is exhausted", "the access 
 - The verifier checks the authoritative field at the source: the actual credential store, the actual quota record for every pool, the actual file, the actual log.
 - When the source contradicts the claim, **the correction itself is the workaround**: the census records what the source actually showed, the false blocker is cleared, and the work resumes in the same cycle.
 - When the source confirms the claim, the census records the source, the field checked, and the time — so the next cycle does not re-litigate a verified fact, and a later cycle can re-check it cheaply.
+
+### Escalation comments and unblock outcomes
+
+**An escalation comment is not an unblock outcome.** A request that the founder confirm work the standing rulings already authorize does not clear a blocker. A quality-control order with no uptake does not clear it. The pre-authorized act is performed through the owning lane coordinator's channel in the detecting cycle. Three hourly cycles without a workaround remains a failed loop under the teeth rule; it does not change who sits in the plant-manager or oversight seats. Source: ACTION_PLAN.md step 2 and INNER_LOOPS_RECOMMENDATION.md step 2 (2026-12-12).
 
 ## Parked items
 
@@ -75,6 +75,49 @@ A "more work needed" marker — more data needed, bench extension needed, re-jud
 - **Every marker has a named consumer.** The default consumer is the owning lane coordinator. Routine quality control is the guarantor: if the named consumer does not consume, quality control dispatches consumption.
 - A marker unconsumed for **more than one cycle** is a dispatch duty, not a status.
 - **The marker's age is reported every cycle until it is consumed.** A marker that stops being reported has not been resolved; it has been lost. The founding failure for this rule: a bench-extension marker sat unconsumed for roughly twenty-one cycles while tranches were seated by hand around it — the fix was never more relays, it was the consumer doing its job.
+
+## Role cycle-closure predicates
+
+Canonical home for ACTION_PLAN.md Q4 outcome predicates (adopted 2026-12-12). The
+factory's clocks are the hourly QC cycle and the three-cycle teeth rule; no new
+interval is defined here.
+
+**Runner (Antigravity, plant manager).** An hourly cycle closes when:
+
+- the probe has classified every box from its launch ledger as worked, gated with
+  the gate named, empty-idle, or `SENSING_BROKEN`;
+- every blocker has an unblock outcome or is younger than one report; and
+- the census body was written by the probe this cycle.
+
+Authority already ruled: dispatch through the owning lane coordinator, and execute
+the idle-capacity ladder. A relay the rulings already allow is performed — it is
+not sent to the founder for a second confirmation. A wedged plant-manager process is
+restarted as the plant manager, still in that seat.
+
+**Oversight (Grok Build).** An hourly cycle closes when an independent re-read of
+the ledgers matches the census, or a divergence is on the census and the plant
+manager has acknowledged it before the next hourly cycle. Authority: hold the healthy
+bit, and demand a republished census. Oversight launches no job and edits no
+playbook. It does not take the plant-manager seat.
+
+**Supervisor (Muse).** When a fence breach or a playbook divergence has survived the
+teeth window, the cycle closes by a playbook pull request under the pile cap of 2,
+or by a same-day direct-touch log. Authority: playbook edits by pull request, a steer
+through the published record, and a same-seat restart of a wedged plant-manager
+process that wrote no probe artifact that cycle. The supervisor does not switch the
+two coding-agent seats. A utilization breach is not founder-domain.
+
+**Lane coordinator.** The cycle closes when the lane's successor fired, or the
+marker was consumed, or the blocker has a remedy outcome on the issue. A coordinator
+that stops between single items while the ledger shows idle beside backlog has not
+closed. The plant manager steers, then replaces, through that coordinator's own
+channel. That replacement is not a swap of the plant-manager and oversight seats.
+
+**Incident owner.** Antigravity (plant manager), for the three hourly cycles and after
+the teeth window expires. Expiry does not vacate the seat. The plant manager still
+owes the workaround or the pre-authorized dispatch. On a sensing failure, the plant
+manager republishes the census from a probe of all four boxes, and oversight holds
+the healthy bit false until a separate re-read matches.
 
 ## The escalation ladder
 

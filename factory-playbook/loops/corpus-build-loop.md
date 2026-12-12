@@ -14,7 +14,7 @@ Turn segmentation output into the certified corpus: segments → panels → corp
 - Certified segments from the segmentation belt, with their belt records and verdicts.
 - Package manifests for the source packages each segment came from.
 - Panel capacity, checked live per pool before a judging batch is scheduled.
-- The marker register, read every cycle: this loop's coordinator is the named consumer of the bench-extension marker, and routine quality control is the guarantor of consumption. The same consumption duty covers the preparation chain's "bench empty / more work needed" marker: this loop's coordinator is its named consumer, and routine quality control is the guarantor of its consumption.
+- The marker register, read every cycle: this loop's coordinator is the named consumer of the bench-extension marker, and routine quality control is the guarantor of consumption.
 
 ## State it persists
 

@@ -31,7 +31,7 @@ Every check is made at the primary source, not from a summary or a second-hand r
 
 ## The independent panel
 
-Every 72 hours, an independent three-family expert panel audits the drift ledger and sampled records, blind. Source: founder order, 2026-12-05. The panel checks the audit itself: coverage, correction quality, and whether the ledger's record of drift matches the sampled primary sources.
+Every 72 hours, an independent three-family expert panel, convened by the oversight runtime, audits the drift ledger and sampled records, blind. Source: founder order, 2026-12-05. The panel checks the audit itself: coverage, correction quality, and whether the ledger's record of drift matches the sampled primary sources.
 
 ## Companion routines on this floor
 

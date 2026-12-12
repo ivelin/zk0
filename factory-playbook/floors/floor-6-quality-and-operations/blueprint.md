@@ -23,7 +23,7 @@ An hourly routine that audits the unblock loop, fleet utilisation, blocked claim
 
 ### The factory drift audit and its independent expert panel
 
-An hourly audit of every floor and conveyor belt for drift, plus an independent three-family expert panel that audits the drift ledger and sampled records every 72 hours. Source: founder order, 2026-12-05; panel cadence of record, 2026-12-05.
+An hourly audit of every floor and conveyor belt for drift, plus an independent three-family expert panel, convened by the oversight runtime, that audits the drift ledger and sampled records every 72 hours. Source: founder order, 2026-12-05; panel cadence of record, 2026-12-05.
 
 ### The stop-risk watch
 

@@ -1,0 +1,12 @@
+{
+  "probe_timestamp": "2026-12-12T15:30:00Z",
+  "blockers": [
+    {
+      "id": "repeat-no-outcome",
+      "reports": [
+        { "cycle": 1, "has_unblock_outcome": false },
+        { "cycle": 2, "has_unblock_outcome": false }
+      ]
+    }
+  ]
+}

@@ -13,6 +13,117 @@ public organisation `zk0bot`) are used as-is; people are referred to by
 role ("the founder", "the maintainer", "the lane coordinator"), never
 by name.
 
+## Who runs this playbook, and who edits it
+
+This playbook is written to be **run by long-running coding agents**
+— for example Antigravity, Grok Build, OpenCode, Claude Code, or
+ChatGPT Codex — working sustainably and nonstop in long, resumed
+sessions, in their own worktrees, on schedules and looping goals. It
+is not written to be run by a chat agent in short prompts.
+
+It is **supervised, steered, and edited by human supervisors — the
+founder and every contributor across the network — each working in
+collaboration with a knowledge-work agent** — for example Muse,
+Grok, or OpenClaw. The supervisors and their knowledge-work
+agents improve the playbook; the coding agents run it. Improving this
+playbook is part of what contributing to the network means.
+(Founder ruling, 2026-12-11, restated 20:06 CT the same day:
+one coding agent is designated the factory's **main runtime** — it
+runs the factory. A second coding agent serves as the **oversight
+runtime** — it oversees and advises alongside the main runtime,
+proactively: reviewing the main runtime's published record,
+convening independent panels, and filing assessments and advice in
+the record, without acting as a second executor. The two roles can
+be switched around at any time: whichever agent runs and whichever
+oversees is an assignment, not a property of the agents, and the
+record (see the cardinal rule below) is what makes switching cheap.
+Which agent currently holds which role is recorded in the handover
+register (`loops/HANDOVER_REGISTER.md`), not in this playbook, so a
+switch changes the register and no playbook text. The knowledge-work
+agent does not run the factory: its job is helping the founder edit
+this playbook and manage the runtimes — and supervising both
+runtimes, the main runtime and its oversight advisor alike, to make
+sure they are running as this playbook expects (founder instruction,
+2026-12-11 20:18 CT). Supervision means reading their published
+record against the playbook's expectations — loops alive as seated,
+status current, playbook edits applied and acknowledged — and acting
+on divergence, by playbook edit first and by direct contact only
+rarely. The supervisor's picture of the factory — utilization and
+every other metric — comes from the main runtime's published record,
+never from the supervisor running the playbook to produce them.)
+
+## Tooling is the runtime's choice
+
+The runtimes may use whatever long-running agentic tools they need,
+where appropriate — an agent-graph framework such as LangGraph or
+anything similar, plain Python scripts, or any other systems and
+subsystems — to balance the factory's two kinds of flow
+(founder instruction, 2026-12-11 20:22 CT):
+
+- **Deterministic, reliably repeatable flows** — scheduling, file
+  movement, counting, checksum and state verification, queue
+  mechanics — belong in code and scripts wherever code can carry
+  them, so they run the same way every time and cost no model
+  judgment.
+- **Intelligent judgment flows** — certification panels, assessments,
+  drift judgment, design and research calls — belong with models,
+  seated and verified as the floors prescribe.
+
+The mix is the runtime's engineering judgment, made per loop and
+recorded in its seating plan, so the choice is visible in the record
+and a successor runtime can see why the factory is built the way it
+is. The test of any tooling choice is the outcome: the factory runs
+smooth, sustainably, and efficiently over long periods of time.
+
+## Supervision runs through the record, not through the runtime
+
+Any supervisor or knowledge-work agent can interrogate and
+introspect factory status at any time from the system of record
+alone, and steers the factory by editing this playbook — the record
+is the control plane (founder instruction, 2026-12-11). To make
+that true, the runtimes carry three standing duties, stated in full
+in the handover register (`loops/HANDOVER_REGISTER.md`,
+"Interrogation and steering"): the main runtime keeps its
+live-loop inventory, seating plan, and per-floor status current in
+the record, so a status question is answered by reading, never by
+probing a live session; the main runtime re-reads this playbook on
+a stated cadence and at the start of every loop cycle, applies an
+edit from the affected routine's next cycle, and acknowledges each
+applied edit in its published inventory, which the oversight
+runtime verifies; and any direct touch of a runtime — the rare
+exception, a crash or a safety stop — is logged in the record the
+same day, with its reason.
+
+## Cardinal rule: nothing is hogged by the runtime
+
+All data, all decision traces, and all important artifacts are stored
+in an independent system of record suited to the artifact — GitHub,
+Hugging Face, or a database of our choice — never kept withheld in a
+runtime's private state. A runtime is interchangeable: switching the
+factory's runtime from one long-running coding agent to another must
+be trivial, because everything the factory knows lives in the
+record, not in the runtime.
+
+Together, the systems of record form a **single source of truth for
+everything important** — complete enough that any contributor in the
+network can reproduce the whole factory from the record alone: this
+playbook, the data, the decision traces, the artifacts, and the
+configuration, with nothing held back by whoever ran it last.
+(Founder ruling, 2026-12-11.)
+
+The record is kept current, not eventual (founder instruction,
+2026-12-11 20:24 CT): all decision traces, all code, and all other
+artifacts are synced to the systems of record frequently, as part of
+the loops that produce them — Hugging Face, GitHub, and the other
+record homes each artifact belongs to. The record is **public by
+default**: the factory's work is published openly, and the only
+material held back is what belongs in the **private system of
+record** — details specific to a local contributor or a node
+operator (their machines, accounts, local configuration, and
+personal details). Anything else that seems to need withholding is
+named, with its reason, in the record itself; silent withholding is
+hogging by another name.
+
 ## The six floors
 
 Work is organised into six floors. Each floor produces one kind of
@@ -39,13 +150,12 @@ factory-playbook/
 ├── factory/
 │   ├── blueprint.md              — what the factory is and how it fits together
 │   ├── onboarding.md             — how any new worker starts, in any role
-│   ├── rules/                    — the 29 factory-wide rule files
+│   ├── rules/                    — the 16 factory-wide rule files
 │   └── procedures/
 │       ├── quality-end-to-end.md     — quality across the whole pipeline
 │       ├── safety-end-to-end.md      — safety across machines, data, and the physical arm
 │       ├── utilization-end-to-end.md — keeping the shared fleet usefully busy
-│       ├── judge-capacity-check.md   — the executable check behind the judge fallback rule
-│       └── standing-chains-and-markers.md — standing cross-lane returns consumed by marker contracts
+│       └── judge-capacity-check.md   — the executable check behind the judge fallback rule
 ├── floors/                       — one pack per floor (floor-1-data-sourcing, floor-2-real-to-sim, floor-3-training, floor-4-evaluation, floor-5-inference, floor-6-quality-and-operations): blueprint, onboarding, metrics, handover, rules
 ├── handovers/                    — the conveyor-belt manuals for each floor boundary
 ├── escalation/                   — unblocking and escalation: the unblock loop, the idle-capacity ladder, the escalation ladder
@@ -57,13 +167,15 @@ factory-playbook/
 │   ├── brief_lint.py             — gates a brief's constraints against the provenance rule
 │   ├── check_links.py            — verifies every relative link in the playbook resolves
 │   ├── check_readme_tree.py      — verifies this map against the actual tree
+│   ├── check_stale_census.py     — stale-record detector on factory census JSON
+│   ├── CENSUS_INPUT_CONTRACT.md  — census JSON contract for the stale-record check
 │   ├── reconcile_rules.py        — reconciles the playbook against the internal rule registry, given its path
-│   └── check_all.sh              — runs the whole check suite (rule lint, brief lint, links, tree map)
+│   ├── fixtures/                 — JSON fixtures for automated playbook checks
+│   └── check_all.sh              — runs the whole check suite
 └── templates/
     ├── rule-file-template.md     — skeleton for proposing a new rule
     ├── loop-blueprint-template.md — skeleton for documenting a recurring loop
-    ├── floor-pack-template.md    — skeleton for documenting a floor the same way as the others
-    └── tranche-record-template.md — skeleton for recording one tranche boundary
+    └── floor-pack-template.md    — skeleton for documenting a floor the same way as the others
 ```
 
 Sections that belong to individual floors, handovers, and loops are
@@ -112,9 +224,15 @@ Three distinctions matter, and the playbook never blurs them:
 
 ## How to use the tools
 
-Small tools, standard-library Python 3 (plus one shell entry point),
-run from the repository root. See [tools/README.md](tools/README.md)
-for detail.
+The playbook tools are standard-library Python 3 scripts plus
+`check_all.sh`, run from the repository root. See
+[tools/README.md](tools/README.md) for detail.
+
+- Run the full suite before any playbook commit:
+
+  ```
+  factory-playbook/tools/check_all.sh
+  ```
 
 - Lint every rule file before a rule change is committed:
 
@@ -122,28 +240,11 @@ for detail.
   python3 factory-playbook/tools/rule_lint.py
   ```
 
-  It exits non-zero and lists every violation if any rule file breaks
-  the format.
-
 - Print the rules in force for a scope:
 
   ```
   python3 factory-playbook/tools/rules_for.py <scope>
   ```
-
-  It prints one line per rule at state `ruled` or beyond that is not
-  superseded, and says so explicitly when no rule is in force.
-
-- Run the whole check suite — the rule lint, the brief lint (every
-  brief's constraints checked against the provenance rule), the link
-  check, and this map's agreement with the actual tree:
-
-  ```
-  factory-playbook/tools/check_all.sh
-  ```
-
-  It prints a verdict per check and exits non-zero if any check
-  fails.
 
 ## Publication convention
 

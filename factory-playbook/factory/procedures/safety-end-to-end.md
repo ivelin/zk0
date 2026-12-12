@@ -45,20 +45,6 @@ it and the machine had to be rescued from a locally attached keyboard
 and screen. Anything the factory needs running is started explicitly,
 under the guard, and stopped when the work is done.
 
-**Dated note — 2026-12-09 13:36 CT.** Rule `SESSION-PERSISTENCE`
-places a named long-lived process on a fleet box under a persistent
-account with reboot-surviving supervision. That ruling does not repeal
-this clause for ordinary tenant jobs. Those jobs still start under the
-job guard and stop when the work is done. A supervised service is
-allowed only as that rule states: a named process, an owner role, an
-ensure script, a durable schedule, init-level supervision, and a
-watchdog that relaunches and verifies. An unsupervised boot hook stays
-forbidden. Where one process would obey one clause and break the
-other, the later ruling governs that process and the placement record
-states the conflict. This clause stays in force for everything else.
-Decider: the founder. Last verified: not yet independently verified
-(entry recorded 2026-12-09; the builder does not certify this entry).
-
 ### Thermal caution on the laptop
 
 The laptop in the fleet is fanless. It takes bursty, short jobs only,

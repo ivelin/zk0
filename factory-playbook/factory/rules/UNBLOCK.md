@@ -46,6 +46,13 @@ record: a remedy dispatched and its outcome, or the panel record, or
 the lawful escalation. A remedy line with no outcome is not an unblock
 record. Age is never a substitute for action.
 
+**An escalation comment is not an unblock outcome.** A comment that asks
+the founder to confirm work the standing rulings already authorize does
+not clear a blocker. A quality-control order with no uptake does not clear
+it. The pre-authorized act is performed through the owning lane
+coordinator's channel in the detecting cycle. Source: ACTION_PLAN.md
+step 2 and INNER_LOOPS_RECOMMENDATION.md step 2 (2026-12-12).
+
 A report that states only that work has stopped, and that carries no
 unblock record, is a stoppage-only report. It is a defect. It is never
 a deliverable.
@@ -70,7 +77,7 @@ incomplete by construction rather than by someone's memory.
 
 ## Implementation
 
-Two parts (built 2026-12-09):
+Two parts (built 2026-12-09; stale census check added 2026-12-12):
 
 1. **The forcing step in the reporting routines.** The routine quality-control job carries step **2H** and the factory drift audit carries an **UNBLOCK RECORD** section:
    for every blocker, stalled marker, or idle-with-backlog condition the
@@ -84,15 +91,15 @@ Two parts (built 2026-12-09):
    closing — through the owning coordinator per the no-bypass rule;
    where the vacancy is the coordinator, seating the coordinator is the
    remedy.
-2. **The gate.** The unblock-record check in this playbook's escalation manual scans a draft report
-   for blocker signals and rejects it (non-zero exit) when it carries
-   no well-formed `UNBLOCK RECORD:` line — the same enforcement shape
-   as the blocker-claim check for JUDGE-FALLBACK, including the
-   exempt verbatim regions (a well-formed judge-capacity verdict block,
-   rules_for output lines) so mandated pasted blocks do not
-   false-positive. Both cron steps instruct the run to execute this
-   checker on its own draft before filing whenever the draft reports a
-   blocker.
+2. **The gate.** The stale-record check (`tools/check_stale_census.py`)
+   scans factory census JSON and exits non-zero when the census is stale,
+   a box is classified two ways, a record header is newer than its body,
+   or a blocker is reported again with no unblock outcome (ACTION_PLAN
+   step 2, 2026-12-12). The escalation manual still governs draft
+   reports: a draft that reports a blocker without an unblock outcome
+   exits non-zero. Cron steps execute `check_stale_census` on the
+   census artifact each cycle and treat an incomplete draft as blocking
+   closure when the draft reports a blocker.
 
 ## Limits
 

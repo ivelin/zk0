@@ -1,0 +1,6 @@
+{
+  "probe_timestamp": "2026-12-12T15:30:00Z",
+  "boxes": {
+    "box-a": { "classifications": ["worked", "empty-idle"] }
+  }
+}

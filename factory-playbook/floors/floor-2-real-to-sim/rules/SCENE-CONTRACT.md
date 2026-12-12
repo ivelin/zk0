@@ -39,12 +39,3 @@ generated scene against the certified original, including aperture
 invariants — openings the arm must pass through keep their measured
 dimensions from the record. A scene that fails the structure guard is
 repaired or discarded before any solver or panel work is spent on it.
-
-The contract's success predicates include the task's finish
-definition — the end state that counts as finished — set from the
-record before any judging. The default finish is the gripper
-visibly open after release. A task whose correct finish is closed
-or in contact (holding an object steady; a plug seated in its
-socket) defines its own end state in the contract, and panels judge
-against the contract's definition (founder ruling, 2026-12-09
-18:08 CT).

@@ -106,6 +106,21 @@ describes that directory's rule files). Exits non-zero listing every
 disagreement. When you add, move, or remove a file in the playbook,
 update the map and run this check.
 
+## check_stale_census.py — stale-record detector
+
+```
+python3 factory-playbook/tools/check_stale_census.py path/to/census.json
+python3 factory-playbook/tools/check_stale_census.py --self-test
+```
+
+Validates factory census JSON against
+[CENSUS_INPUT_CONTRACT.md](CENSUS_INPUT_CONTRACT.md). Exits non-zero when
+the census is older than one hourly cycle (default `stale_after_seconds`
+3600, from ACTION_PLAN Q5), a box is classified two ways, a status
+record's header is newer than its body, or a blocker is reported again
+with no unblock outcome. `--self-test` runs the fixtures under
+`fixtures/stale_census/`.
+
 ## reconcile_rules.py — registry reconciliation
 
 ```
@@ -136,8 +151,7 @@ factory-playbook/tools/check_all.sh
 ```
 
 Runs the checks in order — rule_lint, brief_lint (against the whole
-playbook tree, which covers the templates directory and any other
-file carrying a Constraints section), check_links, and
-check_readme_tree — prints a verdict per check, and exits non-zero
-if any check fails. Run it before committing any change to the
-playbook.
+playbook tree), check_links, check_readme_tree, and
+check_stale_census (`--self-test`) — prints a verdict per check, and
+exits non-zero if any check fails. Run it before committing any
+change to the playbook.

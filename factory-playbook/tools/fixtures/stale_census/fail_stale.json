@@ -1,0 +1,5 @@
+{
+  "probe_timestamp": "2026-12-12T14:00:00Z",
+  "stale_after_seconds": 3600,
+  "boxes": {}
+}
