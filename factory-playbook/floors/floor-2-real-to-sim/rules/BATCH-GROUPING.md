@@ -16,8 +16,7 @@ operative: Episodes are grouped by contributor, task, and a workbench fingerprin
 
 Owner: the Floor 2 lane coordinator.
 
-Named file: the packs ledger
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+Named record: the Floor 2 packs ledger.
 Each batch has a batch record in that ledger. Each pack row points at
 its batch.
 

@@ -16,9 +16,8 @@ operative: A twin's photorealism claim of about 40 dB peak signal-to-noise ratio
 
 Owner: the Floor 2 lane coordinator.
 
-Named records: the twin's certification record in the packs ledger
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`,
-and the panel record for that pack.
+Named records: the twin's certification record in the Floor 2 packs
+ledger, and the panel record for that pack.
 
 1. Measure the photorealism supporting signal as peak signal-to-noise
    ratio (PSNR) against held-out views of the original. Held-out views

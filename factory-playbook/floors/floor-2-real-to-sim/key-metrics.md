@@ -5,11 +5,9 @@ computed and from what source. Targets appear only where ruled.
 
 This file is the canonical home of the Floor 2 efficiency definition
 (rule `DEFINITIONS-LIVE-IN-SOPS`: definitions live in the playbook's
-procedures). The counting ledger is `PACKS_LEDGER.md` at
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
-The earlier definition file in that folder,
-`FLOOR2_EFFICIENCY_DEFINITION.md`, is a dated snapshot, not the
-definition's home; where it still states a packs-based efficiency
+procedures). The counting ledger is the Floor 2 packs ledger.
+The earlier Floor 2 efficiency definition record is a dated snapshot,
+not the definition's home; where it still states a packs-based efficiency
 formula, the episode-level formula in this file governs. (Canonical
 home aligned in the panel reconciliation, 2026-12-09.)
 
@@ -82,8 +80,7 @@ Last verified: not yet independently verified (entry recorded
   has both a certified end-to-end solution and a certified segmented
   solution. Segments are individually verified, and the whole plan is
   verified, by an independent expert panel.
-- **Counting source:** the totals block of the packs ledger
-  `~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+- **Counting source:** the totals block of the Floor 2 packs ledger.
   That ledger is the only counting source for this figure. The status
   page reads the totals block. It does not recompute the ratio from
   anywhere else.
@@ -154,10 +151,8 @@ not certify this entry).
 
 ## Packs ledger — counting source of record
 
-The packs ledger
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`
-is the only counting source for the efficiency figure. The status page
-reads its totals block.
+The Floor 2 packs ledger is the only counting source for the
+efficiency figure. The status page reads its totals block.
 
 Owner: the Floor 2 lane coordinator.
 
@@ -297,8 +292,8 @@ current quality-control report for a missed close. The efficiency
 totals include only rows that have a closure timestamp. A row closed
 FAIL for time-box expiry is a FAIL in those totals.
 
-Owner: the Floor 2 lane coordinator. Counting source: the packs ledger
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+Owner: the Floor 2 lane coordinator. Counting source: the Floor 2
+packs ledger.
 Period: the 24 hours of wall-clock time beginning at the episode's
 processing-start timestamp. The closure counts in the period that
 contains the closure timestamp. Last verified: not yet independently

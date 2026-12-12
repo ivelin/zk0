@@ -15,8 +15,8 @@ Be the factory's hourly guarantor: census the fleet, verify what lanes claim, ch
 - Live load and capacity samples from every box — read second, as a cross-check on the ledgers.
 - Lane records: blocker claims, chain records, marker register, parked-item register.
 - Floor 1 fetch records and certification records, for the metrics ledger.
-- The Floor 2 packs ledger `~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`, for the closure-window check.
-- The marker registry `~/workspace/sop-registry/markers/`, for standing steps 2D and 2E.
+- The Floor 2 packs ledger, for the closure-window check.
+- The factory marker registry, for standing steps 2D and 2E.
 - The previous cycle's report, for ageing: blockers, markers, and escalations carry their age from cycle to cycle.
 
 ## State it persists

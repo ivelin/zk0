@@ -52,8 +52,7 @@ See rule `DATA-SOURCING-NEVER-STOPS`.
    training pool. Duplicate recognition runs at fetch, before any
    certification spend (founder ruling, 2026-12-09 18:35 CT): each
    fetched episode is checked against the episodes the floor already
-   holds. The method of record is the similarity panel's design
-   (`~/workspace/research_notes/episode-similarity-panel-20261209/SYNTHESIS.md`):
+   holds. The method of record is the episode-similarity panel synthesis (2026-12-09):
    one embedding pass per episode at fetch, a product-set
    representation, the trajectory carried as a separate non-fused
    channel, and three measured operating points. A duplicate is the

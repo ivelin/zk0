@@ -153,8 +153,7 @@ certify this entry.
 Episodes that share a real workbench share that workbench's
 reconstruction. The binding steps are rule `BATCH-GROUPING`
 (`rules/BATCH-GROUPING.md`). Owner: the Floor 2 lane coordinator.
-Named file: the packs ledger
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+Named record: the Floor 2 packs ledger.
 
 1. Group by contributor, task, and workbench fingerprint verified from
    the data (camera geometry, background, table geometry). Record the
@@ -190,10 +189,8 @@ date. Last verified: not yet independently verified (entry recorded
 
 ## Packs ledger
 
-The packs ledger
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`
-is the only counting source for the Floor 2 efficiency figure. The
-status page reads the ledger's totals block. The Floor 2 lane
+The Floor 2 packs ledger is the only counting source for the Floor 2
+efficiency figure. The status page reads the ledger's totals block. The Floor 2 lane
 coordinator updates the pack row and the totals block at every pack
 certification, then re-counts the rows against the block before the
 page uses it. The maintenance order and the fields are in
@@ -312,8 +309,8 @@ Check: every episode with a processing-start timestamp has a closure
 timestamp at or before its deadline, or an open defect on the current
 quality-control report for a missed close.
 
-Owner: the Floor 2 lane coordinator. Counting source: the packs ledger
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+Owner: the Floor 2 lane coordinator. Counting source: the Floor 2
+packs ledger.
 Period: the 24 hours of wall-clock time beginning at the
 processing-start timestamp. Last verified: not yet independently
 verified (entry recorded 2026-12-09; the builder does not certify this

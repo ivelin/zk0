@@ -16,8 +16,7 @@ operative: Each certified episode is assigned wholly to one bucket — train, de
 
 Owner: the Floor 2 lane coordinator.
 
-Named file: the packs ledger
-`~/workspace/research_notes/floor2-sustainability-20261209/PACKS_LEDGER.md`.
+Named record: the Floor 2 packs ledger.
 
 Per certified episode the obligation is ten twin slots and ten spec
 scene slots (see `../key-metrics.md`). The base twin is slot 1 of the

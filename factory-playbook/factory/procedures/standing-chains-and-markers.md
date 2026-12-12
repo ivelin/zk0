@@ -5,11 +5,9 @@ marker contracts. They are not consumed by whichever chair happens to
 be occupied. Every promotion or reconciliation step belongs to a named
 section of a named procedure and names the consumer role that runs it.
 
-Registry of marker contracts:
-`~/workspace/sop-registry/markers/`.
+Registry of marker contracts: the factory marker registry.
 
-SOP rules that sit beside those contracts:
-`~/workspace/sop-registry/rules/`.
+SOP rules that sit beside those contracts: the factory rule registry.
 
 Owner of this procedure: the factory operations lead. Guarantor that
 the steps actually run: routine quality control, every cycle of the

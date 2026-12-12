@@ -43,8 +43,8 @@ the entry.
    superseded text stays visible as superseded. Do not correct an
    entry by silent edit.
 4. Record homes, each used for what it holds:
-   - **Local records of record:** this playbook, and the SOP registry
-     at `~/workspace/sop-registry/` (`rules/` and `markers/`).
+   - **Local records of record:** this playbook, and the canonical SOP
+     and marker registry.
    - **Remote home:** the zk0 repository. Until the held pull request
      merges, the remote home of this update is the branch
      `docs/factory-playbook-sustainability-20261209`.
@@ -98,9 +98,8 @@ their own line.
 Governing source: founder correction, 2026-12-09 13:50 CT. Decider:
 the founder. Floor 2 efficiency is PASS ÷ (PASS + FAIL) at episode
 level. The packs figure is the coverage companion. The note names
-this ruling as the governing source and flags
-`~/workspace/research_notes/floor2-sustainability-20261209/FLOOR2_EFFICIENCY_DEFINITION.md`
-for the same correction. The superseded packs-based efficiency
+this ruling as the governing source and flags the Floor 2 efficiency
+definition record for the same correction. The superseded packs-based efficiency
 formula is not copied into the playbook as the formula.
 
 ## Why

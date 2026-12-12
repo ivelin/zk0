@@ -31,8 +31,7 @@ second sweep starts.
 
 - The factory playbook (this tree), including every rule file's
   provenance block.
-- The SOP registry at `~/workspace/sop-registry/` (rules and
-  markers).
+- The canonical SOP and marker registry.
 - The floor definitions and ledgers of record (including the Floor 1
   metrics record and the Floor 2 packs ledger).
 - The criteria-provenance manifest and its checks.
