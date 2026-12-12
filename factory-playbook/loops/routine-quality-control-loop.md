@@ -53,4 +53,7 @@ Be the factory's hourly guarantor: census the fleet, verify what lanes claim, ch
 
 - The hourly factory status report: utilisation by box with its classification, factory output for the cycle, segmentation belt status, blockers with ages and attempts, markers with ages, chain defects found, and escalations raised or re-raised with ages.
 - The census record and blocker census, updated each cycle.
+
+The census output line carries one contribution token per belt classified worked this cycle. The token is a citation a separate context can open — a bet the Wednesday assessment scores, or a decision with a consumer path that is not this belt and a deadline already in the record, or a North-Star step whose next consumer is named in an existing order, gate, or frozen-set contract — or the word ABSENT. The token cites path, field, and time. A citation does not clear ABSENT when the record it cites says this output is not the decision, or when the belt is re-deriving an answer the record already closed. ABSENT is a flag. It does not stop the belt. This line adds no count and no percentage.
+
 - The Floor 1 metrics ledger entry, daily, with its computation sources named.
