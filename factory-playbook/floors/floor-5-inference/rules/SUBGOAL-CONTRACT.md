@@ -25,6 +25,8 @@ A verb on its own is not a usable subgoal. A usable subgoal carries, from the Pl
 
 On the camera-checkable path, a certified pass for an acting segment requires the gripper visibly open at the end of the segment.
 
+Scope of this condition: for segment certification, the segment brief's completion text governs; the gripper-visibly-open end requirement applies to whole-task and episode end states, not to segment sheets. (Founder ruling 2026-12-13, on the judge-disagreement panel DIAGNOSIS amendment B; the same scope is stated in JUDGE-PANEL-STANDARD.)
+
 If the gripper is not visibly open at the end, the verdict is indeterminate — not a pass. An indeterminate verdict is not a failure verdict either; it means the evidence does not settle the outcome.
 
 ## What this means in practice

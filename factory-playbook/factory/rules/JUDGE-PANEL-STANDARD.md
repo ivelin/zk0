@@ -19,6 +19,11 @@ operative: Certification panels run two blind judges from different model famili
 - Judges are blind to each other and to prior verdicts.
 - A camera-checkable PASS requires the gripper visibly open at the
   end of the trajectory.
+- Scope of the gripper condition: for segment certification, the
+  segment brief's completion text governs; the gripper-visibly-open
+  end requirement applies to whole-task and episode end states,
+  not to segment sheets. (Founder ruling 2026-12-13, on the
+  judge-disagreement panel DIAGNOSIS amendment B.)
 - Segments that cannot be camera-checked are certified on the
   telemetry path. The rubric states both paths explicitly.
 - A single-judge verdict is never final.
