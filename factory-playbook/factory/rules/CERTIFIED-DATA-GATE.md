@@ -19,7 +19,10 @@ operative: No episode is used for training or evaluation without individual cert
 - Certification requires both:
   - multi-frontier-model proof — two judges from different model
     families, under the judge panel standard, and
-  - human-eyes approval.
+  - human-eyes approval only where the automated two-judge panel
+    fails to settle a verdict (disagreement, indeterminate, or
+    process failure). Unanimous automated verdicts are final
+    without human review. (Founder ruling 2026-12-13.)
 - There are no exceptions and no shortcuts.
 - This gate precedes every other gate for any run, including the
   config-equivalence and centralized-first checks.

@@ -28,6 +28,13 @@ operative: Certification panels run two blind judges from different model famili
   telemetry path. The rubric states both paths explicitly.
 - A single-judge verdict is never final.
 
+## Advisory screener
+
+- Hydrogen High may screen and order queues. Its verdicts are
+  advisory, settle nothing, and are never a certifying leg. Any
+  disagreement or uncertainty escalates to the two certifying
+  legs. (Founder ruling 2026-12-13.)
+
 ## Scene integrity before merits
 
 - Before merits judging, the scene is checked for integrity: the
