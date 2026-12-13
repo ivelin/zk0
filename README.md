@@ -63,7 +63,25 @@ preregistration, records, and results in `experiments/<name>/`.
 
 *The SO-101 arm model in reach pose — hero still from the same asset package.*
 
-**Contents:** [Latest Model Release](#latest-model-release) · [Direction](#direction) · [Latest findings (Nov 2026)](#latest-findings-we-caught-our-own-simulator-lying-nov-2026) · [Simulation assets](#simulation-assets-on-hugging-face) · [Quick Start](#quick-start) · [Production Deployment](#production-deployment) · [Project Status](#project-status) · [Contributing](#contributing) · [Get involved](#get-involved)
+**Contents:** [The factory](#the-factory) · [Latest Model Release](#latest-model-release) · [Direction](#direction) · [Latest findings (Nov 2026)](#latest-findings-we-caught-our-own-simulator-lying-nov-2026) · [Simulation assets](#simulation-assets-on-hugging-face) · [Quick Start](#quick-start) · [Production Deployment](#production-deployment) · [Project Status](#project-status) · [Contributing](#contributing) · [Get involved](#get-involved)
+
+## The factory
+
+zk0 is built by a federation: independent operators run workshops on their own machines, and one shared model learns from all of them. The workshops differ — a desk in a city apartment, a cabin, a greenhouse, a kitchen, a studio, a boathouse — but they all train toward the same core, and only model updates travel between them.
+
+<p align="center">
+  <img src="docs/images/network-six-horizons-one-evening-star.webp" alt="Six distinct operator workshops — a city desk, a cabin, a greenhouse, a kitchen, a studio, a boathouse — each with its own robot, linked by threads of light to one shared glowing core under an evening sky" width="100%">
+</p>
+
+*Six horizons, one evening star: the federation of workshops around one shared core. Each workshop keeps its own data; what moves is the learning.*
+
+On each arm, the work runs through a three-tier control stack we call **3T + Trainer**, after NASA's three-tier (3T) robot architecture. The **Planner** holds the map and hands subgoals down; the **Navigator** sequences them into pace notes, doubles as safety controller, and asks the Planner for corrections when the Driver drifts off plan; the **Driver** is the only tier that touches the arm. The **Trainer** sits outside the runtime loop and reprograms the tiers — trained weights to the Driver, harness updates to the Planner and the Navigator. The Planner and Navigator reason deliberately, on the System 2 side; the Driver reacts at speed, on the System 1 side.
+
+<p align="center">
+  <img src="docs/images/3t-plus-trainer-stack.webp" alt="The 3T + Trainer stack: the Trainer sends trained weights to the Driver and harness updates to the Planner and Navigator; the Planner sends subgoals to the Navigator; the Navigator, also safety controller, sends pace notes to the Driver and correction requests back to the Planner; only the Driver connects to the robot arm" width="100%">
+</p>
+
+*The 3T + Trainer stack. Only the Driver touches the arm; every other tier plans, checks, or teaches.*
 
 ## Latest Model Release
 
