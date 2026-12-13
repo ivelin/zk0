@@ -87,7 +87,7 @@ permalink: /
 <p class="z32-note">The interest list lives as issues in the public zk0 repo: submitting opens a short GitHub issue with your answers, prefilled — that issue is your record on the list, and people on the list are invited first when enrollment opens. No GitHub account? Email the same three answers to the address on the GitHub repo page instead.</p>
 </form>
 <div class="z32-fl-door">
-<p><a href="https://github.com/zk0bot/zk0/releases/tag/v0.8.1"><strong>The first network — the FL era (v0.8.1)</strong></a></p>
+<p><a href="/archive/fl-era/"><strong>The first network — the FL era (v0.8.1)</strong></a></p>
 <p>The last stable release of the first network — SmolVLA federated-learning nodes and checkpoints, from the Austin Robotics meetup era. Still there to run and check, exactly as it was.</p>
 </div>
 </section>
