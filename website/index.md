@@ -6,7 +6,7 @@ permalink: /
 ---
 
 <style>
-.z32 { --z32-bg: #faf8f4; --z32-text: #1c1a17; --z32-muted: #6b665e; --z32-border: #e3ded4; --z32-accent: #b35c1e; --z32-card: #ffffff; max-width: 680px; margin: 0 auto; color: var(--z32-text); line-height: 1.65; font-size: 1.05rem; }
+.z32 { background: var(--z32-bg); --z32-bg: #faf8f4; --z32-text: #1c1a17; --z32-muted: #6b665e; --z32-border: #e3ded4; --z32-accent: #b35c1e; --z32-card: #ffffff; max-width: 680px; margin: 0 auto; color: var(--z32-text); line-height: 1.65; font-size: 1.05rem; }
 @media (prefers-color-scheme: dark) { .z32 { --z32-bg: #0a0a0a; --z32-text: #f5f2ec; --z32-muted: #a49d92; --z32-border: #2c2c2c; --z32-accent: #e09543; --z32-card: #141414; } }
 .z32 h1 { font-size: 2.6rem; line-height: 1.15; letter-spacing: -0.02em; margin: 2.5rem 0 1rem; color: var(--z32-text); }
 .z32 h2 { font-size: 1.25rem; margin: 2.75rem 0 0.75rem; color: var(--z32-text); }
