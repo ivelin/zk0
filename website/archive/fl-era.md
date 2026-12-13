@@ -1,7 +1,7 @@
 ---
 layout: custom
 title: The first network — the FL era | zk0
-description: The preserved first zk0 network: SmolVLA federated learning with Flower on SO-100 arms, release v0.8.1, from the Austin Robotics meetup era.
+description: The preserved first zk0 network — SmolVLA federated learning with Flower on SO-100 arms, release v0.8.1, from the Austin Robotics meetup era.
 permalink: /archive/fl-era/
 ---
 
