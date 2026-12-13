@@ -83,6 +83,14 @@ On each arm, the work runs through a three-tier control stack we call **3T + Tra
 
 *The 3T + Trainer stack. Only the Driver touches the arm; every other tier plans, checks, or teaches.*
 
+Inside each workshop sits the factory itself: six floors that turn raw robot experience into certified skill. Episodes are sourced on the first floor and rebuilt as simulation twins on the second; the third floor trains, the fourth evaluates, the fifth runs inference on real arms, and the sixth - quality control - certifies what may ship.
+
+<p align="center">
+  <img src="docs/images/factory-blueprint-six-biome-adventure-tower.webp" alt="The zk0 factory blueprint: a six-floor tower under an evening sky - 1 Data Sourcing at the dock, 2 Real-to-Sim at the forge, 3 Training in the gym, 4 Evaluation in the arena, 5 Inference on the bridge, 6 Quality Control in the glasshouse lab at the top" width="100%">
+</p>
+
+*The factory blueprint: six floors, from data sourcing at the dock to quality control at the top.*
+
 ## Latest Model Release
 
 - **Model**: [ivelin/zk0-smolvla-fl](https://huggingface.co/ivelin/zk0-smolvla-fl)
