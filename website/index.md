@@ -1,7 +1,7 @@
 ---
 layout: custom
 title: zk0 - Decentralized Robotics AI
-description: Many arms. One brain. Robot arms in homes and small labs feed one learning factory — data sourcing, real-to-sim, training, evaluation — and only what the arms learn travels.
+description: Robot arms in homes and small labs feed one learning factory. Demonstrations get recorded at the desk. Scenes get rebuilt in simulation. Then training. Then testing. And only what the arms learn travels.
 permalink: /
 ---
 
@@ -43,31 +43,35 @@ permalink: /
 
 <header>
 <h1>Many arms. One brain.</h1>
-<p class="z32-sub">Robot arms in homes and small labs feed one learning factory — data sourcing, real-to-sim, training, evaluation — and only what the arms learn travels.</p>
+<p class="z32-sub">Robot arms in homes and small labs feed one learning factory. Demonstrations get recorded at the desk. Scenes get rebuilt in simulation. Then training. Then testing. And only what the arms learn travels.</p>
 <figure>
 <img src="/assets/images/3t-plus-trainer-stack.webp" alt="Diagram of the 3T + Trainer stack: the Trainer sends trained weights to the Driver and harness updates to the Planner and the Navigator; the Planner passes subgoals to the Navigator, the safety controller, which sends pace notes to the Driver — the only role that touches the robot arm.">
-<figcaption>3T + Trainer: the Planner plans, the Navigator sequences and keeps it safe, the Driver alone touches the arm — and the Trainer reprograms all three.</figcaption>
+<figcaption>3T + Trainer. The Planner works out the plan. The Navigator puts the steps in order and keeps the arm safe while they run. Only the Driver touches the arm. The Trainer reprograms all three.</figcaption>
 </figure>
 </header>
 
-<section class="z32-strip" aria-label="Seen in the open">
-<h2>Seen in the open — Austin Robotics · Hugging Face · Flower · LeRobot</h2>
+<section class="z32-strip" aria-label="Where zk0 has already shown up">
+<h2>Where zk0 has already shown up — Austin Robotics · Hugging Face · Flower · LeRobot</h2>
 <ul>
-<li><a href="https://www.meetup.com/austin-robotics/events/310607798/">Austin Robotics, Jan 28, 2026 — ‘Decentralized Robotics AI’ talk at HICAM</a></li>
-<li><a href="https://physical.f50.ai/recap-atx-2026">F50 Physical AI Summit, Austin — ‘Many Arms, One Brain’ in the official recap</a></li>
+<li><a href="https://www.meetup.com/austin-robotics/events/310607798/">Austin Robotics, Jan 28, 2026 — 'Decentralized Robotics AI' talk at HICAM</a></li>
+<li><a href="https://physical.f50.ai/recap-atx-2026">F50 Physical AI Summit, Austin — 'Many Arms, One Brain' in the official recap</a></li>
 <li><a href="https://huggingface.co/zk0bot">Hugging Face — 18 models · 27 datasets · 3 collections (counted Dec 13, 2026)</a></li>
-<li><a href="https://flower.ai/docs/examples/quickstart-lerobot.html">Flower’s official LeRobot quickstart example is tagged ‘zk0’</a></li>
+<li><a href="https://flower.ai/docs/examples/quickstart-lerobot.html">Flower's official LeRobot quickstart example is tagged 'zk0'</a></li>
 <li><a href="https://huggingface.co/ivelin/zk0-smolvla-fl">The FL-era SmolVLA checkpoint, live on Hugging Face</a></li>
 </ul>
 </section>
 
-<p class="z32-proof"><strong>15 signed records.</strong> <a href="#evidence">Every claim checkable.</a></p>
+<p class="z32-proof"><strong>15 signed records.</strong> <a href="#evidence">Every claim here can be checked against them.</a></p>
 
 <div class="z32-lines">
-<p>One shared model, trained by many arms.</p>
-<p>No single desk has enough demonstrations. Pooled, they do.</p>
-<p>What you get: a shared model that keeps getting more useful across more tasks, for you and everyone else — and reputation for what your desk contributed.</p>
+<p>No desk collects enough demonstrations on its own. Pooled across many desks, they add up.</p>
+<p>What comes back is one shared model that keeps getting more useful across more tasks, for you and everyone else. And the signed records show the credit for what your desk contributed.</p>
 </div>
+
+<figure>
+<img src="/assets/images/network-six-horizons-one-evening-star.webp" alt="Illustration, 'Six Horizons, One Evening Star': six small workshops in six different settings — a city loft, a mountain cabin, a kitchen cottage, a greenhouse, a desert studio, and a lakeside boathouse. In each one, a small robot is at work. From every workshop a stream of light rises to one glowing star that all six share.">
+<figcaption>This picture is the idea zk0 started with: an arm in a home or a small lab, learning at its own desk from its own demonstrations. What leaves the desk is what the arm learned, sent as an update to one shared model. All the desks build that model together, and any of them can use it.</figcaption>
+</figure>
 
 <section class="z32-doors">
 <h2>Ways in</h2>
@@ -84,24 +88,24 @@ permalink: /
 <label class="z32-door-choice"><input type="radio" name="z32-door" value="Check the work">Check the work</label>
 <label class="z32-door-choice"><input type="radio" name="z32-door" value="Invent a task">Invent a task</label>
 <p><button class="z32-btn" type="submit">Continue to GitHub to file it</button></p>
-<p class="z32-note">The interest list lives as issues in the public zk0 repo: submitting opens a short GitHub issue with your answers, prefilled — that issue is your record on the list, and people on the list are invited first when enrollment opens. No GitHub account? Email the same three answers to the address on the GitHub repo page instead.</p>
+<p class="z32-note">The interest list lives as issues in the public zk0 repo. When you submit, a short GitHub issue opens with your answers already filled in — that issue is your record on the list. People on the list are invited first when enrollment opens. No GitHub account? Email the same three answers to the address on the GitHub repo page instead.</p>
 </form>
 <div class="z32-fl-door">
 <p><a href="/archive/fl-era/"><strong>The first network — the FL era (v0.8.1)</strong></a></p>
-<p>The last stable release of the first network — SmolVLA federated-learning nodes and checkpoints, from the Austin Robotics meetup era. Still there to run and check, exactly as it was.</p>
+<p>The last stable release of the first network — SmolVLA federated-learning nodes and checkpoints, from the Austin Robotics meetup era. Still there, exactly as it was. You can run it and check it.</p>
 </div>
 </section>
 
 <figure>
 <img src="/assets/images/factory-blueprint-six-biome-adventure-tower.webp" alt="Illustration of the zk0 learning factory as a six-floor tower, stacked bottom to top: the data sourcing dock, the real-to-sim forge, the training gym, the evaluation arena, the inference bridge, and the QC Hall of Seals glasshouse on top.">
-<figcaption>The learning factory, six floors: data sourcing at the dock, real-to-sim in the forge, the training gym, the evaluation arena, the inference bridge, and the QC Hall of Seals under glass.</figcaption>
+<figcaption>The learning factory, six floors. Demonstrations come in at the data sourcing dock. The forge rebuilds real scenes in simulation. Models train in the gym. The evaluation arena tests them. The inference bridge puts them to work. On top, under glass: quality control — the QC Hall of Seals.</figcaption>
 </figure>
 
 <section id="evidence">
 <h2>Evidence</h2>
-<p>The node package is built and certified, with a full-loop dry run of 15 signed records. The records are the receipts: each one signed, each claim behind it checkable.</p>
-<p>And the hard number, stated plainly: the current shared beginner model was tested in simulation on 20 trials and succeeded at none of them — 0 for 20 in simulation. Those trial records sit with the rest of the signed records, so that claim is checkable too. A model that can’t do the task yet isn’t a reason to look away — it’s the gap this network exists to close.</p>
-<p>The next step is the real one: a shared model trained across real desks and checked on a real arm. That work isn’t finished — it’s exactly what the first node operators will do. Run a node and you’re not watching from the sidelines: your demonstrations are part of how the model gets good, and the signed records will show what your desk contributed.</p>
+<p>The node package is built and certified, and a full-loop dry run of it produced 15 signed records. Each record is signed, and the claim behind it can be checked.</p>
+<p>And the hard number, stated plainly: the current shared beginner model was tested in simulation on 20 trials and succeeded at none of them — 0 for 20 in simulation. Those trial records sit with the rest of the signed records, so that claim is checkable too.</p>
+<p>The next step is the real one: a shared model trained across real desks and checked on a real arm. That work isn't finished. The first node operators are the ones who will do it. If you run a node, your demonstrations go into that training, and the signed records will show what your desk contributed.</p>
 <ul class="z32-links">
 <li><a href="https://huggingface.co/ivelin/zk0-smolvla-fl">The FL-era checkpoint — Hugging Face</a></li>
 <li><a href="https://huggingface.co/datasets/zk0bot/sim-scene-solutions">The sim solution library — Hugging Face</a></li>
@@ -115,29 +119,28 @@ permalink: /
 
 <section id="field-notes">
 <h2>Field notes</h2>
-<p>The working log beside the records: what was tried, what it showed, and what changed because of it. The benchmark census is in there — 400 training episodes judged one by one, so the training pool is made of episodes that actually complete their task. Every note traces back to the run it describes.</p>
+<p>The working log beside the records. It says what was tried and what it showed, and when something changed, it says why. The benchmark census is in there: 400 training episodes, judged one by one, so the training pool is made of episodes that actually complete their task. Every note traces back to the run it describes.</p>
 </section>
 
 <section id="roadmap">
 <h2>Roadmap</h2>
-<p>The order from here: the contributor terms publish and enrollment opens, with people on the interest list invited first. The first nodes then train the shared model across real desks, the result is checked on a real arm, and the signed records show what each desk contributed.</p>
+<p>The order from here. Contributor terms publish first, and enrollment opens — the interest list gets invited before anyone else. Then the first nodes train the shared model across real desks. It gets checked on a real arm, and the signed records show what each desk contributed.</p>
 </section>
 
 <section class="z32-crew">
 <h2>The crew</h2>
-<p>Roles first, names second — the seats generalise to any humans and bots that qualify to contribute.</p>
+<p>First the roles. Then the names. A seat can be held by any human or bot who qualifies.</p>
 <div class="z32-mission">
-<strong>One shared model, trained by many desks</strong><br>
-The mission every seat serves
+<strong>The mission every seat serves:</strong> one shared model, trained by many desks.
 </div>
-<div class="z32-role"><strong>Founder</strong> Sets the bets, makes the final call, owns the consequences. <em>Today: Ivelin Ivanov.</em></div>
-<div class="z32-role"><strong>Builders</strong> Design, code, write, run experiments. <em>Today: Muse · Grok Bot fleet · Cursor · Claude Code · Codex.</em></div>
-<div class="z32-role"><strong>Verifiers</strong> Check in a separate context — the builder never grades their own work. <em>Today: Independent agents, per task.</em></div>
+<div class="z32-role"><strong>Founder</strong> Sets the bets and makes the final call. Owns the consequences. <em>Today: Ivelin Ivanov.</em></div>
+<div class="z32-role"><strong>Builders</strong> Design, code and write. Run the experiments. <em>Today: Muse · Grok Bot fleet · Cursor · Claude Code · Codex.</em></div>
+<div class="z32-role"><strong>Verifiers</strong> Check in a separate context. The builder never grades their own work. <em>Today: Independent agents, per task.</em></div>
 <div class="z32-role"><strong>Auditors</strong> Rule on whether a verified claim's seal still holds. No stake in the claim. <em>Today: The Verification Desk.</em></div>
 <div class="z32-role"><strong>Judges &amp; panels</strong> Frontier models judging episodes; reader panels testing everything public. <em>Today: Claude-family judge (400 episodes) · Grok invited as blind second judge · humanised reader panels.</em></div>
-<div class="z32-role"><strong>Operators &amp; contributors</strong> Run nodes, check the work, invent tasks. <em>Today: The founder's desk today — the next desks are the visitors'.</em></div>
-<p>Every seat is earned the same way, human or bot: do work that survives independent checking, and the credit follows the work. Accountability stays with the founder.</p>
-<p class="z32-note">Built by Ivelin Ivanov with Muse, the Grok Bot fleet, and frontier models as working teammates.</p>
+<div class="z32-role"><strong>Operators &amp; contributors</strong> Run nodes. Check the work. Invent tasks. <em>Today: The founder's desk today — the next desks are the visitors'.</em></div>
+<p>Seats are earned one way, by humans and bots alike: the work has to survive independent checking. Accountability stays with the founder.</p>
+<p class="z32-note">Built by Ivelin Ivanov with Muse, the Grok Bot fleet, and frontier models.</p>
 </section>
 
 </div>
