@@ -1,120 +1,166 @@
 ---
 layout: custom
 title: zk0 - Decentralized Robotics AI
-description: Open-source federated learning for SmolVLA on SO-101 arms — pooling compute, not data, into one shared model.
+description: Many arms. One brain. Robot arms in homes and small labs feed one learning factory — data sourcing, real-to-sim, training, evaluation — and only what the arms learn travels.
 permalink: /
 ---
 
-<div class="hero">
-  <div class="hero-content">
-    <h1>Welcome to zk0</h1>
-    <p>Decentralized AI for the next generation of helpful robots</p>
-  </div>
+<style>
+.z32 { --z32-bg: #faf8f4; --z32-text: #1c1a17; --z32-muted: #6b665e; --z32-border: #e3ded4; --z32-accent: #b35c1e; --z32-card: #ffffff; max-width: 680px; margin: 0 auto; color: var(--z32-text); line-height: 1.65; font-size: 1.05rem; }
+@media (prefers-color-scheme: dark) { .z32 { --z32-bg: #0a0a0a; --z32-text: #f5f2ec; --z32-muted: #a49d92; --z32-border: #2c2c2c; --z32-accent: #e09543; --z32-card: #141414; } }
+.z32 h1 { font-size: 2.6rem; line-height: 1.15; letter-spacing: -0.02em; margin: 2.5rem 0 1rem; color: var(--z32-text); }
+.z32 h2 { font-size: 1.25rem; margin: 2.75rem 0 0.75rem; color: var(--z32-text); }
+.z32 p { margin: 0.75rem 0; }
+.z32 a { color: var(--z32-accent); }
+.z32 .z32-sub { font-size: 1.2rem; color: var(--z32-muted); margin-bottom: 2rem; }
+.z32 figure { margin: 1.5rem 0; }
+.z32 figure img { width: 100%; height: auto; border: 1px solid var(--z32-border); border-radius: 10px; }
+.z32 figcaption { font-size: 0.92rem; color: var(--z32-muted); margin-top: 0.5rem; }
+.z32-strip { border-top: 1px solid var(--z32-border); border-bottom: 1px solid var(--z32-border); padding: 1.25rem 0 0.5rem; margin-top: 2.5rem; }
+.z32-strip h2 { margin-top: 0; font-size: 1.05rem; letter-spacing: 0.01em; }
+.z32-strip ul { list-style: none; padding: 0; margin: 0; }
+.z32-strip li { margin: 0.55rem 0; }
+.z32-proof { font-size: 1.15rem; margin-top: 2rem; }
+.z32-lines p { font-size: 1.12rem; margin: 0.4rem 0; }
+.z32-doors { margin-top: 2.5rem; }
+.z32-btn { display: inline-block; background: var(--z32-accent); color: #fff; border: none; border-radius: 8px; padding: 0.7rem 1.4rem; font-size: 1rem; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .z32-btn { color: #0a0a0a; } }
+.z32-form { border: 1px solid var(--z32-border); border-radius: 10px; padding: 1.25rem; margin-top: 1rem; background: var(--z32-card); }
+.z32-form label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
+.z32-form input[type="text"], .z32-form input[type="email"] { width: 100%; padding: 0.55rem; border: 1px solid var(--z32-border); border-radius: 6px; background: var(--z32-bg); color: var(--z32-text); box-sizing: border-box; }
+.z32-form .z32-door-choice { margin: 0.35rem 0; font-weight: 400; }
+.z32-form .z32-door-choice input { margin-right: 0.5rem; }
+.z32-note { font-size: 0.9rem; color: var(--z32-muted); }
+.z32-fl-door { margin-top: 1.75rem; }
+.z32-links { list-style: none; padding: 0; }
+.z32-links li { margin: 0.45rem 0; }
+.z32-crew .z32-role { margin: 1.1rem 0; }
+.z32-crew .z32-role strong { display: block; }
+.z32-mission { border: 1px solid var(--z32-border); border-radius: 10px; padding: 1rem 1.25rem; background: var(--z32-card); }
+</style>
+
+<div class="z32">
+
+<header>
+<h1>Many arms. One brain.</h1>
+<p class="z32-sub">Robot arms in homes and small labs feed one learning factory — data sourcing, real-to-sim, training, evaluation — and only what the arms learn travels.</p>
+<figure>
+<img src="/assets/images/3t-plus-trainer-stack.webp" alt="Diagram of the 3T + Trainer stack: the Trainer sends trained weights to the Driver and harness updates to the Planner and the Navigator; the Planner passes subgoals to the Navigator, the safety controller, which sends pace notes to the Driver — the only role that touches the robot arm.">
+<figcaption>3T + Trainer: the Planner plans, the Navigator sequences and keeps it safe, the Driver alone touches the arm — and the Trainer reprograms all three.</figcaption>
+</figure>
+</header>
+
+<section class="z32-strip" aria-label="Seen in the open">
+<h2>Seen in the open — Austin Robotics · Hugging Face · Flower · LeRobot</h2>
+<ul>
+<li><a href="https://www.meetup.com/austin-robotics/events/310607798/">Austin Robotics, Jan 28, 2026 — ‘Decentralized Robotics AI’ talk at HICAM</a></li>
+<li><a href="https://physical.f50.ai/recap-atx-2026">F50 Physical AI Summit, Austin — ‘Many Arms, One Brain’ in the official recap</a></li>
+<li><a href="https://huggingface.co/zk0bot">Hugging Face — 18 models · 27 datasets · 3 collections (counted Dec 13, 2026)</a></li>
+<li><a href="https://flower.ai/docs/examples/quickstart-lerobot.html">Flower’s official LeRobot quickstart example is tagged ‘zk0’</a></li>
+<li><a href="https://huggingface.co/ivelin/zk0-smolvla-fl">The FL-era SmolVLA checkpoint, live on Hugging Face</a></li>
+</ul>
+</section>
+
+<p class="z32-proof"><strong>15 signed records.</strong> <a href="#evidence">Every claim checkable.</a></p>
+
+<div class="z32-lines">
+<p>One shared model, trained by many arms.</p>
+<p>No single desk has enough demonstrations. Pooled, they do.</p>
+<p>What you get: a shared model that keeps getting more useful across more tasks, for you and everyone else — and reputation for what your desk contributed.</p>
 </div>
 
-<div class="intro">
-  <p>Imagine teaching robots to help around the house—like picking up toys or sorting laundry—but without sharing family videos from different homes. zk0 makes this possible by letting robots learn skills together safely and privately, just like neighbors sharing tips without showing their own photos. It's open-source technology that brings smarter, more helpful robots to everyone while keeping your data secure.</p>
+<section class="z32-doors">
+<h2>Ways in</h2>
+<p><button class="z32-btn" id="z32-reg-btn" type="button">Register interest</button></p>
+<p>Run a node · Check the work · Invent a task</p>
+<form class="z32-form" id="z32-reg-form" hidden>
+<p class="z32-note">One short form — name, email, and the door you’d walk through.</p>
+<label for="z32-name">Name</label>
+<input type="text" id="z32-name" name="name" autocomplete="name" required>
+<label for="z32-email">Email</label>
+<input type="email" id="z32-email" name="email" autocomplete="email" required>
+<label>Door</label>
+<label class="z32-door-choice"><input type="radio" name="z32-door" value="Run a node" checked>Run a node</label>
+<label class="z32-door-choice"><input type="radio" name="z32-door" value="Check the work">Check the work</label>
+<label class="z32-door-choice"><input type="radio" name="z32-door" value="Invent a task">Invent a task</label>
+<p><button class="z32-btn" type="submit">Continue to GitHub to file it</button></p>
+<p class="z32-note">The interest list lives as issues in the public zk0 repo: submitting opens a short GitHub issue with your answers, prefilled — that issue is your record on the list, and people on the list are invited first when enrollment opens. No GitHub account? Email the same three answers to the address on the GitHub repo page instead.</p>
+</form>
+<div class="z32-fl-door">
+<p><a href="https://github.com/zk0bot/zk0/releases/tag/v0.8.1"><strong>The first network — the FL era (v0.8.1)</strong></a></p>
+<p>The last stable release of the first network — SmolVLA federated-learning nodes and checkpoints, from the Austin Robotics meetup era. Still there to run and check, exactly as it was.</p>
+</div>
+</section>
+
+<figure>
+<img src="/assets/images/factory-blueprint-six-biome-adventure-tower.webp" alt="Illustration of the zk0 learning factory as a six-floor tower, stacked bottom to top: the data sourcing dock, the real-to-sim forge, the training gym, the evaluation arena, the inference bridge, and the QC Hall of Seals glasshouse on top.">
+<figcaption>The learning factory, six floors: data sourcing at the dock, real-to-sim in the forge, the training gym, the evaluation arena, the inference bridge, and the QC Hall of Seals under glass.</figcaption>
+</figure>
+
+<section id="evidence">
+<h2>Evidence</h2>
+<p>The node package is built and certified, with a full-loop dry run of 15 signed records. The records are the receipts: each one signed, each claim behind it checkable.</p>
+<p>And the hard number, stated plainly: the current shared beginner model was tested in simulation on 20 trials and succeeded at none of them — 0 for 20 in simulation. Those trial records sit with the rest of the signed records, so that claim is checkable too. A model that can’t do the task yet isn’t a reason to look away — it’s the gap this network exists to close.</p>
+<p>The next step is the real one: a shared model trained across real desks and checked on a real arm. That work isn’t finished — it’s exactly what the first node operators will do. Run a node and you’re not watching from the sidelines: your demonstrations are part of how the model gets good, and the signed records will show what your desk contributed.</p>
+<ul class="z32-links">
+<li><a href="https://huggingface.co/ivelin/zk0-smolvla-fl">The FL-era checkpoint — Hugging Face</a></li>
+<li><a href="https://huggingface.co/datasets/zk0bot/sim-scene-solutions">The sim solution library — Hugging Face</a></li>
+<li><a href="https://huggingface.co/datasets?author=zk0bot">The preserved LeRobot community datasets — Hugging Face</a></li>
+<li><a href="https://zk0.bot/docs/zk0-white-paper-Dec-2025.pdf">The white paper (PDF)</a></li>
+<li><a href="https://AustinRobotics.io/event?id=310607798">The Austin Robotics event page</a></li>
+<li><a href="https://hicam.io/event/austin-robotics-and-ai-january">The HICAM listing for the talk</a></li>
+<li><a href="https://www.pirin.ai/insights/decentralized-robotics-ai-zk0">The founder’s write-up of the meetup talk — Pirin.ai</a></li>
+</ul>
+</section>
+
+<section id="field-notes">
+<h2>Field notes</h2>
+<p>The working log beside the records: what was tried, what it showed, and what changed because of it. The benchmark census is in there — 400 training episodes judged one by one, so the training pool is made of episodes that actually complete their task. Every note traces back to the run it describes.</p>
+</section>
+
+<section id="roadmap">
+<h2>Roadmap</h2>
+<p>The order from here: the contributor terms publish and enrollment opens, with people on the interest list invited first. The first nodes then train the shared model across real desks, the result is checked on a real arm, and the signed records show what each desk contributed.</p>
+</section>
+
+<section class="z32-crew">
+<h2>The crew</h2>
+<p>Roles first, names second — the seats generalise to any humans and bots that qualify to contribute.</p>
+<div class="z32-mission">
+<strong>One shared model, trained by many desks</strong><br>
+The mission every seat serves
+</div>
+<div class="z32-role"><strong>Founder</strong> Sets the bets, makes the final call, owns the consequences. <em>Today: Ivelin Ivanov.</em></div>
+<div class="z32-role"><strong>Builders</strong> Design, code, write, run experiments. <em>Today: Muse · Grok Bot fleet · Cursor · Claude Code · Codex.</em></div>
+<div class="z32-role"><strong>Verifiers</strong> Check in a separate context — the builder never grades their own work. <em>Today: Independent agents, per task.</em></div>
+<div class="z32-role"><strong>Auditors</strong> Rule on whether a verified claim's seal still holds. No stake in the claim. <em>Today: The Verification Desk.</em></div>
+<div class="z32-role"><strong>Judges &amp; panels</strong> Frontier models judging episodes; reader panels testing everything public. <em>Today: Claude-family judge (400 episodes) · Grok invited as blind second judge · humanised reader panels.</em></div>
+<div class="z32-role"><strong>Operators &amp; contributors</strong> Run nodes, check the work, invent tasks. <em>Today: The founder's desk today — the next desks are the visitors'.</em></div>
+<p>Every seat is earned the same way, human or bot: do work that survives independent checking, and the credit follows the work. Accountability stays with the founder.</p>
+<p class="z32-note">Built by Ivelin Ivanov with Muse, the Grok Bot fleet, and frontier models as working teammates.</p>
+</section>
+
 </div>
 
-<div class="concept-diagram" style="text-align: center;">
-  <a class="bot-hero-link" href="/agents/" title="Meet the zk0 Operator — how AI agents and humans onboard to zk0" aria-label="Meet the zk0 Operator — go to the zk0 agent onboarding page">
-    <img src="/assets/images/zk0-operator-avatar.png" alt="The zk0 Operator — the orange robot-arm bot that greets new contributors to the zk0 network. Go to the agent onboarding page to meet the Operator and learn how AI agents join zk0." style="max-width: 80%; height: auto;" />
-  </a>
-</div>
-
-<h1>Discover zk0</h1>
-
-<p>zk0 is an open-source federated learning platform for training advanced vision-language-action models on real-world robotics datasets. Learn more about the project fundamentals from the
-<a href="/docs/zk0-white-paper-Dec-2025.pdf">white paper</a>.
-
-Currently focused on SmolVLA with SO-100 manipulation tasks, zk0 aspires to evolve with the latest open-source ML models and advanced humanoid embodiments as they become available, enabling broader decentralized robotics AI development.</p>
-
-<p>Updated Dec 3: <a href="/frontier-models-became-robot-teachers/">Frontier Models Became Robot Teachers</a> — the training update: the fifteen-configuration federated grid, the closed-loop completion test, the wording ladder, and the primitives program.</p>
-
-<p>Also: <a href="/the-week-our-training-box-died-three-times/">The Week Our Training Box Died Three Times</a> — three times in four days, our training machine froze dead; the full record of what killed it, how we found out, and what fixed it.</p>
-
-<p>Also: <a href="/open-source-robotics-simulators-physics-engines-object-libraries/">47× Too Much Force. Five Passes Flipped. One Dangling Mug.</a> — we benchmarked six physics engines for SO-101 simulation, then built the grasp-quality gate that flipped five of our own passing grades to FAIL.</p>
-
-<p>Also: <a href="/docs/DATA-BEATS-PARAMETERS.html">Data Beats Parameters: why we train a 450M model — and who we're recruiting</a> — the published evidence behind our data-first bet, and how to join as a data or compute contributor.</p>
-
-<p>Roadmap: <a href="/docs/ROADMAP.html">zk0 Roadmap: Pool Compute and Data for Physical AI</a> — the phased public roadmap (Prove It, Grow It, Sustain It, Open It Up): tangible wins first, and acceleration as traction earns it, with honest status on what is and is not yet measured. The detailed research behind it stays in private systems.</p>
-
-<p>Results: <a href="https://github.com/zk0bot/zk0/blob/main/RESULTS.md">Verify it yourself (RESULTS.md)</a> — one row per published result, with pinned public evidence.</p>
-
-<div class="features">
-  <div class="feature-card">
-    <h3>🌸 Federated Learning with Flower</h3>
-    <ul>
-      <li>Secure, scalable training without sharing raw data</li>
-      <li>Privacy-preserving model updates across distributed clients</li>
-      <li>Handles heterogeneous data and devices</li>
-    </ul>
-  </div>
-  
-  <div class="feature-card">
-    <h3>🤖 SmolVLA Integration</h3>
-    <ul>
-      <li>Efficient 450M parameter models for robotics AI</li>
-      <li>Vision-language-action capabilities for manipulation tasks</li>
-      <li>Optimized for consumer GPUs and real-world deployment</li>
-    </ul>
-  </div>
-  
-  <div class="feature-card">
-    <h3>📦 SO-100 Datasets</h3>
-    <ul>
-      <li>Real-world manipulation tasks (pick-place, stacking, tool use)</li>
-      <li>Diverse robotics scenarios for robust skill learning</li>
-      <li>Community-driven dataset expansion</li>
-    </ul>
-  </div>
-</div>
-
-<div class="get-started">
-  <h2>Get Started Today</h2>
-  <p>Join the decentralized robotics revolution</p>
-  <a href="/docs/INSTALLATION.html">For Developers</a>
-  <a href="/docs/NODE-OPERATORS.html">For Node Operators</a>
-  <a href="/docs/DESIGN-PARTNERS.html">For Founding Design Partners</a>
-  <a href="https://github.com/zk0bot/zk0">View on GitHub</a>
-</div>
-
-<h2>Quick Start</h2>
-
-```bash
-# Clone and install
-git clone https://github.com/zk0bot/zk0.git
-cd zk0
-conda create -n zk0 python=3.10
-conda activate zk0
-pip install -e .
-
-# Quick check with tiny simulation
-./train-fl-simulation.sh --tiny
-
-# Or test a single dataset first
-./train-lerobot-standalone.sh -d lerobot/pusht -s 10
-```
-
-<div class="social-posts">
-  <h2>Community Buzz</h2>
-
-  <!-- Austin Robotics presentation at HICAM (photo post) -->
-  <blockquote class="twitter-tweet" data-media-max-width="560"><a href="https://twitter.com/ivelini/status/2016885550741852291"></a></blockquote>
-  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-  <blockquote class="twitter-tweet"><p lang="en" dir="ltr">It's time for a complete open-source stack for autonomy/robotics plus distributed learning. The first step is here: <a href="https://twitter.com/LeRobotHF?ref_src=twsrc%5Etfw">@LeRobotHF</a> + <a href="https://twitter.com/flwrlabs?ref_src=twsrc%5Etfw">@flwrlabs</a> LFG 🚀<a href="https://twitter.com/comma_ai?ref_src=twsrc%5Etfw">@comma_ai</a> <a href="https://twitter.com/wayve_ai?ref_src=twsrc%5Etfw">@wayve_ai</a> <a href="https://twitter.com/Figure_robot?ref_src=twsrc%5Etfw">@Figure_robot</a> <a href="https://twitter.com/Tesla?ref_src=twsrc%5Etfw">@Tesla</a> <a href="https://t.co/8O8cSD3SbO">https://t.co/8O8cSD3SbO</a> <a href="https://t.co/oVUOLTvwzm">https://t.co/oVUOLTvwzm</a></p>&mdash; nic lane (@niclane7) <a href="https://twitter.com/niclane7/status/1879597539676266726?ref_src=twsrc%5Etfw">January 15, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-  <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Open-source robots just got a boost. Frameworks like Flower FL enable faster learning, efficient scaling, and continuous knowledge sharing using real-world data. <a href="https://t.co/j8VSGiWF0W">https://t.co/j8VSGiWF0W</a></p>&mdash; 𝚐𝔪𝟾𝚡𝚡𝟾 (@gm8xx8) <a href="https://twitter.com/gm8xx8/status/1879633368427761785?ref_src=twsrc%5Etfw">January 15, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-  <blockquote class="twitter-tweet"><p lang="en" dir="ltr">We are not so far from a future where robots will be constantly learning by interacting with humans and their environments.<br><br>Frameworks like <a href="https://twitter.com/flwrlabs?ref_src=twsrc%5Etfw">@flwrlabs</a> will enable these robots to learn much faster by continuously sharing their learnings.<br><br>We really live in a sci-fi movie 😅 <a href="https://t.co/kAz3xZ2qvB">https://t.co/kAz3xZ2qvB</a></p>&mdash; Remi Cadene (@RemiCadene) <a href="https://twitter.com/RemiCadene/status/1879592068865282227?ref_src=twsrc%5Etfw">January 15, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-
-  <blockquote class="twitter-tweet"><p lang="en" dir="ltr">Federated Learning Meets Robotics: 🤖 LeRobot + 🌼 Flower<br><br>This demo demonstrates how robots in remote environments can collaboratively train an AI model using their local data, which is then aggregated into a shared model. <br><br>In this quickstart, you will train a Diffusion policy… <a href="https://t.co/i32MkbxoPW">pic.twitter.com/i32MkbxoPW</a></p>&mdash; Flower (@flwrlabs) <a href="https://twitter.com/flwrlabs/status/1879571258532036739?ref_src=twsrc%5Etfw">January 15, 2025</a></blockquote> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-</div>
-
-<div class="share">
-  <h2>Share</h2>
-  <p>Scan the QR code or share the link: <a href="https://zk0.bot">https://zk0.bot</a></p>
-  <!-- Placeholder for actual QR code; generate and replace src -->
-  <img src="/assets/images/zk0-qr-code.png" alt="zk0 QR Code" style="max-width: 200px; height: auto;" />
-</div>
+<script>
+(function () {
+  var btn = document.getElementById('z32-reg-btn');
+  var form = document.getElementById('z32-reg-form');
+  if (!btn || !form) return;
+  btn.addEventListener('click', function () {
+    form.hidden = !form.hidden;
+    if (!form.hidden) { var n = document.getElementById('z32-name'); if (n) n.focus(); }
+  });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('z32-name').value.trim();
+    var email = document.getElementById('z32-email').value.trim();
+    var doorEl = form.querySelector('input[name="z32-door"]:checked');
+    var door = doorEl ? doorEl.value : 'Run a node';
+    var title = 'Register interest — ' + door;
+    var body = 'Name: ' + name + '\nEmail: ' + email + '\nDoor: ' + door + '\n\nFiled from the zk0.bot register-interest form.';
+    var url = 'https://github.com/zk0bot/zk0/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+</script>
