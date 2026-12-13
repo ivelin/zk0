@@ -52,6 +52,14 @@ has set them; otherwise the target is marked not yet ruled.
 - **Target (the bar):** 80% chained whole-task success (source: the
   PRIM-001 decision set, ruling of 2026-12-02; status: provisional).
   Component results do not substitute for this measure.
+- **Headline rule:** in every Floor 4 readout, the headline is this
+  chained whole-task completion figure, on camera-checkable episodes.
+  A highest-milestone, mean-progress, or segment-completion number is
+  not the headline and is not composability evidence; where one of
+  those numbers is printed, it is labelled diagnostic, and the
+  completion figure appears in the same readout. (CurrentDojo panel
+  consensus C1, 2026-12-12; the bar above is unchanged — no external
+  figure is adopted in its place.)
 
 ## Skeleton items
 

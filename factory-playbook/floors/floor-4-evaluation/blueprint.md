@@ -37,7 +37,10 @@ design — nothing more.
   failures attributed back to components through the decision traces.
 - Segment-completion scores: trained drivers scored on the recorded,
   ordered segment list of record — a cheaper readout that complements
-  holdout trajectory scoring.
+  holdout trajectory scoring. Diagnostic only: not the headline of a
+  readout and not composability evidence; the headline is chained
+  whole-task completion (see `key-metrics.md`, "Chained-run pass rate
+  against the bar"; CurrentDojo panel consensus C1, 2026-12-12).
 - Holdout integrity audit results.
 
 ## Workstreams
