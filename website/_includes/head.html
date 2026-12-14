@@ -2,18 +2,24 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {%- seo -%}
+  <title>{{ page.title | default: site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
-  <meta property="og:title" content="{{ page.title | default: site.title }}">
-  <meta property="og:description" content="{{ page.description | default: site.description }}">
-  <meta property="og:image" content="{{ page.og_image | default: site.og_image | prepend: site.baseurl | prepend: site.url }}">
-  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "/sitemap.xml" | relative_url }}">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ "/llms.txt" | relative_url }}">
+  <meta property="og:site_name" content="zk0">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:image" content="{{ page.og_image | default: '/assets/images/network-six-horizons-one-evening-star.webp' | prepend: site.baseurl | prepend: site.url }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ivelini">
-  <meta name="twitter:title" content="{{ page.title | default: site.title }}">
-  <meta name="twitter:description" content="{{ page.description | default: site.description }}">
-  <meta name="twitter:image" content="{{ page.og_image | default: site.og_image | prepend: site.baseurl | prepend: site.url }}">
+  <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+  <meta name="twitter:description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="twitter:image" content="{{ page.og_image | default: '/assets/images/network-six-horizons-one-evening-star.webp' | prepend: site.baseurl | prepend: site.url }}">
   <link rel="icon" href="{{ "/favicon.ico" | relative_url }}" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/images/favicon-32x32.png" | relative_url }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ "/assets/images/favicon-16x16.png" | relative_url }}">
@@ -35,7 +41,8 @@
     "description": "{{ site.description }}",
     "sameAs": [
       "https://github.com/zk0bot/zk0",
-      "https://twitter.com/ivelini"
+      "https://huggingface.co/zk0bot",
+      "https://x.com/ivelini"
     ]
   }
   </script>

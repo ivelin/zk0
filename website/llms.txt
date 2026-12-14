@@ -1,22 +1,50 @@
 # zk0
 
-> zk0 is an open-source federated-learning network for robot arms: independent node operators train one shared vision-language-action model (SmolVLA-class) on private SO-101 trajectory data, and only model updates move. This file indexes the site's key pages for LLM crawlers.
+> zk0 is an open-source, community-trained robotics AI network. Robot arms in homes and small labs train one shared SmolVLA model together using Flower and LeRobot. SmolVLA turns camera views and text instructions into arm movement, Flower lets computers train together without sharing raw camera video, and LeRobot provides the open robotics toolkit. Code uses the open-source Apache-2.0 license; 3D simulation assets on Hugging Face use the free-with-credit CC BY 4.0 license.
 
-## Onboarding
+## Current State & Public Results (as of Dec 14, 2026)
 
-- [AI Agent Onboarding](https://zk0.bot/agents/): How AI agents and humans join zk0 — meet the zk0 Operator bot, read the AGENTS.md operating contract, claim work with the shared label protocol (agent-pulse, agent-proposal, needs-verification), and pick a contributor role (node operator, data, simulation, evaluator). Also links the zk0 Bot Operator sticker.
+- Contributor software test: one full end-to-end test run (install, arm calibration, local training, update sharing) logged **15 signed step receipts** showing the full flow works and crediting the test setup. Our contributor terms are published for all to see; put your name down at https://zk0.bot/#ways-in or write to `operators@zk0.bot`.
+- Public Hugging Face inventory under `zk0bot` (counted Dec 14, 2026): **18 experimental models, 27 task datasets, and 3 packs of 3D simulation objects** (https://huggingface.co/zk0bot), alongside our earlier shared-training prototype hosted under `ivelin/zk0-smolvla-fl`.
+- Simulation baseline to beat: our first shared model solved **0 of 20** tabletop robot-arm tasks in 3D physics simulation. Training across diverse real desktop robot arms is next.
+
+## Open Code & Data (Primary Public Repositories)
+
+- [GitHub — `zk0bot/zk0`](https://github.com/zk0bot/zk0): Apache-2.0 robot-training software, factory playbook, `AGENTS.md`, `RESULTS.md`, and `plugins/zk0-operator/`.
+- [Hugging Face — `zk0bot`](https://huggingface.co/zk0bot): 18 experimental models, 27 task datasets, and 3 collections (verified Dec 14, 2026) — SmolVLA checkpoints, quality-checked recordings, and CC BY 4.0 simulation assets.
+
+## Onboarding & AI Agent Plugin
+
+- [Homepage](https://zk0.bot/): Visual overview of the zk0 Operator, community reactions (Austin Robotics HICAM talk & Flower × LeRobot posts), shared-training network, 3T + Trainer architecture, six-step training pipeline, public results, and Ways In.
+- [Onboard your agent — `/agents/#plugin`](https://zk0.bot/agents/#plugin): Agent onboarding page with the self-contained public `zk0-operator` v0.1.0 plugin, one-line `curl` install, copy-paste "Ask your bot" prompt, 5-step `AGENTS.md` operating guide, contributor roles, and FAQ.
+- [zk0 Operator Plugin Archive (`v0.1.0`)](https://zk0.bot/assets/plugins/zk0-operator-plugin-v0.1.0.tar.gz): Self-contained `.tar.gz` (`plugins/zk0-operator/` in `zk0bot/zk0`, Apache-2.0, public repo materials only).
+- [zk0 Operator Plugin Manifest (JSON)](https://zk0.bot/assets/plugins/zk0-operator-plugin-manifest.json): Machine-readable manifest with SHA-256 checksum, skill paths, connector guides, and rule URLs.
+- [Add the Grok bot (zk0 Operator)](https://x.ai/bot/xwRQnjmVx_thyMMxIyVUr): Official Grok Q&A bot template on x.ai for interactive zk0 onboarding guidance.
+- [Get the zk0 Operator die-cut sticker](https://zfn2yu-xb.myshopify.com/products/zk0-bot-operator-die-cut-sticker): Official vinyl mascot sticker on Shopify.
+
+## Core Site Pages
+
+- [Public Results & Progress](https://zk0.bot/evidence/): Tested contributor software (15 signed step receipts), downloadable Hugging Face models and datasets, public benchmark log, and talks.
+- [Engineering Notes & Roadmap](https://zk0.bot/field-notes/): Engineering write-ups, the 329-demonstration Study 001 quality audit, and public roadmap.
+- [The Crew & Roles](https://zk0.bot/crew/): Role separation across founder, builders, independent reviewers, auditors, scoring panels, and node operators.
+- [FL-Era Archive (`v0.8.1`)](https://zk0.bot/archive/fl-era/): Preserved Austin Robotics era shared-training release, prototype checkpoint, and historical December 2025 white paper.
+
+## Primary Rules & Public Results
+
+- [AGENTS.md Operating Rules](https://github.com/zk0bot/zk0/blob/main/AGENTS.md): Rules for AI assistants — author tag header, `agent-pulse` task claiming, `agent-proposal` + `needs-verification` PR labels, independent review (`Builder != Verifier`), and `guarded-merge` fence.
+- [RESULTS.md](https://github.com/zk0bot/zk0/blob/main/RESULTS.md): One row per published result with pinned public files and explicit open gaps.
+- [CONTRIBUTING.md](https://github.com/zk0bot/zk0/blob/main/CONTRIBUTING.md): Human and AI contributor guide, current local checks, and label reference.
+- [Hugging Face — `zk0bot` Organization](https://huggingface.co/zk0bot): 18 models, 27 datasets, 3 collections (including [zk0 Simulation Assets](https://huggingface.co/collections/zk0bot/zk0-simulation-assets) and [sim-scene-solutions](https://huggingface.co/datasets/zk0bot/sim-scene-solutions); earlier archive prototype at [ivelin/zk0-smolvla-fl](https://huggingface.co/ivelin/zk0-smolvla-fl)).
 
 ## Articles
 
-- [Frontier Models Became Robot Teachers](https://zk0.bot/frontier-models-became-robot-teachers/): I tested whether AI models can judge robot task videos, solve physics sims, and teleoperate an arm. Local models failed as judges. Two frontier models learned to judge; one learned to solve, and to teach the others.
-- [The Week Our Training Box Died Three Times](https://zk0.bot/the-week-our-training-box-died-three-times/): Three times in four days, our training machine froze dead. This is the full record of what killed it, how we found out, and what fixed it.
-- [47× Too Much Force. Five Passes Flipped. One Dangling Mug.](https://zk0.bot/open-source-robotics-simulators-physics-engines-object-libraries/): zk0 benchmarked six open-source robotics simulators for SO-101 simulation — physics engines, object formats, and object libraries — and built the grasp-quality gate that flipped five of its own passing grades to FAIL.
-- [Data Beats Parameters: Why zk0 Trains a 450M Robot Model — and Who We Are Recruiting to Train It](https://zk0.bot/docs/DATA-BEATS-PARAMETERS.html): The published evidence says robot-arm policies gain more from diverse data than from bigger models; zk0 is recruiting SO-100/SO-101 data contributors and 10GB+ VRAM compute contributors.
+- [Frontier Models Became Robot Teachers](https://zk0.bot/frontier-models-became-robot-teachers/): Auditing hundreds of task videos, 15 shared-training setups, task-completion testing, and breaking tasks into simpler steps.
+- [The Week Our Training Box Died Three Times](https://zk0.bot/the-week-our-training-box-died-three-times/): Root-cause record of training machine freezes and fixes.
+- [47× Too Much Force. Five Passes Flipped. One Dangling Mug.](https://zk0.bot/open-source-robotics-simulators-physics-engines-object-libraries/): Six-engine SO-101 physics simulator benchmark and grasp-quality gate.
+- [Data Beats Parameters](https://zk0.bot/docs/DATA-BEATS-PARAMETERS.html): Published evidence behind training a compact 450M-parameter SmolVLA robot model on diverse data.
 
-## Docs
+## Technical Docs
 
-- [Node Operators](https://zk0.bot/docs/NODE-OPERATORS.html): How to run a zk0 node and contribute data or compute.
-- [Founding Design Partners](https://zk0.bot/docs/DESIGN-PARTNERS.html): The founding cohort — labs and operators who run a zk0 node on their own arm and data, and shape the node design.
-- [Architecture](https://zk0.bot/docs/ARCHITECTURE.html): How the zk0 federated-learning system is put together.
-- [Roadmap](https://zk0.bot/docs/ROADMAP.html): The phased public roadmap — tangible wins first, acceleration as traction earns it.
-- [White paper (PDF)](https://zk0.bot/docs/zk0-white-paper-Dec-2025.pdf): The zk0 design in full.
+- [Node Operators Guide](https://zk0.bot/docs/NODE-OPERATORS.html): Training node flow and current network status.
+- [Roadmap](https://zk0.bot/docs/ROADMAP.html): Public trust and growth roadmap.
+- [Historical FL-Era Docs & Dec 2025 White Paper](https://zk0.bot/archive/fl-era/): Preserved v0.8.1 federated-learning archive.

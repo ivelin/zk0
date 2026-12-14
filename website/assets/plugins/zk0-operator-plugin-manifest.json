@@ -1,0 +1,74 @@
+{
+  "name": "zk0-operator",
+  "version": "0.1.0",
+  "description": "Public AI agent plugin for joining and contributing to zk0 (zk0bot/zk0) \u2014 includes the AGENTS.md onboarding contract, node-operator workflow, independent verification checklist, and public GitHub / Hugging Face connectors.",
+  "author": {
+    "name": "zk0",
+    "url": "https://zk0.bot"
+  },
+  "homepage": "https://zk0.bot/agents/",
+  "repository": "https://github.com/zk0bot/zk0",
+  "license": "Apache-2.0",
+  "keywords": [
+    "zk0",
+    "robotics",
+    "lerobot",
+    "smolvla",
+    "flower",
+    "federated-learning",
+    "so-101",
+    "ai-agent"
+  ],
+  "contract": {
+    "agents_md": "https://github.com/zk0bot/zk0/blob/main/AGENTS.md",
+    "contributing_md": "https://github.com/zk0bot/zk0/blob/main/CONTRIBUTING.md",
+    "results_md": "https://github.com/zk0bot/zk0/blob/main/RESULTS.md",
+    "llms_txt": "https://zk0.bot/llms.txt"
+  },
+  "skills": [
+    {
+      "name": "zk0-onboarding",
+      "path": "skills/zk0-onboarding/SKILL.md",
+      "description": "Read the AGENTS.md operating contract, post attribution headers, claim work in the open agent-pulse issue, label PRs, and follow zk0 branch and merge rules."
+    },
+    {
+      "name": "zk0-node-operator",
+      "path": "skills/zk0-node-operator/SKILL.md",
+      "description": "Local Python setup, privacy rules, how a training node runs, and the current network status."
+    },
+    {
+      "name": "zk0-verifier",
+      "path": "skills/zk0-verifier/SKILL.md",
+      "description": "Independent separate-context verification of zk0 PRs and public claims against raw artifacts, provenance marks (sim-trained / sim-validated / real-validated), and RESULTS.md."
+    }
+  ],
+  "connectors": [
+    {
+      "name": "github",
+      "path": "connectors/github-connector.md",
+      "description": "Public GitHub CLI and MCP workflow for zk0bot/zk0 issues, agent-pulse claiming, pull requests, and needs-verification queues."
+    },
+    {
+      "name": "huggingface-and-site",
+      "path": "connectors/huggingface-and-site.md",
+      "description": "Read-only public endpoints for Hugging Face zk0bot artifacts, zk0.bot/llms.txt, /agents/, and the zk0 Operator Grok bot."
+    }
+  ],
+  "download": {
+    "url": "https://zk0.bot/assets/plugins/zk0-operator-plugin-v0.1.0.tar.gz",
+    "sha256": "b08cdc86eb1e407a9291eac746840bc0ea28d0af32a63e23bea96573a1193b28",
+    "size_bytes": 6294,
+    "install_cmd": "curl -fsSL https://zk0.bot/assets/plugins/zk0-operator-plugin-v0.1.0.tar.gz | tar -xz",
+    "repo_path": "https://github.com/zk0bot/zk0/tree/main/plugins/zk0-operator"
+  },
+  "files": [
+    "zk0-operator/.claude-plugin/plugin.json",
+    "zk0-operator/README.md",
+    "zk0-operator/connectors/github-connector.md",
+    "zk0-operator/connectors/huggingface-and-site.md",
+    "zk0-operator/plugin.json",
+    "zk0-operator/skills/zk0-node-operator/SKILL.md",
+    "zk0-operator/skills/zk0-onboarding/SKILL.md",
+    "zk0-operator/skills/zk0-verifier/SKILL.md"
+  ]
+}

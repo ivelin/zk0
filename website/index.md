@@ -1,169 +1,424 @@
 ---
-layout: custom
-title: zk0 - Decentralized Robotics AI
-description: Robot arms in homes and small labs feed one learning factory. Demonstrations get recorded at the desk. Scenes get rebuilt in simulation. Then training. Then testing. And only what the arms learn travels.
+layout: home
+title: "zk0 — Many arms. One brain."
+description: "Open-source, community-trained robotics AI. Robot arms in homes and small labs train one shared model together. Your camera video stays on your computer; only small model updates are shared."
+og_image: /assets/images/network-six-horizons-one-evening-star.webp
 permalink: /
 ---
 
-<style>
-.z32 { background: var(--z32-bg); --z32-bg: #faf8f4; --z32-text: #1c1a17; --z32-muted: #6b665e; --z32-border: #e3ded4; --z32-accent: #b35c1e; --z32-card: #ffffff; max-width: 680px; margin: 0 auto; color: var(--z32-text); line-height: 1.65; font-size: 1.05rem; }
-@media (prefers-color-scheme: dark) { .z32 { --z32-bg: #0a0a0a; --z32-text: #f5f2ec; --z32-muted: #a49d92; --z32-border: #2c2c2c; --z32-accent: #e09543; --z32-card: #141414; } }
-.z32 h1 { font-size: 2.6rem; line-height: 1.15; letter-spacing: -0.02em; margin: 2.5rem 0 1rem; color: var(--z32-text); }
-.z32 h2 { font-size: 1.25rem; margin: 2.75rem 0 0.75rem; color: var(--z32-text); }
-.z32 p { margin: 0.75rem 0; }
-.z32 a { color: var(--z32-accent); }
-.z32 .z32-sub { font-size: 1.2rem; color: var(--z32-muted); margin-bottom: 2rem; }
-.z32 figure { margin: 1.5rem 0; }
-.z32 figure img { width: 100%; height: auto; border: 1px solid var(--z32-border); border-radius: 10px; }
-.z32 figcaption { font-size: 0.92rem; color: var(--z32-muted); margin-top: 0.5rem; }
-.z32-strip { border-top: 1px solid var(--z32-border); border-bottom: 1px solid var(--z32-border); padding: 1.25rem 0 0.5rem; margin-top: 2.5rem; }
-.z32-strip h2 { margin-top: 0; font-size: 1.05rem; letter-spacing: 0.01em; }
-.z32-strip ul { list-style: none; padding: 0; margin: 0; }
-.z32-strip li { margin: 0.55rem 0; }
-.z32-proof { font-size: 1.15rem; margin-top: 2rem; }
-.z32-lines p { font-size: 1.12rem; margin: 0.4rem 0; }
-.z32-doors { margin-top: 2.5rem; }
-.z32-btn { display: inline-block; background: var(--z32-accent); color: #fff; border: none; border-radius: 8px; padding: 0.7rem 1.4rem; font-size: 1rem; cursor: pointer; }
-@media (prefers-color-scheme: dark) { .z32-btn { color: #0a0a0a; } }
-.z32-form { border: 1px solid var(--z32-border); border-radius: 10px; padding: 1.25rem; margin-top: 1rem; background: var(--z32-card); }
-.z32-form label { display: block; margin: 0.75rem 0 0.25rem; font-weight: 600; }
-.z32-form input[type="text"], .z32-form input[type="email"] { width: 100%; padding: 0.55rem; border: 1px solid var(--z32-border); border-radius: 6px; background: var(--z32-bg); color: var(--z32-text); box-sizing: border-box; }
-.z32-form .z32-door-choice { margin: 0.35rem 0; font-weight: 400; }
-.z32-form .z32-door-choice input { margin-right: 0.5rem; }
-.z32-note { font-size: 0.9rem; color: var(--z32-muted); }
-.z32-fl-door { margin-top: 1.75rem; }
-.z32-links { list-style: none; padding: 0; }
-.z32-links li { margin: 0.45rem 0; }
-.z32-crew .z32-role { margin: 1.1rem 0; }
-.z32-crew .z32-role strong { display: block; }
-.z32-mission { border: 1px solid var(--z32-border); border-radius: 10px; padding: 1rem 1.25rem; background: var(--z32-card); }
-</style>
-
-<div class="z32">
-
-<header>
-<h1>Many arms. One brain.</h1>
-<p class="z32-sub">Robot arms in homes and small labs feed one learning factory. Demonstrations get recorded at the desk. Scenes get rebuilt in simulation. Then training. Then testing. And only what the arms learn travels.</p>
-<figure>
-<img src="/assets/images/3t-plus-trainer-stack.webp" alt="Diagram of the 3T + Trainer stack: the Trainer sends trained weights to the Driver and harness updates to the Planner and the Navigator; the Planner passes subgoals to the Navigator, the safety controller, which sends pace notes to the Driver — the only role that touches the robot arm.">
-<figcaption>3T + Trainer. The Planner works out the plan. The Navigator puts the steps in order and keeps the arm safe while they run. Only the Driver touches the arm. The Trainer reprograms all three.</figcaption>
-</figure>
+<header class="z-nav">
+  <div class="z-wrap z-nav-inner">
+    <a class="z-brand" href="/" aria-label="zk0 home">
+      <img class="z-brand-mark" src="/assets/images/zk0-mark.svg" alt="" width="34" height="34">
+      <span class="z-brand-word">zk0<span class="z-tld">.bot</span></span>
+    </a>
+    <nav class="z-nav-links" aria-label="Primary">
+      <a href="#network">How it works</a>
+      <a href="/evidence/">Public Results</a>
+      <a href="/field-notes/">Field notes</a>
+      <a href="/crew/">Crew</a>
+      <a href="/agents/">For Agents</a>
+      <a href="https://github.com/zk0bot/zk0">GitHub</a>
+    </nav>
+    <div class="z-nav-actions">
+      <button class="z-theme-btn" id="z-theme-toggle" type="button" aria-label="Toggle light or dark mode" title="Toggle light or dark mode">&#9680;</button>
+      <a class="z-btn z-btn-primary z-btn-sm" href="#ways-in">Join</a>
+      <button class="z-menu-btn" id="z-menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="z-mobile-nav">&#8801;</button>
+    </div>
+  </div>
+  <nav class="z-mobile-nav" id="z-mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="#network">How it works</a>
+    <a href="/evidence/">Public Results</a>
+    <a href="/field-notes/">Field notes</a>
+    <a href="/crew/">Crew</a>
+    <a href="/agents/">For Agents</a>
+    <a href="https://github.com/zk0bot/zk0">GitHub</a>
+  </nav>
 </header>
 
-<section class="z32-strip" aria-label="Where zk0 has already shown up">
-<h2>Where zk0 has already shown up — Austin Robotics · Hugging Face · Flower · LeRobot</h2>
-<ul>
-<li><a href="https://www.meetup.com/austin-robotics/events/310607798/">Austin Robotics, Jan 28, 2026 — 'Decentralized Robotics AI' talk at HICAM</a></li>
-<li><a href="https://physical.f50.ai/recap-atx-2026">F50 Physical AI Summit, Austin — 'Many Arms, One Brain' in the official recap</a></li>
-<li><a href="https://huggingface.co/zk0bot">Hugging Face — 18 models · 27 datasets · 3 collections (counted Dec 13, 2026)</a></li>
-<li><a href="https://flower.ai/docs/examples/quickstart-lerobot.html">Flower's official LeRobot quickstart example is tagged 'zk0'</a></li>
-<li><a href="https://huggingface.co/ivelin/zk0-smolvla-fl">The FL-era SmolVLA checkpoint, live on Hugging Face</a></li>
-</ul>
-</section>
+<main>
+  <section class="z-hero">
+    <div class="z-wrap z-hero-grid">
+      <div class="z-hero-copy">
+        <div class="z-eyebrow">
+          <span class="z-eyebrow-dot" aria-hidden="true"></span>
+          Open-source, community-trained robotics
+        </div>
+        <h1>Many arms.<br>One brain.</h1>
+        <p class="z-hero-lead">Robot arms in homes and small labs train one shared AI model together. Your camera video stays on your computer. Only small model updates are shared.</p>
+        <div class="z-hero-cta">
+          <a class="z-btn z-btn-primary" href="#ways-in" id="z-hero-join">Join the network</a>
+          <a class="z-hero-sublink" href="#evidence">See our test results &rarr;</a>
+        </div>
+      </div>
+      <div class="z-hero-media">
+        <div class="z-operator-card">
+          <a class="z-operator-avatar-link" href="https://zfn2yu-xb.myshopify.com/products/zk0-bot-operator-die-cut-sticker" target="_blank" rel="noopener noreferrer" title="Get the zk0 Operator sticker" aria-label="Get the zk0 Operator die-cut sticker">
+            <span class="z-operator-stage">
+              <img src="/assets/images/zk0-operator-avatar.png" alt="The zk0 Operator — the orange robot-arm emblem of zk0" width="256" height="256" fetchpriority="high">
+            </span>
+          </a>
+          <div class="z-operator-actions" role="group" aria-label="zk0 Operator actions">
+            <a class="z-btn z-btn-primary z-operator-primary" href="/agents/#plugin">Onboard your agent &rarr;</a>
+            <div class="z-operator-secondary-row">
+              <a class="z-btn z-btn-ghost z-btn-sm" href="https://x.ai/bot/xwRQnjmVx_thyMMxIyVUr" target="_blank" rel="noopener noreferrer">Add the Grok bot &#8599;</a>
+              <a class="z-btn z-btn-ghost z-btn-sm" href="https://zfn2yu-xb.myshopify.com/products/zk0-bot-operator-die-cut-sticker" target="_blank" rel="noopener noreferrer">Get the sticker &#8599;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="z-wrap">
+      <div class="z-open-proof" aria-label="Open-source repositories">
+        <div class="z-open-head">
+          <span class="z-open-kicker">Open code &amp; data</span>
+          <span class="z-open-sub">All of our code, contributor rules, robot models, and training data are public.</span>
+        </div>
+        <div class="z-open-grid">
+          <a class="z-repo-card" href="https://github.com/zk0bot/zk0" target="_blank" rel="noopener noreferrer">
+            <div class="z-repo-top">
+              <span class="z-repo-title">
+                <svg class="z-repo-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                GitHub &middot; zk0bot/zk0 <span class="z-repo-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+              <span class="z-repo-badge">Open source (Apache-2.0)</span>
+            </div>
+            <p class="z-repo-desc">Our robot-training code, team playbook, and public results log.</p>
+          </a>
+          <a class="z-repo-card" href="https://huggingface.co/zk0bot" target="_blank" rel="noopener noreferrer">
+            <div class="z-repo-top">
+              <span class="z-repo-title">
+                <svg class="z-repo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.2c1 1.4 2.2 2 3.5 2s2.5-.6 3.5-2"/></svg>
+                Hugging Face &middot; zk0bot <span class="z-repo-arrow" aria-hidden="true">&#8599;</span>
+              </span>
+              <span class="z-repo-badge">18 models &middot; 27 datasets &middot; 3 collections</span>
+            </div>
+            <p class="z-repo-desc">Download experimental SmolVLA robot models, quality-checked task recordings, and 3D simulation object packs free to reuse with credit under CC BY 4.0 on Hugging Face, an open library for AI files. SmolVLA turns camera views and plain instructions into arm movement.</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="z-strip" aria-label="Talks and releases">
+    <div class="z-wrap z-strip-inner">
+      <span class="z-strip-label">Talks &amp; releases</span>
+      <a href="https://www.meetup.com/austin-robotics/events/310607798/">Austin Robotics Meetup at HICAM</a>
+      <span class="z-strip-sep" aria-hidden="true">/</span>
+      <a href="https://physical.f50.ai/recap-atx-2026">F50 Physical AI Summit</a>
+      <span class="z-strip-sep" aria-hidden="true">/</span>
+      <a href="https://flower.ai/docs/examples/quickstart-lerobot.html">Flower &amp; LeRobot starter tutorial</a>
+      <span class="z-strip-sep" aria-hidden="true">/</span>
+      <a href="https://huggingface.co/zk0bot">Models &amp; datasets on Hugging Face</a>
+    </div>
+  </section>
+  <section class="z-section" id="community">
+    <div class="z-wrap">
+      <p class="z-kicker">What people said</p>
+      <h2 class="z-h2">Reactions from our Austin talk and the open-robotics community.</h2>
+      <p class="z-section-lead">These posts followed our Austin Robotics talk at the HICAM robotics hub and our demo built with Flower and LeRobot, two open tools for shared robot training without sharing raw video.</p>
+      <article class="z-talk-feature">
+        <div class="z-talk-photo">
+          <img src="/assets/images/austin-robotics-hicam-talk-wm.jpg" alt="Packed room of over 200 builders at the Austin Robotics meetup at HICAM watching the Decentralized Robotics AI / LeRobot presentation." width="1574" height="1180">
+        </div>
+        <div class="z-talk-body">
+          <div>
+            <div class="z-talk-tag">Austin Robotics Meetup &middot; HICAM</div>
+            <div class="z-quote-text">
+              <p>Austin Robotics meetup is on fire. Over 200 attendees last night at the awesome <a href="http://hicam.io">hicam.io</a> space across the street from <span class="z-quote-mention">@Tesla</span> Giga Texas. Builders, students, founders, investors. Hi voltage vibes.</p>
+              <p><a href="https://austinrobotics.io/">austinrobotics.io</a></p>
+              <p>kudos to <span class="z-quote-mention">@flooorin</span> and supporters for making it happen.</p>
+            </div>
+          </div>
+          <div class="z-quote-foot">
+            <div class="z-quote-author">
+              <strong>ivelin.eth &#128737;&#65039;&#129302;</strong>
+              <span>@ivelini &middot; January 29, 2026</span>
+            </div>
+            <a class="z-quote-link" href="https://x.com/ivelini/status/2016885550741852291" target="_blank" rel="noopener noreferrer">View post on X &#8599;</a>
+          </div>
+        </div>
+      </article>
+      <div class="z-quotes-grid">
+        <blockquote class="z-quote-card">
+          <div class="z-quote-text">
+            <p>It's time for a complete open-source stack for autonomy/robotics plus distributed learning. The first step is here: <span class="z-quote-mention">@LeRobotHF</span> + <span class="z-quote-mention">@flwrlabs</span> LFG &#128640; <span class="z-quote-mention">@comma_ai</span> <span class="z-quote-mention">@wayve_ai</span> <span class="z-quote-mention">@Figure_robot</span> <span class="z-quote-mention">@Tesla</span></p>
+          </div>
+          <footer class="z-quote-foot">
+            <div class="z-quote-author">
+              <strong>nic lane</strong>
+              <span>@niclane7 &middot; January 15, 2025</span>
+            </div>
+            <a class="z-quote-link" href="https://x.com/niclane7/status/1879597539676266726" target="_blank" rel="noopener noreferrer">Original post &#8599;</a>
+          </footer>
+        </blockquote>
+        <blockquote class="z-quote-card">
+          <div class="z-quote-text">
+            <p>We are not so far from a future where robots will be constantly learning by interacting with humans and their environments.</p>
+            <p>Frameworks like <span class="z-quote-mention">@flwrlabs</span> will enable these robots to learn much faster by continuously sharing their learnings.</p>
+            <p>We really live in a sci-fi movie &#128517;</p>
+          </div>
+          <footer class="z-quote-foot">
+            <div class="z-quote-author">
+              <strong>Remi Cadene</strong>
+              <span>@RemiCadene &middot; January 15, 2025</span>
+            </div>
+            <a class="z-quote-link" href="https://x.com/RemiCadene/status/1879592068865282227" target="_blank" rel="noopener noreferrer">Original post &#8599;</a>
+          </footer>
+        </blockquote>
+        <blockquote class="z-quote-card">
+          <div class="z-quote-text">
+            <p>Open-source robots just got a boost. Frameworks like Flower FL enable faster learning, efficient scaling, and continuous knowledge sharing using real-world data.</p>
+          </div>
+          <footer class="z-quote-foot">
+            <div class="z-quote-author">
+              <strong>&#120464;&#120106;&#120830;&#120481;&#120481;&#120830;</strong>
+              <span>@gm8xx8 &middot; January 15, 2025</span>
+            </div>
+            <a class="z-quote-link" href="https://x.com/gm8xx8/status/1879633368427761785" target="_blank" rel="noopener noreferrer">Original post &#8599;</a>
+          </footer>
+        </blockquote>
+        <blockquote class="z-quote-card">
+          <div class="z-quote-text">
+            <p>Federated Learning Meets Robotics: &#129302; LeRobot + &#127804; Flower</p>
+            <p>This demo demonstrates how robots in remote environments can collaboratively train an AI model using their local data, which is then aggregated into a shared model.</p>
+            <p>In this quickstart, you will train a Diffusion policy&hellip;</p>
+          </div>
+          <footer class="z-quote-foot">
+            <div class="z-quote-author">
+              <strong>Flower</strong>
+              <span>@flwrlabs &middot; January 15, 2025</span>
+            </div>
+            <a class="z-quote-link" href="https://x.com/flwrlabs/status/1879571258532036739" target="_blank" rel="noopener noreferrer">Original post &#8599;</a>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+  <section class="z-section z-section-alt" id="network">
+    <div class="z-wrap">
+      <p class="z-kicker">The Network</p>
+      <h2 class="z-h2">Many home setups, one shared model.</h2>
+      <p class="z-section-lead">No single person or small lab can record enough robot demonstrations alone. Each participant trains locally on a desktop arm like the open-source SO-101 and keeps camera video on their own computer. Only the small numeric adjustments the AI learned get combined into the shared model.</p>
+      <figure class="z-network-frame">
+        <img src="/assets/images/network-six-horizons-one-evening-star.webp" alt="Six Horizons, One Evening Star: six small workshops across a city loft, mountain cabin, cottage kitchen, greenhouse, desert studio, and lakeside boathouse, each sending learned updates to one shared model." width="1344" height="756">
+        <figcaption class="z-hero-caption">
+          <span>Homes and small workshops combine what their robot arms learn while keeping camera video on each local computer.</span>
+        </figcaption>
+      </figure>
+      <div class="z-pillars-grid">
+        <div class="z-role-card">
+          <div class="z-role-tag">Local privacy</div>
+          <h3>Video stays on your computer</h3>
+          <p>Your camera feeds and private training recordings never leave your machine.</p>
+        </div>
+        <div class="z-role-card">
+          <div class="z-role-tag">Shared training</div>
+          <h3>Only model updates leave</h3>
+          <p>Each computer sends small numeric training updates instead of video to improve the shared SmolVLA robot model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="z-section" id="how-it-works">
+    <div class="z-wrap">
+      <p class="z-kicker">Architecture</p>
+      <h2 class="z-h2">3T + Trainer: four separate software jobs keep a robot arm safe.</h2>
+      <p class="z-section-lead">3T stands for three live control tiers running the arm: Planner, Navigator, and Driver. A separate Trainer improves all three, keeping task planning, safety checks, and real-time motor commands cleanly separated.</p>
+      <div class="z-arch-frame">
+        <img src="/assets/images/3t-plus-trainer-stack.webp" alt="Diagram of the 3T + Trainer stack: Trainer improves the Driver, Planner, and Navigator; Planner breaks goals into steps for Navigator (safety controller), which passes cues to Driver, the only layer connected to the robot arm motors." width="1344" height="756">
+      </div>
+      <div class="z-roles-grid">
+        <div class="z-role-card">
+          <div class="z-role-tag">01 · Planner</div>
+          <h3>Breaks a goal into steps</h3>
+          <p>Turns a plain goal into simple, step-by-step actions the robot arm can carry out.</p>
+        </div>
+        <div class="z-role-card">
+          <div class="z-role-tag">02 · Navigator</div>
+          <h3>Checks safety at every step</h3>
+          <p>Tracks each step in order, confirms when it is finished, and stops the arm if anything looks unsafe.</p>
+        </div>
+        <div class="z-role-card">
+          <div class="z-role-tag">03 · Driver</div>
+          <h3>Moves the robot arm</h3>
+          <p>The only software layer connected to the arm's motors, turning the Navigator's cues into smooth real-time movement.</p>
+        </div>
+        <div class="z-role-card">
+          <div class="z-role-tag">04 · Trainer</div>
+          <h3>Improves all three tiers</h3>
+          <p>Trains better motion skills for the Driver and updates the rules used by the Planner and Navigator.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="z-section z-section-alt" id="factory">
+    <div class="z-wrap">
+      <p class="z-kicker">How Training Works</p>
+      <h2 class="z-h2">Six steps from a recorded task to a verified result.</h2>
+      <p class="z-section-lead">Public benchmark recordings go through 3D physics simulation, shared training, testing, and independent review before we publish a result. Private home training video always stays local.</p>
+      <div class="z-factory-grid">
+        <div class="z-factory-art">
+          <img src="/assets/images/factory-blueprint-six-biome-adventure-tower.webp" alt="Cutaway illustration of the six-step zk0 training tower: 1 Recording Tasks, 2 3D Simulation Rebuild, 3 Shared Training, 4 Blind Evaluation, 5 Real-Arm Runs, and 6 Quality Control." width="1344" height="756">
+        </div>
+        <ol class="z-floors">
+          <li class="z-floor-item">
+            <span class="z-floor-num">01</span>
+            <div><strong>Recording Tasks</strong><span>Participants record real robot tasks at home for private local training, or share public benchmark recordings that get checked and logged.</span></div>
+          </li>
+          <li class="z-floor-item">
+            <span class="z-floor-num">02</span>
+            <div><strong>3D Simulation Rebuild</strong><span>We rebuild shared benchmark tabletop scenes inside a 3D physics simulator and check every frame against the real video.</span></div>
+          </li>
+          <li class="z-floor-item">
+            <span class="z-floor-num">03</span>
+            <div><strong>Shared Training</strong><span>Only recordings that pass quality checks are used to train the shared SmolVLA model.</span></div>
+          </li>
+          <li class="z-floor-item">
+            <span class="z-floor-num">04</span>
+            <div><strong>Blind Evaluation</strong><span>The trained model runs tests in simulation on scenes it has not seen before. AI models from two different makers grade the videos blindly without knowing which version produced each run.</span></div>
+          </li>
+          <li class="z-floor-item">
+            <span class="z-floor-num">05</span>
+            <div><strong>Real-Arm Runs</strong><span>The Planner, Navigator, and Driver run together on a physical robot arm to complete full tasks from start to finish.</span></div>
+          </li>
+          <li class="z-floor-item">
+            <span class="z-floor-num">06</span>
+            <div><strong>Quality Control</strong><span>Nobody approves their own work. Independent human or AI reviewers check the raw logs and test videos from scratch before a result is marked verified.</span></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="z-section" id="evidence">
+    <div class="z-wrap">
+      <p class="z-kicker">Public Results</p>
+      <h2 class="z-h2">The software works. Now we train the model together.</h2>
+      <p class="z-section-lead">The contributor software is tested, our early models and datasets are live to download, and every benchmark is logged publicly on GitHub.</p>
+      <div class="z-stats-grid">
+        <div class="z-stat-card">
+          <div>
+            <div class="z-stat-num"><span class="z-accent">15</span></div>
+            <div class="z-stat-label">Signed receipts from one full software test</div>
+            <p class="z-stat-desc">Our contributor software completed one end-to-end test run: install, arm calibration, local training, and update sharing. It logged 15 signed step receipts showing the full flow works before outside volunteers plug in their arms.</p>
+          </div>
+        </div>
+        <div class="z-stat-card">
+          <div>
+            <div class="z-stat-num"><span class="z-cyan">18</span> &middot; 27</div>
+            <div class="z-stat-label">Public models and datasets on Hugging Face</div>
+            <p class="z-stat-desc">As of Dec 14, 2026, 18 experimental robot models, 27 task-recording datasets, and 3 packs of 3D simulation objects are live under <a href="https://huggingface.co/zk0bot">zk0bot</a> on Hugging Face, ready to inspect and build on.</p>
+          </div>
+        </div>
+        <div class="z-stat-card">
+          <div>
+            <div class="z-stat-num">0 <span class="z-accent">/ 20</span></div>
+            <div class="z-stat-label">Baseline score to beat in simulation</div>
+            <p class="z-stat-desc">Our first shared model solved 0 of 20 tabletop robot-arm tasks in a 3D physics simulator. One lab desk is not enough variety. Bring a desktop arm or check test videos to help get the first tasks passing.</p>
+          </div>
+        </div>
+      </div>
+      <div class="z-deep-links">
+        <a class="z-chip-link" href="/evidence/">Public results &amp; downloads &rarr;</a>
+        <a class="z-chip-link" href="/field-notes/">Engineering notes &rarr;</a>
+        <a class="z-chip-link" href="/crew/">Who builds and checks this &rarr;</a>
+        <a class="z-chip-link" href="https://github.com/zk0bot/zk0/blob/main/RESULTS.md">Full results log on GitHub &rarr;</a>
+      </div>
+    </div>
+  </section>
+  <section class="z-section z-section-alt" id="ways-in">
+    <div class="z-wrap">
+      <p class="z-kicker">Ways In</p>
+      <h2 class="z-h2">Help train the shared model.</h2>
+      <p class="z-section-lead">Our contributor terms are published for all to see.</p>
+      <div class="z-doors-grid">
+        <div class="z-door-card">
+          <h3>Run a training node</h3>
+          <p>Connect a desktop robot arm like the SO-101 to your computer (a &ldquo;node&rdquo;) and train locally on your own tasks. Your video stays on your computer, and your work is credited in the public log.</p>
+          <button class="z-door-action" type="button" data-door="Run a training node">Put your name down to run a node &rarr;</button>
+        </div>
+        <div class="z-door-card">
+          <h3>Check the work</h3>
+          <p>No robot arm needed. Review test videos, inspect simulation runs, and verify our public claims against the raw files.</p>
+          <button class="z-door-action" type="button" data-door="Check the work">Help check the work &rarr;</button>
+        </div>
+        <div class="z-door-card">
+          <h3>Invent a task</h3>
+          <p>No robot arm needed. Suggest real household or workshop tasks the shared model still cannot do, so contributors can train on them next.</p>
+          <button class="z-door-action" type="button" data-door="Invent a task">Share a task idea &rarr;</button>
+        </div>
+      </div>
+      <div class="z-register-panel">
+        <div class="z-register-head">
+          <div>
+            <h3>Put your name down</h3>
+            <p>Tell us your name or public GitHub handle and how you want to help. Submitting opens a public sign-up post on GitHub so anyone can see who is participating.</p>
+          </div>
+          <button class="z-btn z-btn-primary" id="z-reg-toggle" type="button" aria-expanded="false">Tell us how you want to help</button>
+        </div>
+        <form class="z-form" id="z-reg-form" hidden>
+          <div class="z-field">
+            <label for="z-name">Name or GitHub handle</label>
+            <input type="text" id="z-name" name="name" autocomplete="name" required>
+          </div>
+          <div class="z-field">
+            <label for="z-email">Contact (optional: leave blank if you prefer not to post an email publicly)</label>
+            <input type="text" id="z-email" name="email" autocomplete="email">
+          </div>
+          <div class="z-field">
+            <label>How you want to help</label>
+            <div class="z-radio-row">
+              <label class="z-radio-pill"><input type="radio" name="z-door" value="Run a training node" checked> Run a training node</label>
+              <label class="z-radio-pill"><input type="radio" name="z-door" value="Check the work"> Check the work</label>
+              <label class="z-radio-pill"><input type="radio" name="z-door" value="Invent a task"> Invent a task</label>
+            </div>
+          </div>
+          <div>
+            <button class="z-btn z-btn-primary" type="submit">Open pre-filled GitHub post</button>
+          </div>
+          <p class="z-note">Clicking the button opens a pre-filled public GitHub issue on <code>zk0bot/zk0</code>. Nothing is sent until you submit it there. Prefer to keep your email private or do not use GitHub? Write directly to <a href="mailto:operators@zk0.bot?subject=Join%20zk0">operators@zk0.bot</a>.</p>
+        </form>
+      </div>
+      <div class="z-extras-grid">
+        <a class="z-extra-card" href="/agents/">
+          <img class="z-extra-avatar" src="/assets/images/zk0-operator-avatar.png" alt="The zk0 Operator robot arm icon" width="56" height="56">
+          <div>
+            <strong>Using an AI coding assistant? Connect it to zk0 &rarr;</strong>
+            <span>Let your AI assistant help write code, build 3D test scenes, or verify results. Get the public plugin and contributor rules on our Agents page.</span>
+          </div>
+        </a>
+        <a class="z-extra-card" href="/archive/fl-era/">
+          <img class="z-extra-avatar" src="/assets/images/zk0-mark.svg" alt="" width="56" height="56">
+          <div>
+            <strong>Archive: our early shared-training demo (v0.8.1) &rarr;</strong>
+            <span>Our 2025&ndash;2026 shared-training prototype from the Austin Robotics demos, kept online as originally released.</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
 
-<p class="z32-proof"><strong>15 signed records.</strong> <a href="#evidence">Every claim here can be checked against them.</a></p>
-
-<div class="z32-lines">
-<p>No desk collects enough demonstrations on its own. Pooled across many desks, they add up.</p>
-<p>What comes back is one shared model that keeps getting more useful across more tasks, for you and everyone else. And the signed records show the credit for what your desk contributed.</p>
-</div>
-
-<figure>
-<img src="/assets/images/network-six-horizons-one-evening-star.webp" alt="Illustration, 'Six Horizons, One Evening Star': six small workshops in six different settings — a city loft, a mountain cabin, a kitchen cottage, a greenhouse, a desert studio, and a lakeside boathouse. In each one, a small robot is at work. From every workshop a stream of light rises to one glowing star that all six share.">
-<figcaption>This picture is the idea zk0 started with: an arm in a home or a small lab, learning at its own desk from its own demonstrations. What leaves the desk is what the arm learned, sent as an update to one shared model. All the desks build that model together, and any of them can use it.</figcaption>
-</figure>
-
-<section class="z32-doors">
-<h2>Ways in</h2>
-<p><button class="z32-btn" id="z32-reg-btn" type="button">Register interest</button></p>
-<p>Run a node · Check the work · Invent a task</p>
-<form class="z32-form" id="z32-reg-form" hidden>
-<p class="z32-note">One short form — name, email, and the door you’d walk through.</p>
-<label for="z32-name">Name</label>
-<input type="text" id="z32-name" name="name" autocomplete="name" required>
-<label for="z32-email">Email</label>
-<input type="email" id="z32-email" name="email" autocomplete="email" required>
-<label>Door</label>
-<label class="z32-door-choice"><input type="radio" name="z32-door" value="Run a node" checked>Run a node</label>
-<label class="z32-door-choice"><input type="radio" name="z32-door" value="Check the work">Check the work</label>
-<label class="z32-door-choice"><input type="radio" name="z32-door" value="Invent a task">Invent a task</label>
-<p><button class="z32-btn" type="submit">Continue to GitHub to file it</button></p>
-<p class="z32-note">The interest list lives as issues in the public zk0 repo. When you submit, a short GitHub issue opens with your answers already filled in — that issue is your record on the list. People on the list are invited first when enrollment opens. No GitHub account? Email the same three answers to the address on the GitHub repo page instead.</p>
-</form>
-<div class="z32-fl-door">
-<p><a href="/archive/fl-era/"><strong>The first network — the FL era (v0.8.1)</strong></a></p>
-<p>The last stable release of the first network — SmolVLA federated-learning nodes and checkpoints, from the Austin Robotics meetup era. Still there, exactly as it was. You can run it and check it.</p>
-</div>
-</section>
-
-<figure>
-<img src="/assets/images/factory-blueprint-six-biome-adventure-tower.webp" alt="Illustration of the zk0 learning factory as a six-floor tower, stacked bottom to top: the data sourcing dock, the real-to-sim forge, the training gym, the evaluation arena, the inference bridge, and the QC Hall of Seals glasshouse on top.">
-<figcaption>The learning factory, six floors. Demonstrations come in at the data sourcing dock. The forge rebuilds real scenes in simulation. Models train in the gym. The evaluation arena tests them. The inference bridge puts them to work. On top, under glass: quality control — the QC Hall of Seals.</figcaption>
-</figure>
-
-<section id="evidence">
-<h2>Evidence</h2>
-<p>The node package is built and certified, and a full-loop dry run of it produced 15 signed records. Each record is signed, and the claim behind it can be checked.</p>
-<p>And the hard number, stated plainly: the current shared beginner model was tested in simulation on 20 trials and succeeded at none of them — 0 for 20 in simulation. Those trial records sit with the rest of the signed records, so that claim is checkable too.</p>
-<p>The next step is the real one: a shared model trained across real desks and checked on a real arm. That work isn't finished. The first node operators are the ones who will do it. If you run a node, your demonstrations go into that training, and the signed records will show what your desk contributed.</p>
-<ul class="z32-links">
-<li><a href="https://huggingface.co/ivelin/zk0-smolvla-fl">The FL-era checkpoint — Hugging Face</a></li>
-<li><a href="https://huggingface.co/datasets/zk0bot/sim-scene-solutions">The sim solution library — Hugging Face</a></li>
-<li><a href="https://huggingface.co/datasets?author=zk0bot">The preserved LeRobot community datasets — Hugging Face</a></li>
-<li><a href="https://zk0.bot/docs/zk0-white-paper-Dec-2025.pdf">The white paper (PDF)</a></li>
-<li><a href="https://AustinRobotics.io/event?id=310607798">The Austin Robotics event page</a></li>
-<li><a href="https://hicam.io/event/austin-robotics-and-ai-january">The HICAM listing for the talk</a></li>
-<li><a href="https://www.pirin.ai/insights/decentralized-robotics-ai-zk0">The founder’s write-up of the meetup talk — Pirin.ai</a></li>
-</ul>
-</section>
-
-<section id="field-notes">
-<h2>Field notes</h2>
-<p>The working log beside the records. It says what was tried and what it showed, and when something changed, it says why. The benchmark census is in there: 400 training episodes, judged one by one, so the training pool is made of episodes that actually complete their task. Every note traces back to the run it describes.</p>
-</section>
-
-<section id="roadmap">
-<h2>Roadmap</h2>
-<p>The order from here. Contributor terms publish first, and enrollment opens — the interest list gets invited before anyone else. Then the first nodes train the shared model across real desks. It gets checked on a real arm, and the signed records show what each desk contributed.</p>
-</section>
-
-<section class="z32-crew">
-<h2>The crew</h2>
-<p>First the roles. Then the names. A seat can be held by any human or bot who qualifies.</p>
-<div class="z32-mission">
-<strong>The mission every seat serves:</strong> one shared model, trained by many desks.
-</div>
-<div class="z32-role"><strong>Founder</strong> Sets the bets and makes the final call. Owns the consequences. <em>Today: Ivelin Ivanov.</em></div>
-<div class="z32-role"><strong>Builders</strong> Design, code and write. Run the experiments. <em>Today: Muse · Grok Bot fleet · Cursor · Claude Code · Codex.</em></div>
-<div class="z32-role"><strong>Verifiers</strong> Check in a separate context. The builder never grades their own work. <em>Today: Independent agents, per task.</em></div>
-<div class="z32-role"><strong>Auditors</strong> Rule on whether a verified claim's seal still holds. No stake in the claim. <em>Today: The Verification Desk.</em></div>
-<div class="z32-role"><strong>Judges &amp; panels</strong> Frontier models judging episodes; reader panels testing everything public. <em>Today: Claude-family judge (400 episodes) · Grok invited as blind second judge · humanised reader panels.</em></div>
-<div class="z32-role"><strong>Operators &amp; contributors</strong> Run nodes. Check the work. Invent tasks. <em>Today: The founder's desk today — the next desks are the visitors'.</em></div>
-<p>Seats are earned one way, by humans and bots alike: the work has to survive independent checking. Accountability stays with the founder.</p>
-<p class="z32-note">Built by Ivelin Ivanov with Muse, the Grok Bot fleet, and frontier models.</p>
-</section>
-
-</div>
-
-<script>
-(function () {
-  var btn = document.getElementById('z32-reg-btn');
-  var form = document.getElementById('z32-reg-form');
-  if (!btn || !form) return;
-  btn.addEventListener('click', function () {
-    form.hidden = !form.hidden;
-    if (!form.hidden) { var n = document.getElementById('z32-name'); if (n) n.focus(); }
-  });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = document.getElementById('z32-name').value.trim();
-    var email = document.getElementById('z32-email').value.trim();
-    var doorEl = form.querySelector('input[name="z32-door"]:checked');
-    var door = doorEl ? doorEl.value : 'Run a node';
-    var title = 'Register interest — ' + door;
-    var body = 'Name: ' + name + '\nEmail: ' + email + '\nDoor: ' + door + '\n\nFiled from the zk0.bot register-interest form.';
-    var url = 'https://github.com/zk0bot/zk0/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
-    window.open(url, '_blank', 'noopener');
-  });
-})();
-</script>
+<footer class="z-footer">
+  <div class="z-wrap">
+    <div class="z-footer-top">
+      <a class="z-brand" href="/">
+        <img class="z-brand-mark" src="/assets/images/zk0-mark.svg" alt="" width="28" height="28">
+        <span class="z-brand-word">zk0<span class="z-tld">.bot</span></span>
+      </a>
+      <ul class="z-footer-links">
+        <li><a href="/evidence/">Public Results</a></li>
+        <li><a href="/field-notes/">Field notes</a></li>
+        <li><a href="/crew/">Crew</a></li>
+        <li><a href="/docs/INSTALLATION.html">Installation</a></li>
+        <li><a href="/docs/ARCHITECTURE.html">Architecture</a></li>
+        <li><a href="/docs/DESIGN-PARTNERS.html">Design Partners</a></li>
+        <li><a href="/agents/">For Agents</a></li>
+        <li><a href="https://github.com/zk0bot/zk0">GitHub</a></li>
+      </ul>
+    </div>
+    <div class="z-footer-bottom">
+      <p>&copy; 2026 CocoonHive LLC (zk0). Built with Flower, LeRobot, and SmolVLA.</p>
+      <p><a href="https://discord.gg/dhMnEne7RP">Discord</a> &middot; <a href="/LICENSE">License</a> &middot; <a href="/CONTRIBUTING.html">Contribute</a></p>
+    </div>
+  </div>
+</footer>

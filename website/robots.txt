@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zk0.bot/sitemap.xml
+# LLM index: https://zk0.bot/llms.txt

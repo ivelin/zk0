@@ -1,0 +1,189 @@
+<!-- Dedicated full-bleed homepage layout (keeps custom.html untouched for all doc/article pages) -->
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title | default: site.title }}</title>
+    <meta name="description" content="{{ page.description | default: site.description }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ '/sitemap.xml' | relative_url }}">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ '/llms.txt' | relative_url }}">
+    <meta property="og:site_name" content="zk0">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.title | default: site.title }}">
+    <meta property="og:description" content="{{ page.description | default: site.description }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+    <meta property="og:image" content="{{ page.og_image | default: '/assets/images/network-six-horizons-one-evening-star.webp' | prepend: site.baseurl | prepend: site.url }}">
+    <meta property="og:image:width" content="1344">
+    <meta property="og:image:height" content="756">
+    <meta property="og:image:alt" content="Six Horizons, One Evening Star: six small workshops pooling learned robot-arm updates into one shared zk0 model.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@ivelini">
+    <meta name="twitter:title" content="{{ page.title | default: site.title }}">
+    <meta name="twitter:description" content="{{ page.description | default: site.description }}">
+    <meta name="twitter:image" content="{{ page.og_image | default: '/assets/images/network-six-horizons-one-evening-star.webp' | prepend: site.baseurl | prepend: site.url }}">
+    <meta name="twitter:image:alt" content="Six Horizons, One Evening Star: six small workshops pooling learned robot-arm updates into one shared zk0 model.">
+    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/images/favicon-32x32.png' | relative_url }}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/images/favicon-16x16.png' | relative_url }}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/apple-touch-icon.png' | relative_url }}">
+    <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+    {%- feed_meta -%}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://zk0.bot/#organization",
+          "name": "zk0",
+          "legalName": "CocoonHive LLC dba zk0",
+          "url": "https://zk0.bot/",
+          "logo": "https://zk0.bot/assets/images/icon-512.png",
+          "description": "Open-source, community-trained robotics AI. Robot arms in homes and small labs train one shared SmolVLA model together while keeping private camera video on each local computer.",
+          "founder": {
+            "@type": "Person",
+            "name": "Ivelin Ivanov",
+            "sameAs": [
+              "https://x.com/ivelini"
+            ]
+          },
+          "sameAs": [
+            "https://github.com/zk0bot/zk0",
+            "https://huggingface.co/zk0bot",
+            "https://x.com/ivelini",
+            "https://discord.gg/dhMnEne7RP"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://zk0.bot/#website",
+          "name": "zk0.bot",
+          "url": "https://zk0.bot/",
+          "inLanguage": "en",
+          "description": "{{ page.description | default: site.description }}",
+          "publisher": {
+            "@id": "https://zk0.bot/#organization"
+          }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://zk0.bot/#software",
+          "name": "zk0",
+          "description": "Open-source federated learning platform for training shared vision-language-action (SmolVLA-class) models across distributed SO-100/SO-101 robot arms using Flower and LeRobot.",
+          "url": "https://zk0.bot/",
+          "codeRepository": "https://github.com/zk0bot/zk0",
+          "programmingLanguage": "Python",
+          "license": "https://www.apache.org/licenses/LICENSE-2.0",
+          "isAccessibleForFree": true,
+          "author": {
+            "@id": "https://zk0.bot/#organization"
+          }
+        }
+      ]
+    }
+    </script>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('zk0-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="zk0-home">
+    {{ content }}
+    <script>
+      (function () {
+        var toggle = document.getElementById('z-theme-toggle');
+        if (toggle) {
+          toggle.addEventListener('click', function () {
+            var root = document.documentElement;
+            var cur = root.getAttribute('data-theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            var next = cur ? (cur === 'dark' ? 'light' : 'dark') : (prefersDark ? 'light' : 'dark');
+            root.setAttribute('data-theme', next);
+            try { localStorage.setItem('zk0-theme', next); } catch (e) {}
+          });
+        }
+        var menuBtn = document.getElementById('z-menu-toggle');
+        var mobileNav = document.getElementById('z-mobile-nav');
+        if (menuBtn && mobileNav) {
+          menuBtn.addEventListener('click', function () {
+            var opening = mobileNav.hidden;
+            mobileNav.hidden = !opening;
+            menuBtn.setAttribute('aria-expanded', String(opening));
+          });
+          var mLinks = mobileNav.querySelectorAll('a');
+          for (var j = 0; j < mLinks.length; j++) {
+            mLinks[j].addEventListener('click', function () {
+              mobileNav.hidden = true;
+              menuBtn.setAttribute('aria-expanded', 'false');
+            });
+          }
+        }
+        var btn = document.getElementById('z-reg-toggle');
+        var form = document.getElementById('z-reg-form');
+        var heroJoin = document.getElementById('z-hero-join');
+        function openForm(doorVal) {
+          if (!form) return;
+          form.hidden = false;
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+          if (doorVal) {
+            var radio = form.querySelector('input[name="z-door"][value="' + doorVal + '"]');
+            if (radio) radio.checked = true;
+          }
+          var nameInput = document.getElementById('z-name');
+          if (nameInput) nameInput.focus();
+        }
+        if (btn && form) {
+          btn.addEventListener('click', function () {
+            var opening = form.hidden;
+            form.hidden = !opening;
+            btn.setAttribute('aria-expanded', String(opening));
+            if (opening) {
+              var n = document.getElementById('z-name');
+              if (n) n.focus();
+            }
+          });
+        }
+        if (heroJoin) {
+          heroJoin.addEventListener('click', function () { openForm(); });
+        }
+        var doorBtns = document.querySelectorAll('.z-door-action[data-door]');
+        for (var i = 0; i < doorBtns.length; i++) {
+          doorBtns[i].addEventListener('click', function () {
+            openForm(this.getAttribute('data-door'));
+            if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+        }
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var name = document.getElementById('z-name').value.trim();
+            var email = document.getElementById('z-email').value.trim();
+            var doorEl = form.querySelector('input[name="z-door"]:checked');
+            var role = doorEl ? doorEl.value : 'Run a training node';
+            var title = 'Put my name down — ' + role;
+            var lines = ['Name or handle: ' + name];
+            if (email) lines.push('Contact: ' + email);
+            lines.push('How I want to help: ' + role);
+            lines.push('');
+            lines.push('Filed from the zk0.bot Ways In form.');
+            var body = lines.join('\n');
+            var url = 'https://github.com/zk0bot/zk0/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body);
+            window.open(url, '_blank', 'noopener');
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
