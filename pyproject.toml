@@ -40,7 +40,7 @@ test = [
 ]
 
 [project.scripts]
-zk0-push-to-hf = "zk0.push_to_hf:main"
+zk0-push-to-hf = "src.push_to_hf:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src"]

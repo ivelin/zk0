@@ -128,6 +128,13 @@ export HF_DATASETS_VERBOSITY=info
 export TRANSFORMERS_VERBOSITY=info
 
 if [ "$USE_DOCKER" = true ]; then
+    # Verify PyTorch and LeRobot are installed in zk0 env (see docs/INSTALLATION.md)
+    if ! conda run -n zk0 python -c "import torch, lerobot" >/dev/null 2>&1; then
+        print_error "Missing torch and/or lerobot in conda environment 'zk0'."
+        print_info "Install them first per docs/INSTALLATION.md (e.g., pip install torch ... && pip install \"lerobot[smolvla]==0.3.3\" && pip install -e .)"
+        exit 1
+    fi
+
     # Set PyTorch CUDA allocator config to reduce fragmentation (pass as env var to container)
     DOCKER_CMD="docker run --gpus all --shm-size=10.24gb -e PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True"
     DOCKER_CMD="$DOCKER_CMD -v $(pwd):/workspace"
@@ -141,7 +148,7 @@ if [ "$USE_DOCKER" = true ]; then
     DOCKER_CMD="$DOCKER_CMD -e RAY_DEDUP_LOGS=0"
     DOCKER_CMD="$DOCKER_CMD -e RAY_COLOR_PREFIX=1"
     DOCKER_CMD="$DOCKER_CMD --entrypoint sh $DOCKER_IMAGE"
-    DOCKER_CMD="$DOCKER_CMD -c 'cd /workspace && rm -rf .venv || true && uv venv .venv && . .venv/bin/activate && uv pip install \"lerobot==0.3.3\" && uv pip install -e . && export PYTHONPATH=/workspace:\$PYTHONPATH && flwr run . $FEDERATION $TINY_CONFIG' 2>&1"
+    DOCKER_CMD="$DOCKER_CMD -c 'cd /workspace && rm -rf .venv || true && uv venv .venv && . .venv/bin/activate && uv pip install \"lerobot[smolvla]==0.3.3\" && uv pip install -e . && export PYTHONPATH=/workspace:\$PYTHONPATH && flwr run . $FEDERATION $TINY_CONFIG' 2>&1"
 
     print_info "Executing Docker command:"
     print_info "$DOCKER_CMD"
@@ -150,6 +157,13 @@ if [ "$USE_DOCKER" = true ]; then
     # Execute the Docker command
     eval "$DOCKER_CMD"
 else
+    # Verify PyTorch and LeRobot are installed in zk0 env (see docs/INSTALLATION.md)
+    if ! conda run -n zk0 python -c "import torch, lerobot" >/dev/null 2>&1; then
+        print_error "Missing torch and/or lerobot in conda environment 'zk0'."
+        print_info "Install them first per docs/INSTALLATION.md (e.g., pip install torch ... && pip install \"lerobot[smolvla]==0.3.3\" && pip install -e .)"
+        exit 1
+    fi
+
     # Set PyTorch CUDA allocator config to reduce fragmentation
     export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 

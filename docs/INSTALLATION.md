@@ -153,7 +153,7 @@ hf_repo_id = "username/zk0-smolvla-federated"  # Optional: Push final model to H
 ```python
 # Load a saved checkpoint for inference
 from safetensors.torch import load_file
-from src.task import get_model  # Assuming get_model is available
+from src.training.model_utils import get_model  # Assuming get_model is available
 
 # Load model architecture
 checkpoint_path = "outputs/2025-01-01_12-00-00/models/checkpoint_round_20/model.safetensors"

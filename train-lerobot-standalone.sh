@@ -43,7 +43,7 @@ usage() {
     echo ""
     echo "Options:"
     echo "  -d, --dataset REPO     Hugging Face dataset repo ID (required)"
-    echo "  -s, --steps NUM        Number of training steps (default: 200)"
+    echo "  -s, --steps NUM        Number of training steps (default: 2)"
     echo "  -m, --mode MODE        Execution mode: 'conda' or 'docker' (default: conda)"
     echo "  -i, --image NAME       Docker image name (default: zk0, used only with --mode docker)"
     echo "  -h, --help            Show this help message"
@@ -53,7 +53,7 @@ usage() {
     echo "  DOCKER_IMAGE=zk0      Docker image to use"
     echo ""
     echo "Examples:"
-    echo "  $0                     # Run with defaults (conda mode, 200 steps)"
+    echo "  $0 -d <dataset>        # Run with defaults (conda mode, 2 steps)"
     echo "  $0 -s 1000             # Run 1000 steps with conda"
     echo "  $0 -m docker           # Use Docker instead of conda"
     echo "  $0 -m docker -i custom-image  # Use custom Docker image"
@@ -141,8 +141,10 @@ execute_conda_training() {
     # Check if GPU is available
     if command -v nvidia-smi &> /dev/null && nvidia-smi &> /dev/null; then
         print_info "GPU detected and available"
+        DEVICE="cuda"
     else
         print_warning "GPU not detected. Training will use CPU."
+        DEVICE="cpu"
     fi
 
 
@@ -154,7 +156,7 @@ execute_conda_training() {
       --steps=$STEPS \
       --output_dir="$OUTPUT_DIR" \
       --job_name=my_smolvla_training \
-      --policy.device=cuda --policy.push_to_hub=false
+      --policy.device="$DEVICE" --policy.push_to_hub=false
 }
 
 # Function to execute docker training
@@ -174,12 +176,16 @@ execute_docker_training() {
     fi
 
     # Check if GPU support is available
+    DOCKER_GPU_FLAGS="--gpus all"
+    DOCKER_DEVICE="cuda"
     if ! docker run --rm --gpus all $DOCKER_IMAGE nvidia-smi &> /dev/null; then
         print_warning "GPU support not available in Docker. Training will use CPU."
+        DOCKER_GPU_FLAGS=""
+        DOCKER_DEVICE="cpu"
     fi
 
     # Build the Docker command
-    DOCKER_CMD="docker run --gpus all --shm-size=10.24gb"
+    DOCKER_CMD="docker run $DOCKER_GPU_FLAGS --shm-size=10.24gb"
     DOCKER_CMD="$DOCKER_CMD -v $(pwd):/workspace"
     DOCKER_CMD="$DOCKER_CMD -v $(pwd)/outputs:/workspace/outputs"
     DOCKER_CMD="$DOCKER_CMD -v /tmp:/tmp"
@@ -187,14 +193,14 @@ execute_docker_training() {
     DOCKER_CMD="$DOCKER_CMD -v $HOME/.cache/huggingface:/home/user_lerobot/.cache/huggingface"
     DOCKER_CMD="$DOCKER_CMD -w /workspace"
     DOCKER_CMD="$DOCKER_CMD $DOCKER_IMAGE"
-    DOCKER_CMD="$DOCKER_CMD sh -c \"uv pip install --no-cache-dir --no-build-isolation -r requirements.txt && PYTHONPATH=/workspace python -m lerobot.scripts.train \
+    DOCKER_CMD="$DOCKER_CMD sh -c \"uv pip install --no-cache-dir -e . && PYTHONPATH=/workspace python -m lerobot.scripts.train \
       --policy.path=lerobot/smolvla_base \
       --dataset.repo_id=\"$DATASET_REPO_ID\" \
       --batch_size=64 \
       --steps=$STEPS \
       --output_dir="$OUTPUT_DIR" \
       --job_name=my_smolvla_training \
-      --policy.device=cuda --push_to_hub=false
+      --policy.device=$DOCKER_DEVICE --policy.push_to_hub=false
       \""
 
     print_info "Executing Docker command:"
@@ -220,7 +226,7 @@ fi
 # Check exit status
 if [ $? -eq 0 ]; then
     print_success "SmolVLA standalone training completed successfully!"
-    print_info "Check the 'outputs/train/my_smolvla' directory for results and logs."
+    print_info "Check the '$OUTPUT_DIR' directory for results and logs."
 else
     print_error "SmolVLA standalone training failed!"
     exit 1

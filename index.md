@@ -15,12 +15,17 @@ zk0 [zee-ˈkō] is like a big family where robot builders from around the world 
 
 Train your robot with our community-trained model on Hugging Face:
 
-- **Model**: [ivelin/zk0-smolvla-fl](https://huggingface.co/ivelin/zk0-smolvla-fl) (250 rounds, final loss 0.495)
+- **Model**: [ivelin/zk0-smolvla-fl](https://huggingface.co/ivelin/zk0-smolvla-fl) (smoke FL checkpoint: 1 server round, 2 clients, composite eval loss `0.1541` on 256 examples — see [`metrics.json`](https://huggingface.co/ivelin/zk0-smolvla-fl/blob/b400eea1cded125884ff7c5c6ae03b356822180e/metrics.json))
 - **Key Features**: FedProx aggregation, dynamic scheduling, SO-100 tasks
-- **Load It**: 
+- **Load It** (LeRobot `SmolVLAPolicy`, not `transformers.AutoModel`): 
   ```python
-  from transformers import AutoModel
-  model = AutoModel.from_pretrained("ivelin/zk0-smolvla-fl")
+  from lerobot.policies.smolvla import SmolVLAPolicy
+  from lerobot.policies.factory import make_pre_post_processors
+
+  policy = SmolVLAPolicy.from_pretrained("ivelin/zk0-smolvla-fl")
+  preprocessor, postprocessor = make_pre_post_processors(
+      policy.config, pretrained_path="ivelin/zk0-smolvla-fl"
+  )
   ```
 
 [Explore the full release & analysis](README.html#latest-model-release) | [WandB Dashboard](https://wandb.ai/ivelin-eth/zk0/runs/zk0-sim-fl-run-2025-10-20_23-44-35)
@@ -40,8 +45,8 @@ Decentralize humanoid AI: Train on your data, earn audited, value-weighted contr
 ## Get Started in Minutes
 
 1. Clone: `git clone https://github.com/zk0bot/zk0`
-2. Setup: `conda create -n zk0 python=3.10 && pip install -e .`
-3. Run Simulation: `./train-fl-simulation.sh`
+2. Setup: `conda create -n zk0 python=3.10 -y && conda activate zk0`, install PyTorch and `pip install "lerobot[smolvla]==0.3.3"` (see [Installation Guide](/docs/INSTALLATION.html)), then `pip install -e .`
+3. Run Tiny Simulation: `./train-fl-simulation.sh --tiny`
 
 [Full Installation Guide](/docs/INSTALLATION.html) | [Node Operator Setup](/docs/NODE-OPERATORS.html)
 

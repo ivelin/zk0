@@ -4,7 +4,8 @@ This script uploads a complete SmolVLA model checkpoint directory to Hugging Fac
 The checkpoint directory should contain all HF-required files (model.safetensors, config.json, README.md, etc.).
 
 Usage:
-    python -m zk0.push_to_hf /path/to/checkpoint_dir
+    python -m src.push_to_hf /path/to/checkpoint_dir
+    # or: zk0-push-to-hf /path/to/checkpoint_dir
 
 Arguments:
     checkpoint_dir: Path to directory containing model files (model.safetensors, config.json, README.md, etc.)
@@ -16,8 +17,8 @@ Environment Variables:
     HF_TOKEN: Hugging Face API token (loaded from .env file if available)
 
 Examples:
-    python -m zk0.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
-    python -m zk0.push_to_hf /path/to/my/checkpoint/dir --repo-id myuser/my-model
+    python -m src.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
+    python -m src.push_to_hf /path/to/my/checkpoint/dir --repo-id myuser/my-model
 """
 
 import argparse
@@ -29,8 +30,8 @@ try:
 
     load_dotenv()
     print("✅ Environment variables loaded from .env file")
-except ImportError:
-    print("⚠️ python-dotenv not available, skipping .env loading")
+except (ImportError, OSError):
+    print("⚠️ python-dotenv unavailable or .env unreadable, skipping .env loading")
 
 
 def push_to_hf(
@@ -50,15 +51,15 @@ def push_to_hf(
         ValueError: If HF_TOKEN is not set
         Exception: If upload fails
     """
-    from src.server.server_utils import push_model_to_hub_enhanced
+    from src.server.model_utils import push_model_to_hub_enhanced
 
     # Load environment variables
     try:
         from dotenv import load_dotenv
         load_dotenv()
         print("✅ Environment variables loaded from .env file")
-    except ImportError:
-        print("⚠️ python-dotenv not available, skipping .env loading")
+    except (ImportError, OSError):
+        print("⚠️ python-dotenv unavailable or .env unreadable, skipping .env loading")
 
     checkpoint_path = Path(checkpoint_path)
 
@@ -97,8 +98,8 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-    python -m zk0.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
-    python -m zk0.push_to_hf /path/to/my/checkpoint/dir --repo-id myuser/my-model
+    python -m src.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
+    python -m src.push_to_hf /path/to/my/checkpoint/dir --repo-id myuser/my-model
         """,
     )
     parser.add_argument(

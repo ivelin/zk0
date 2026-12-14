@@ -18,9 +18,9 @@ By default, the training script uses the conda `zk0` environment for **fast and 
 # Activate environment (if not already)
 conda activate zk0
 
-# Run federated learning (uses pyproject.toml defaults: 1 round, 2 steps/epochs, serialized GPU)
+# Run federated learning (uses pyproject.toml defaults, or pass --tiny for 2 rounds)
 ./train-fl-simulation.sh
-ls
+
 # Or direct Flower run with overrides
 conda run -n zk0 flwr run . local-simulation-serialized-gpu --run-config "num-server-rounds=5 local-epochs=10"
 
@@ -43,14 +43,11 @@ The `train-fl-simulation.sh` script runs with configuration from `pyproject.toml
 # Basic usage with conda (default)
 ./train-fl-simulation.sh
 
-# Detached mode (anti-hang rule - prevents VSCode client crashes from stopping training)
-./train-fl-simulation.sh --detached
+# Tiny test run (2 rounds)
+./train-fl-simulation.sh --tiny
 
 # Use Docker instead of conda
 ./train-fl-simulation.sh --docker
-
-# Detached mode with Docker
-./train-fl-simulation.sh --docker --detached
 
 # For custom config, use direct Flower run with overrides
 flwr run . local-simulation-serialized-gpu --run-config "num-server-rounds=5 local-epochs=10"
@@ -75,13 +72,12 @@ docker run --gpus all --shm-size=10.24gb \
 ### ⚠️ Important Notes
 
 - **Default execution uses conda** for fast development iteration.
-- **Use `--detached` flag** to prevent VSCode client crashes from stopping training (anti-hang rule).
+- **Run inside `tmux` for long sessions** to prevent SSH/IDE client disconnects from stopping training.
 - **Use `--docker` flag** for reproducible, isolated execution when needed.
 - **Use `local-simulation-serialized-gpu`** for reliable execution (prevents SafeTensors multiprocessing conflicts).
 - **GPU support** requires NVIDIA drivers (conda) or `--gpus all` flag (Docker).
 - **Conda provides flexibility** with direct host resource access.
 - **Docker provides isolation** and eliminates environment-specific issues.
-- **Detached mode** uses tmux sessions for process isolation (critical for remote VSCode connections).
 
 ## Result Output
 
@@ -175,10 +171,12 @@ However if the training stops early for any reason, you can still push a saved i
 
 ```bash
 # Push model checkpoint directory to HF Hub
-conda run -n zk0 python -m zk0.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
+conda run -n zk0 python -m src.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
+# Or using the installed console script:
+conda run -n zk0 zk0-push-to-hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30
 
 # Push to custom repository
-conda run -n zk0 python -m zk0.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30 --repo-id your-username/your-model
+conda run -n zk0 python -m src.push_to_hf outputs/2025-10-09_13-59-05/models/checkpoint_round_30 --repo-id your-username/your-model
 ```
 
 #### Hugging Face Hub Integration
@@ -232,7 +230,7 @@ To troubleshoot restarts (e.g., PSU overload), use sys_monitor_logs.sh:
 
 ## Troubleshooting
 
-- **Training Appears Hung/Stuck**: Use `./train-fl-simulation.sh --detached` to isolate training in tmux sessions (anti-hang rule). VSCode client crashes won't stop training processes.
+- **Training Appears Hung/Stuck**: Run `./train-fl-simulation.sh` inside a `tmux` session so IDE/SSH disconnects won't stop training processes.
 - **Detached Session Management**: `tmux ls` to list sessions, `tmux attach -t <session-name>` to monitor, `tmux kill-session -t <session-name>` to stop.
 - **Missing Logs**: Ensure output directory permissions (conda) or Docker volume mounting (`-v $(pwd)/outputs:/workspace/outputs`).
 - **Permission Issues**: Check user permissions for log file creation in both conda and Docker environments.

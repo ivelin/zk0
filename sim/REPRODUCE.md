@@ -76,6 +76,8 @@ is `sim/vmstack/enforced/VERSION.md`.
 
 ## 6. (Optional) Run the driver seat
 
+> **Note:** Unlike Steps 1–4 (`enforce_replay.py`), the Driver Seat (`pilot453_v4.py` / `seat_server.py`) is **not currently cold-start runnable from this snapshot alone**: it expects unpublished local campaign inputs (`refetch/arm.xml`, `refetch/ep7.npz`, `calibration-20261127/real_grasp_fk.json`), a `seatbin/` + `venv/` layout under `seatroot/`, and additional dependencies (`Pillow` and `scipy`).
+
 The seat contract is `sim/vmstack/enforced/driver-rotation-20261127/DRIVER_SEAT.md`.
 The seat server resolves the campaign tree layout below its root, so
 recreate it with a symlink first:

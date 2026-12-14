@@ -36,7 +36,19 @@ if [ "${CONDA_DEFAULT_ENV:-}" != "zk0" ]; then
     exec conda run -n zk0 --live-stream bash "$0" "$@"
 fi
 
-# Apps handle .env loading internally (cwd or ~/.env fallback)
+# Load .env if present (cwd first, then $HOME/.env fallback) so HF_TOKEN/WANDB_API_KEY propagate to tmux sessions
+if [ -f "$(pwd)/.env" ]; then
+    set -a
+    # shellcheck disable=SC1091
+    source "$(pwd)/.env"
+    set +a
+elif [ -f "$HOME/.env" ]; then
+    set -a
+    # shellcheck disable=SC1091
+    source "$HOME/.env"
+    set +a
+fi
+
 # Prereq checks only for start commands
 if [[ "$1" == @(server|client) && "$2" == "start" ]]; then
     # GPU check

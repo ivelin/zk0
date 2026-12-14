@@ -42,4 +42,6 @@ RUN uv pip install -e . --no-cache
 ENTRYPOINT ["flower-superexec"]
 CMD ["/bin/bash"]
 
-# Entrypoint will be overridden in docker-compose.yml or train scripts
+# Entrypoint is overridden in docker-compose.yml or train scripts.
+# Note: This image omits tests/ and .[test]; running pytest in a container
+# built from this Dockerfile requires --entrypoint "" plus test dependencies.
