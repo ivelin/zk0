@@ -16,7 +16,7 @@ Turn segmentation output into the certified corpus: segments → panels → corp
 - Panel capacity, checked live per pool before a judging batch is scheduled.
 - The marker register, read every cycle: this loop's coordinator is the named consumer of the bench-extension marker, and routine quality control is the guarantor of consumption.
 
-## State it persists
+## State it persists (and where)
 
 - **The entry log:** one entry per corpus entry — the segment it came from, its certification, its package, and its tier. The entry log is the corpus's census; counts of the corpus are computed from it, never quoted from a specification or a previous report.
 - **Package manifests:** the manifest of every package represented in the corpus, so any entry traces back to its package and its source episode.

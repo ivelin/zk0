@@ -17,7 +17,7 @@ Keep a single living diagram of all factory work — every lane's tasks as nodes
 
 All inputs are read at their source records. The loop never accepts a lane's verbal state as a node state.
 
-## State it persists
+## State it persists (and where)
 
 - **The diagram record:** the current node and edge set, each node carrying its state, its owning lane and coordinator, and its evidence pointer.
 - **Per-node evidence pointers:** for every node, a pointer to the source record that establishes its state — so any reader can re-verify a node's state in one step, and no node's state rests on this loop's own assertion.

@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-11-18 (after a completed long run lost its weights at final save)
-scope: [training runs, evaluation batteries, any long run]
+scope: [training-runs, evaluation-batteries, long-runs]
 owner: training lane lead
 implementation: none
 operative: Long runs never depend on a final save — they checkpoint full state on a bounded cadence and prove resume before launch.

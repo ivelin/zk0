@@ -61,8 +61,13 @@ sending side's say-so.
   routine's substance is in the record.
 - **Port filed** — blueprint written from the routine's current
   definition; awaiting independent verification, then runtime seating.
+- **Handed over** — the runtime's seating of the routine is verified live
+  in the record.
 - **Stays mechanical** — pure infrastructure (file sync, mirrors);
   no judgment in the loop; it runs wherever the plumbing runs.
+- **Stays supervisor-side** — non-factory supervisor routine (shared-doc
+  triage, supervisor comms); not handed over to a factory runtime.
+- **Dated item** — one-shot dated obligation rather than a recurring loop.
 
 ## The register
 

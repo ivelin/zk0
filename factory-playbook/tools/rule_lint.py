@@ -10,8 +10,11 @@ inside the playbook (for example ``floors/<floor>/rules/<ID>.md``).
 
 Checks, per rule file:
   - frontmatter parses and every required field is present and non-empty
+  - no unknown frontmatter fields outside the rule schema
+  - id is UPPER-CASE-HYPHENATED, unique across the playbook, and matches
+    the filename stem
   - kind / state / source are legal values
-  - scope is an inline list ``[a, b, c]``
+  - scope is an inline list ``[a, b, c]`` of non-empty kebab-case tokens
   - state is ruled or beyond -> source_ref is a real citation
     (present, and not the literal string ``none``)
   - state is implemented or beyond -> implementation is present and is
@@ -26,78 +29,19 @@ every violation found. Standard library only.
 import os
 import sys
 
-# The playbook root is the parent of this tool's directory; the
-# repository root is the parent of the playbook root. Implementation
-# paths in rule files are relative to the repository root.
-PLAYBOOK_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO_ROOT = os.path.dirname(PLAYBOOK_ROOT)
-
-STATES = ["proposed", "ruled", "implemented", "verified-standing", "superseded"]
-STATE_RANK = {"proposed": 0, "ruled": 1, "implemented": 2, "verified-standing": 3}
-SOURCES = ["founder-ruling", "measurement", "agent-inference"]
-KINDS = ["ruling", "outcome-policy", "procedure", "contract", "waiver"]
-REQUIRED_FIELDS = ["id", "kind", "state", "source", "source_ref",
-                   "scope", "owner", "implementation", "operative"]
-
-
-def parse_rule_file(path):
-    """Return (frontmatter dict, error string or None).
-
-    The frontmatter is a deliberately small subset of YAML:
-    ``key: value`` lines between ``---`` fences, where a value is
-    either a plain scalar or an inline list ``[a, b, c]``.
-    """
-    with open(path, encoding="utf-8") as fh:
-        text = fh.read()
-    lines = text.splitlines()
-    if not lines or lines[0].strip() != "---":
-        return None, "file does not start with a '---' frontmatter fence"
-    fm = {}
-    closed = False
-    for line in lines[1:]:
-        if line.strip() == "---":
-            closed = True
-            break
-        if not line.strip():
-            continue
-        if ":" not in line:
-            return None, "frontmatter line has no 'key: value' form: %r" % line
-        key, _, value = line.partition(":")
-        key = key.strip()
-        value = value.strip()
-        if value.startswith("[") and value.endswith("]"):
-            inner = value[1:-1].strip()
-            fm[key] = [v.strip() for v in inner.split(",")] if inner else []
-        else:
-            fm[key] = value
-    if not closed:
-        return None, "frontmatter fence is never closed"
-    return fm, None
-
-
-def list_rule_files():
-    """Return every ``*.md`` file under any ``rules/`` directory in the playbook."""
-    found = []
-    for dirpath, dirnames, filenames in os.walk(PLAYBOOK_ROOT):
-        dirnames.sort()
-        if os.path.basename(dirpath) != "rules":
-            continue
-        for name in sorted(filenames):
-            if name.endswith(".md"):
-                found.append(os.path.join(dirpath, name))
-    return sorted(found)
-
-
-def load_rules():
-    """Return (list of (path, frontmatter), list of (path, error))."""
-    rules, errors = [], []
-    for path in list_rule_files():
-        fm, err = parse_rule_file(path)
-        if err:
-            errors.append((path, err))
-        else:
-            rules.append((path, fm))
-    return rules, errors
+from _rule_lib import (
+    ALLOWED_FIELDS,
+    ID_RE,
+    KINDS,
+    PLAYBOOK_ROOT,
+    REPO_ROOT,
+    REQUIRED_FIELDS,
+    SCOPE_RE,
+    SOURCES,
+    STATE_RANK,
+    STATES,
+    load_rules,
+)
 
 
 def display_name(path):
@@ -111,48 +55,95 @@ def main():
     for path, err in parse_errors:
         problems.append("%s: %s" % (display_name(path), err))
 
-    known_ids = {fm.get("id") for _, fm in rules}
+    seen_ids = {}
+    known_ids = {fm.get("id") for _, fm in rules if fm.get("id")}
 
     for path, fm in rules:
         name = display_name(path)
         for field in REQUIRED_FIELDS:
             value = fm.get(field)
             if value is None or value == "" or value == []:
-                problems.append("%s: required field '%s' is missing or empty"
-                                % (name, field))
+                problems.append(
+                    "%s: required field '%s' is missing or empty" % (name, field)
+                )
+
+        unknown = sorted(set(fm) - ALLOWED_FIELDS)
+        if unknown:
+            problems.append(
+                "%s: unknown frontmatter field(s): %s" % (name, ", ".join(unknown))
+            )
+
+        rid = (fm.get("id") or "").strip()
+        if rid:
+            if not ID_RE.match(rid):
+                problems.append(
+                    "%s: id '%s' must be UPPER-CASE-HYPHENATED" % (name, rid)
+                )
+            stem = os.path.splitext(os.path.basename(path))[0]
+            if stem != rid:
+                problems.append(
+                    "%s: filename stem '%s' does not match id '%s'"
+                    % (name, stem, rid)
+                )
+            if rid in seen_ids:
+                problems.append(
+                    "%s: duplicate rule id '%s' (already defined in %s)"
+                    % (name, rid, seen_ids[rid])
+                )
+            else:
+                seen_ids[rid] = name
+
         if fm.get("kind") not in KINDS:
-            problems.append("%s: illegal kind '%s' (legal: %s)"
-                            % (name, fm.get("kind"), ", ".join(KINDS)))
+            problems.append(
+                "%s: illegal kind '%s' (legal: %s)"
+                % (name, fm.get("kind"), ", ".join(KINDS))
+            )
         state = fm.get("state")
         if state not in STATES:
-            problems.append("%s: illegal state '%s' (legal: %s)"
-                            % (name, state, ", ".join(STATES)))
+            problems.append(
+                "%s: illegal state '%s' (legal: %s)"
+                % (name, state, ", ".join(STATES))
+            )
             continue
         if fm.get("source") not in SOURCES:
-            problems.append("%s: illegal source '%s' (legal: %s)"
-                            % (name, fm.get("source"), ", ".join(SOURCES)))
-        if not isinstance(fm.get("scope"), list):
+            problems.append(
+                "%s: illegal source '%s' (legal: %s)"
+                % (name, fm.get("source"), ", ".join(SOURCES))
+            )
+        scopes = fm.get("scope")
+        if not isinstance(scopes, list):
             problems.append("%s: scope must be an inline list [a, b, c]" % name)
+        else:
+            for item in scopes:
+                if not item or not SCOPE_RE.match(item):
+                    problems.append(
+                        "%s: scope entry %r must be non-empty lowercase kebab-case"
+                        % (name, item)
+                    )
         if state in STATE_RANK and STATE_RANK[state] >= STATE_RANK["ruled"]:
             ref = (fm.get("source_ref") or "").strip()
             if not ref or ref.lower() == "none":
                 problems.append(
-                    "%s: state '%s' requires a source_ref citation" % (name, state))
+                    "%s: state '%s' requires a source_ref citation" % (name, state)
+                )
         if state in STATE_RANK and STATE_RANK[state] >= STATE_RANK["implemented"]:
             impl = (fm.get("implementation") or "").strip()
             if not impl or impl.lower() == "none":
                 problems.append(
-                    "%s: state '%s' requires an implementation path" % (name, state))
+                    "%s: state '%s' requires an implementation path" % (name, state)
+                )
             elif not os.path.exists(os.path.join(REPO_ROOT, impl)):
                 problems.append(
-                    "%s: implementation path does not exist: %s" % (name, impl))
+                    "%s: implementation path does not exist: %s" % (name, impl)
+                )
         if state == "superseded":
             succ = (fm.get("successor") or "").strip()
             if not succ or succ.lower() == "none":
                 problems.append("%s: superseded rule requires a successor" % name)
             elif succ not in known_ids:
                 problems.append(
-                    "%s: successor '%s' is not a rule in this playbook" % (name, succ))
+                    "%s: successor '%s' is not a rule in this playbook" % (name, succ)
+                )
 
     if problems:
         print("rule_lint: %d violation(s):" % len(problems))

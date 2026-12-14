@@ -4,6 +4,7 @@
 Run from the repository root:
 
     python3 factory-playbook/tools/rules_for.py <scope>
+    python3 factory-playbook/tools/rules_for.py --list-scopes
 
 Prints one line per rule whose scope includes <scope>, whose state is
 ruled or beyond, and which is not superseded:
@@ -17,78 +18,13 @@ When nothing matches, prints an explicit empty result:
 followed by the current git commit short hash when one is available.
 Emptiness is a visible, auditable fact, never silence.
 
-Standard library only.
+With ``--list-scopes``, prints every scope currently in force sorted
+alphabetically with its active rule count. Standard library only.
 """
-import os
 import subprocess
 import sys
 
-# The playbook root is the parent of this tool's directory; the
-# repository root is the parent of the playbook root.
-PLAYBOOK_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO_ROOT = os.path.dirname(PLAYBOOK_ROOT)
-
-STATE_RANK = {"proposed": 0, "ruled": 1, "implemented": 2, "verified-standing": 3}
-
-
-def parse_rule_file(path):
-    """Return (frontmatter dict, error string or None).
-
-    The frontmatter is a deliberately small subset of YAML:
-    ``key: value`` lines between ``---`` fences, where a value is
-    either a plain scalar or an inline list ``[a, b, c]``.
-    """
-    with open(path, encoding="utf-8") as fh:
-        text = fh.read()
-    lines = text.splitlines()
-    if not lines or lines[0].strip() != "---":
-        return None, "file does not start with a '---' frontmatter fence"
-    fm = {}
-    closed = False
-    for line in lines[1:]:
-        if line.strip() == "---":
-            closed = True
-            break
-        if not line.strip():
-            continue
-        if ":" not in line:
-            return None, "frontmatter line has no 'key: value' form: %r" % line
-        key, _, value = line.partition(":")
-        key = key.strip()
-        value = value.strip()
-        if value.startswith("[") and value.endswith("]"):
-            inner = value[1:-1].strip()
-            fm[key] = [v.strip() for v in inner.split(",")] if inner else []
-        else:
-            fm[key] = value
-    if not closed:
-        return None, "frontmatter fence is never closed"
-    return fm, None
-
-
-def list_rule_files():
-    """Return every ``*.md`` file under any ``rules/`` directory in the playbook."""
-    found = []
-    for dirpath, dirnames, filenames in os.walk(PLAYBOOK_ROOT):
-        dirnames.sort()
-        if os.path.basename(dirpath) != "rules":
-            continue
-        for name in sorted(filenames):
-            if name.endswith(".md"):
-                found.append(os.path.join(dirpath, name))
-    return sorted(found)
-
-
-def load_rules():
-    """Return (list of (path, frontmatter), list of (path, error))."""
-    rules, errors = [], []
-    for path in list_rule_files():
-        fm, err = parse_rule_file(path)
-        if err:
-            errors.append((path, err))
-        else:
-            rules.append((path, fm))
-    return rules, errors
+from _rule_lib import PLAYBOOK_ROOT, REPO_ROOT, STATE_RANK, load_rules
 
 
 def git_commit_short_hash():
@@ -97,7 +33,10 @@ def git_commit_short_hash():
         try:
             out = subprocess.run(
                 ["git", "-C", root, "rev-parse", "--short", "HEAD"],
-                capture_output=True, text=True, timeout=10)
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
             value = out.stdout.strip()
             if out.returncode == 0 and value:
                 return value
@@ -106,30 +45,56 @@ def git_commit_short_hash():
     return None
 
 
-def main(argv):
-    if len(argv) != 2:
-        print("usage: rules_for.py <scope>", file=sys.stderr)
-        return 2
-    scope = argv[1]
-    rules, errors = load_rules()
-    for path, err in errors:
-        print("warning: %s: %s" % (path, err), file=sys.stderr)
-    matched = []
+def active_rules(rules):
+    """Yield rule frontmatters whose state is ruled or beyond (not superseded)."""
     for _, fm in rules:
         state = fm.get("state", "")
         if state == "superseded" or state not in STATE_RANK:
             continue
         if STATE_RANK[state] < STATE_RANK["ruled"]:
             continue
-        scopes = fm.get("scope") or []
-        if scope in scopes:
-            matched.append(fm)
+        yield fm
+
+
+def list_scopes(rules):
+    counts = {}
+    for fm in active_rules(rules):
+        for sc in fm.get("scope") or []:
+            counts[sc] = counts.get(sc, 0) + 1
+    if not counts:
+        print("NO SCOPES IN FORCE")
+        return 0
+    for sc in sorted(counts):
+        print("%s (%d)" % (sc, counts[sc]))
+    return 0
+
+
+def main(argv):
+    if len(argv) != 2:
+        print(
+            "usage: rules_for.py <scope> | --list-scopes",
+            file=sys.stderr,
+        )
+        return 2
+    arg = argv[1]
+    rules, errors = load_rules()
+    for path, err in errors:
+        print("warning: %s: %s" % (path, err), file=sys.stderr)
+
+    if arg == "--list-scopes":
+        return list_scopes(rules)
+
+    scope = arg
+    matched = [
+        fm for fm in active_rules(rules) if scope in (fm.get("scope") or [])
+    ]
     if not matched:
         commit = git_commit_short_hash()
         if commit:
             print("NO RULES IN FORCE for scope %s (commit %s)" % (scope, commit))
         else:
             print("NO RULES IN FORCE for scope %s" % scope)
+        print("hint: run with --list-scopes to see valid scopes.", file=sys.stderr)
         return 0
     for fm in matched:
         print("%s [%s - state: %s]" % (fm["operative"], fm["id"], fm["state"]))

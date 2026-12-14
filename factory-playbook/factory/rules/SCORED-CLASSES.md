@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-12-07 (headline scores cover camera-checkable episodes only)
-scope: [evaluation readouts, headline scores, score reporting]
+scope: [evaluation-readouts, headline-scores, score-reporting]
 owner: evaluation lead
 implementation: none
 operative: Headline scores are computed over camera-checkable episodes only; record-only episodes are reported separately, never averaged in.

@@ -27,30 +27,34 @@ collaboration with a knowledge-work agent** — for example Muse,
 Grok, or OpenClaw. The supervisors and their knowledge-work
 agents improve the playbook; the coding agents run it. Improving this
 playbook is part of what contributing to the network means.
-(Founder ruling, 2026-12-11, restated 20:06 CT the same day:
-one coding agent is designated the factory's **main runtime** — it
-runs the factory. A second coding agent serves as the **oversight
-runtime** — it oversees and advises alongside the main runtime,
-proactively: reviewing the main runtime's published record,
-convening independent panels, and filing assessments and advice in
-the record, without acting as a second executor. The two roles can
-be switched around at any time: whichever agent runs and whichever
-oversees is an assignment, not a property of the agents, and the
-record (see the cardinal rule below) is what makes switching cheap.
-Which agent currently holds which role is recorded in the handover
-register (`loops/HANDOVER_REGISTER.md`), not in this playbook, so a
-switch changes the register and no playbook text. The knowledge-work
-agent does not run the factory: its job is helping the founder edit
-this playbook and manage the runtimes — and supervising both
-runtimes, the main runtime and its oversight advisor alike, to make
-sure they are running as this playbook expects (founder instruction,
-2026-12-11 20:18 CT). Supervision means reading their published
-record against the playbook's expectations — loops alive as seated,
-status current, playbook edits applied and acknowledged — and acting
-on divergence, by playbook edit first and by direct contact only
-rarely. The supervisor's picture of the factory — utilization and
-every other metric — comes from the main runtime's published record,
-never from the supervisor running the playbook to produce them.)
+
+Founder rulings (2026-12-11, including 20:06 CT and 20:18 CT):
+
+- **Main runtime vs. oversight runtime.** One coding agent is
+  designated the factory's **main runtime** — it runs the factory. A
+  second coding agent serves as the **oversight runtime** — it oversees
+  and advises alongside the main runtime, proactively: reviewing the
+  main runtime's published record, convening independent panels, and
+  filing assessments and advice in the record, without acting as a
+  second executor.
+- **Role assignment is switchable.** The two roles can be switched
+  around at any time: whichever agent runs and whichever oversees is an
+  assignment, not a property of the agents, and the record (see the
+  cardinal rule below) is what makes switching cheap. Which agent
+  currently holds which role is recorded in the handover register
+  (`loops/HANDOVER_REGISTER.md`), not in this playbook, so a switch
+  changes the register and no playbook text.
+- **Supervisor scope.** The knowledge-work agent does not run the
+  factory: its job is helping the founder edit this playbook and manage
+  the runtimes — and supervising both runtimes, the main runtime and
+  its oversight advisor alike, to make sure they are running as this
+  playbook expects. Supervision means reading their published record
+  against the playbook's expectations — loops alive as seated, status
+  current, playbook edits applied and acknowledged — and acting on
+  divergence, by playbook edit first and by direct contact only rarely.
+  The supervisor's picture of the factory — utilization and every other
+  metric — comes from the main runtime's published record, never from
+  the supervisor running the playbook to produce them.
 
 ## Tooling is the runtime's choice
 
@@ -150,7 +154,7 @@ factory-playbook/
 ├── factory/
 │   ├── blueprint.md              — what the factory is and how it fits together
 │   ├── onboarding.md             — how any new worker starts, in any role
-│   ├── rules/                    — the 16 factory-wide rule files
+│   ├── rules/                    — factory-wide rule files
 │   └── procedures/
 │       ├── quality-end-to-end.md     — quality across the whole pipeline
 │       ├── safety-end-to-end.md      — safety across machines, data, and the physical arm
@@ -162,15 +166,17 @@ factory-playbook/
 ├── loops/                        — blueprints for the recurring loops that run the factory
 ├── tools/
 │   ├── README.md                 — what the tools do and how to run them
+│   ├── _rule_lib.py              — shared rule constants and frontmatter parser
 │   ├── rule_lint.py              — validates every rule file against the rule format
 │   ├── rules_for.py              — prints the rules in force for a given scope
 │   ├── brief_lint.py             — gates a brief's constraints against the provenance rule
+│   ├── loop_lint.py              — validates loop blueprints, index, and handover register
 │   ├── check_links.py            — verifies every relative link in the playbook resolves
 │   ├── check_readme_tree.py      — verifies this map against the actual tree
 │   ├── check_stale_census.py     — stale-record detector on factory census JSON
 │   ├── CENSUS_INPUT_CONTRACT.md  — census JSON contract for the stale-record check
 │   ├── reconcile_rules.py        — reconciles the playbook against the internal rule registry, given its path
-│   ├── fixtures/                 — JSON fixtures for automated playbook checks
+│   ├── fixtures/                 — fixtures for automated playbook checks
 │   └── check_all.sh              — runs the whole check suite
 └── templates/
     ├── rule-file-template.md     — skeleton for proposing a new rule
@@ -240,10 +246,11 @@ The playbook tools are standard-library Python 3 scripts plus
   python3 factory-playbook/tools/rule_lint.py
   ```
 
-- Print the rules in force for a scope:
+- Print the rules in force for a scope (or list all active scopes):
 
   ```
   python3 factory-playbook/tools/rules_for.py <scope>
+  python3 factory-playbook/tools/rules_for.py --list-scopes
   ```
 
 ## Publication convention

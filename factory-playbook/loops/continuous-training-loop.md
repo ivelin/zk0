@@ -16,7 +16,7 @@ Run training as a permanent closed loop — **train → evaluate → adjust, ind
 - The previous round's registered readout and the sufficiency definition derived from measured variance, where one has been filed at the Floor 4 → Floor 3 boundary.
 - The registered design for any comparison the round is part of, for the config-equivalence check.
 
-## State it persists
+## State it persists (and where)
 
 - **Run records:** one per run — freeze record cited, configuration, budget accounting, pre-flight results, checkpoint history, and outcome.
 - **Checkpoint manifests:** full-state manifests per checkpoint — weights, optimizer, scheduler, random-number-generator state, step and data position — each hash-verified after save.

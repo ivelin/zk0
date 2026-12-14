@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-12-08 (local disks are cache; the remote store is canonical)
-scope: [datasets, checkpoints, media files, tranche boundaries, disk management]
+scope: [datasets, checkpoints, media-files, tranche-boundaries, disk-management]
 owner: data operations lead
 implementation: none
 operative: Heavy files live in the canonical remote store; local copies are working cache only, evicted after verified publication.

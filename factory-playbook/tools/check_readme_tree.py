@@ -118,7 +118,7 @@ def main():
 
     accounted = 0
     for dirpath, dirnames, filenames in os.walk(PLAYBOOK_ROOT):
-        dirnames.sort()
+        dirnames[:] = [d for d in sorted(dirnames) if d != "__pycache__"]
         for name in sorted(filenames):
             full = os.path.relpath(os.path.join(dirpath, name), REPO_ROOT)
             full = full.replace(os.sep, "/")

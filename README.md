@@ -37,6 +37,7 @@ Open-source federated learning platform for SmolVLA models on SO-100 datasets us
 | `tools/` | Operator and maintenance scripts used to run nodes, training jobs, and fleet chores. |
 | `tests/` | The test suite for the package and the harness. |
 | `docs/` | The written record: `ARCHITECTURE.md` (how the system fits together), `ROADMAP.md`, `INSTALLATION.md`, `NODE-OPERATORS.md`, `RUNNING.md`, the white paper, and long-form write-ups of results and incidents. |
+| `factory-playbook/` | The published operating manual for the six-floor factory: blueprints, rules, handover gates, escalation procedures, loop specifications, and playbook lint tools (`factory-playbook/tools/check_all.sh`). |
 | `website/` | Source of the zk0.bot website (the Jekyll site configured by the root `Gemfile`, `CNAME`, and `index.md`). |
 | `ci/` | Continuous-integration guards: the guard audit, leak scan, and self-check scripts, plus the pinned dependency constraints they enforce. |
 | `docker/` | Container definitions for running zk0 components. |

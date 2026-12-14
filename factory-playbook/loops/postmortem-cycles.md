@@ -20,7 +20,7 @@ Three cadences, plus an event trigger:
 - The seal registry, where a claim under review was sealed.
 - The previous cycles' action-item register, for the weekly burn-down.
 
-## State it persists
+## State it persists (and where)
 
 - **The postmortem record set:** one file per postmortem, in the project's single canonical operating-procedure home — decisions, audits, and specs are referenced by link, never duplicated.
 - **The action-item register:** per project — every action item with its owner (a role), its due condition, and its state, carried across cycles until closed.

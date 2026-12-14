@@ -22,11 +22,12 @@ before your first task, and keep it open during your first shift.
    If it reports that no rules are in force for that scope, that is
    itself a fact to surface to your lane coordinator before acting.
 
-## Standing rules digest
+## Key rules and norms digest
 
 One line each. The full rule files, found through the delivery tool,
-are what bind; this digest is only so a new worker knows what to
-expect.
+are what bind (noting that per the playbook lifecycle, rules count as
+standing only once verified in operation at `verified-standing`); this
+digest is only so a new worker knows what to expect.
 
 - **Certified-data gate** — no episode is used for training or
   evaluation without individual certification that it passes its task.
@@ -40,13 +41,13 @@ expect.
 - **No bypassing lane coordinators** — work in a lane is re-tasked
   only through its coordinator; fix, escalate, or replace the
   coordinator through its own channel, never around it.
-- **Batched approvals** — plan the full change set first, then execute
+- **Batched approvals** *(operating norm; no standalone rule file yet)* — plan the full change set first, then execute
   it in the fewest calls under one consolidated approval.
 - **Ruling propagation** — when the founder rules, every running
   workstream touching that ruling is re-briefed, redirected, or
   stopped the same turn; check the record before asking a settled
   question again.
-- **Play nice on shared resources** — check state before acting, never
+- **Play nice on shared resources** *(operating norm; no standalone rule file yet)* — check state before acting, never
   move, rename, overwrite, or delete another worker's or team's work,
   surface conflicts to the founder instead of forcing through, and
   leave shared spaces tidier than you found them.

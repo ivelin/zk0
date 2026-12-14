@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-11-23 (the founder's top-priority rule)
-scope: [training data admission, held-out evaluation, any training or evaluation run]
+scope: [training-data-admission, holdout-sets, training-runs, evaluation-readouts]
 owner: data certification lead
 implementation: none
 operative: No episode is used for training or evaluation without individual certification that it actually passes its task.

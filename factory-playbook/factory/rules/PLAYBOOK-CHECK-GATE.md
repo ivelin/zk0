@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-12-12
-scope: [decision requests]
+scope: [decision-requests]
 owner: factory operations lead
 implementation: none
 operative: Before any factory matter is brought as a decision — to an expert panel, to Muse, or to the founder — it is verified against the latest factory playbook on main, and the decision record carries a playbook-check line citing the governing section or stating "no governing entry".

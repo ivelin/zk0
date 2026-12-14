@@ -4,7 +4,7 @@ kind: outcome-policy
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, panel standard of record, 2026-12 (certification panel composition and evidence)
-scope: [certification panels, verdicts, split resolution]
+scope: [panel-seating, certification, verdicts, split-resolution]
 owner: quality control lead
 implementation: none
 operative: Certification panels run two blind judges from different model families on the full evidence, with engines named in every verdict.

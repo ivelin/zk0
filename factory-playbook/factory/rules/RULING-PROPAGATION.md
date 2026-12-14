@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, lesson recorded 2026-11-23; constraint-provenance step 2026-12-08
-scope: [founder rulings, workstream briefs, decision requests]
+scope: [founder-rulings, brief-writing, decision-requests]
 owner: factory operations lead
 implementation: none
 operative: A ruling does not propagate itself — every workstream it touches is re-briefed, redirected, or stopped the same turn.

@@ -19,7 +19,7 @@ The main runtime runs this loop; the oversight runtime reviews its records. The 
 
 ## State it persists (and where)
 
-- The chronicle, the improvement-arc synthesis, and the decision-and-bet register — all in the project journal's home in the workspace (`~/workspace/journal/`).
+- The chronicle, the improvement-arc synthesis, and the decision-and-bet register — all in the project journal's home in the runtime record.
 - The watermark file in the same home: last pass, covered-through point, sources covered, and where the next pass reads from.
 
 ## Checkpoint and resume procedure

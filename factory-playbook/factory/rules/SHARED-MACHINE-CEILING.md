@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-11-18 (shared-machine protection after a shared GPU server outage)
-scope: [shared-machine use, job launch, capacity planning]
+scope: [shared-machine-use, job-launch, capacity-planning]
 owner: factory operations lead
 implementation: none
 operative: Whole-box utilization across all tenants of a shared machine never exceeds 70%, enforced mechanically by a resource guard.

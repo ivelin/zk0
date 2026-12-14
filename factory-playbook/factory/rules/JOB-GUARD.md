@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-11-18 (mechanism standardized 2026-11-20)
-scope: [job launch, shared-machine use, run reporting]
+scope: [job-launch, shared-machine-use, run-reporting]
 owner: factory operations lead
 implementation: none
 operative: No factory job runs on a shared machine without the job guard, launched only through the documented guarded launch path.

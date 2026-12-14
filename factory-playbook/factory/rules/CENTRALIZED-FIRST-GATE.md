@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, ratified 2026-12-07 (centralized arm clears a registered bar before any federated launch)
-scope: [federated training launches, centralized baselines, experiment sequencing]
+scope: [federated-training-launches, centralized-baselines, experiment-sequencing]
 owner: training lane lead
 implementation: none
 operative: No federated arm launches until the centralized arm on the same data has cleared a registered signal bar on the holdout.

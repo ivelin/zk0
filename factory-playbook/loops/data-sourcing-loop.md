@@ -17,7 +17,7 @@ Keep Floor 1 sourcing, always: on its input side, continuously bringing in new r
 - Per-episode source records: frame records from which duration is computed at the source dataset's stated frame rate.
 - Certification capacity: judge pools, checked live at each pool before a closure batch is scheduled.
 
-## State it persists
+## State it persists (and where)
 
 - **Fetch records:** one per episode — fetched-into-custody event, source, time, and duration from the source frame record. These records are the sole source for the ingested-hours metric.
 - **The intake register:** the scout's discovery and vetting record, kept strictly separate from fetch records.

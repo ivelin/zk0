@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-12-07 (factory utilization floors and the floor-managers round-up)
-scope: [fleet utilization, idle-machine response, floor reporting]
+scope: [fleet-utilization, idle-machine-response, status-reports]
 owner: factory operations lead
 implementation: none
 operative: Factory utilization stays above 80% ideally and never below the 70% critical floor (both thresholds ruled 2026-12-07).

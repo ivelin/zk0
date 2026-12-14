@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-12-06 (after a parallel dispatch recreated duplicate ownership)
-scope: [lane tasking, coordinator management, dispatch]
+scope: [lane-tasking, coordinator-management, dispatch]
 owner: factory operations lead
 implementation: none
 operative: Work belonging to a lane is re-tasked only through its coordinator — never by a parallel dispatch around it.

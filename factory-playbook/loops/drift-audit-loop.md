@@ -17,7 +17,7 @@ Detect and correct the slow divergence between what the factory's records say an
 - The drift ledger itself, for the panel limb and for ageing open drift items.
 - The previous cycle's findings, so corrected drift is verified as corrected and uncorrected drift ages visibly.
 
-## State it persists
+## State it persists (and where)
 
 - **The append-only drift ledger:** every finding, its class, its evidence at the source, the correction made or the escalation raised, and its age until closed. Entries are never edited or deleted; a correction is a new entry that closes an earlier one by reference.
 - Panel reports, filed against the ledger entries they examined.

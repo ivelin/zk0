@@ -4,7 +4,7 @@ kind: ruling
 state: ruled
 source: founder-ruling
 source_ref: founder ruling, 2026-11-09 (after contradictory status answers built on partial reads)
-scope: [status reporting, deliverables, state-of-world claims]
+scope: [status-reports, deliverables, state-of-world-claims]
 owner: reporting lead
 implementation: none
 operative: Never state a state-of-world claim from a surface read — check the authoritative field at the source first.

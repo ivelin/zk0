@@ -16,7 +16,7 @@ Move data packages along one belt — fed packages → segmentation → disposit
 - Judge-panel capacity, checked live before verdict batches are queued.
 - Verdicts returned from panels, with the judges and input sets named.
 
-## State it persists
+## State it persists (and where)
 
 - **The belt record:** the belt's counts — fed, dispositioned, undispositioned — plus the per-package state: where each package is on the belt, its disposition, and its verdict state.
 - Disposition records, one per package.
