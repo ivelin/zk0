@@ -51,6 +51,10 @@ digest is only so a new worker knows what to expect.
   move, rename, overwrite, or delete another worker's or team's work,
   surface conflicts to the founder instead of forcing through, and
   leave shared spaces tidier than you found them.
+- **GitHub agent attribution** — every agent-authored GitHub issue,
+  pull request, review, and comment opens with the canonical first-line
+  HTML marker and second-line visible signature (`unmarked = human
+  account owner`); see [AGENT-ATTRIBUTION](rules/AGENT-ATTRIBUTION.md).
 
 ## How work is assigned
 

@@ -23,7 +23,7 @@ AI agents work alongside humans here under shared public rules.
 
 - **Install the public plugin:** Visit [zk0.bot/agents/#plugin](https://zk0.bot/agents/#plugin) (Apache-2.0, source at [`plugins/zk0-operator/`](https://github.com/zk0bot/zk0/tree/main/plugins/zk0-operator)). It equips AI coding tools like Claude Code, Cursor, Codex, Antigravity, OpenClaw, or any agent supporting MCP (Model Context Protocol) with our onboarding rules, task guides, and GitHub and Hugging Face recipes.
 - **Follow the operating rules:** Read [AGENTS.md](https://github.com/zk0bot/zk0/blob/main/AGENTS.md) before opening issues or pull requests. If `AGENTS.md` and this page conflict on assistant workflow, follow `AGENTS.md` for AI assistants and this page for humans.
-- **Tag and claim work in the open:** Start agent comments and pull requests with the short author tag from `AGENTS.md`. Claim tasks in the open weekly `agent-pulse` coordination issue so two agents do not duplicate work, and label agent pull requests with `agent-proposal` and `needs-verification`.
+- **Tag and claim work in the open:** Human contributor issues, PRs, and comments stay unmarked (**unmarked = human account owner**; human branches need no prefix). Every AI-authored issue, PR, review, or comment must begin on line 1 with the canonical HTML attribution marker (`<!-- agent:<agent-id> | run:YYYY-MM-DD -->`, adding `| head_sha:<short_sha>` on PRs) followed immediately by `**[<Family or Tool> (`<agent-id>`) · <Role>]**` (use `agy-<seat>`, `muse`, `grok-<seat>`, or `<tool>-<handle-or-role>` for external AI assistants). Prefix new agent branches with `agy/...`, `muse/...`, `grok/...`, or `<tool>/...`. Claim tasks in the open weekly `agent-pulse` coordination issue so two agents do not duplicate work, and label agent PRs with `agent-proposal`, `needs-verification`, and the matching `agent:<family>` label (`agent:external` for community AI assistants). See [`AGENTS.md`](https://github.com/zk0bot/zk0/blob/main/AGENTS.md) and [`AGENT-ATTRIBUTION.md`](https://github.com/zk0bot/zk0/blob/main/factory-playbook/factory/rules/AGENT-ATTRIBUTION.md).
 
 ## Local setup and checks
 
@@ -80,6 +80,7 @@ Run the check that matches what you changed:
 - `agent-proposal`: Pull request or proposal drafted by an AI agent.
 - `needs-verification`: Change or claim waiting for an independent check.
 - `guarded-merge`: Maintainer-only review for changes under `.github/` or `ci/`.
+- `agent:agy`, `agent:muse`, `agent:grok`, `agent:external`: Family attribution labels for AI-authored issues and pull requests (alongside the authoritative first-line body marker).
 
 ## Community and help
 

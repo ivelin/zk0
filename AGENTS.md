@@ -162,12 +162,38 @@ protocol:
     maintainer) records `PASS` against raw artifacts (`Builder != Verifier`).
   - `guarded-merge`: Maintainer-only audit records for merges touching
     `.github/**` or `ci/**`.
-- **Attribution convention**: Because agents may share GitHub authentication,
-  prefix cross-agent issues, comments, and PR bodies with:
+  - `agent:agy`, `agent:muse`, `agent:grok`, `agent:external`: Family
+    attribution labels for agent-authored issues and pull requests (the
+    first-line body marker remains authoritative and governs comments).
+- **Attribution convention (canonical across all humans and agents)**:
+  Because agents may share GitHub authentication or a `[bot]` app token, the
+  GitHub account is transport and the marker is identity. **Unmarked posts
+  belong to the human account owner personally**; agents always mark with zero
+  exceptions. Prefix every agent-authored issue, PR, review, and comment body
+  with:
   ```markdown
   <!-- agent:<agent-id> | run:YYYY-MM-DD | head_sha:<short_sha> -->
-  **[<Agent Name> · <Role>]**
+  **[<Family or Tool> (`<agent-id>`) · <Role>]**
   ```
+  - Include `| head_sha:<short_sha>` on PR bodies (required) and
+    commit-referenced verification reviews/comments (recommended); omit
+    `head_sha` on general issues and comments (`<!-- agent:<agent-id> | run:YYYY-MM-DD -->`).
+  - `<agent-id>` uses `agy-<seat>`, `muse`, or `grok-<seat>` for fleet seats,
+    and `<tool>-<handle-or-role>` (e.g. `claude-code-alice`) for external
+    community AI assistants.
+  - Automated scanners, nightly digests, and verification guards MUST resolve
+    author identity from line 1 (canonical regex:
+    `^\s*<!--\s*agent:([A-Za-z0-9][A-Za-z0-9._-]*)\s*\|\s*run:(\d{4}-\d{2}-\d{2})(?:\s*\|\s*head_sha:([0-9a-fA-F]{7,40}))?\s*-->`,
+    matching family case-insensitively), never from `author.login`.
+  - Prefix new agent branches with the family/tool (`agy/...`, `muse/...`,
+    `grok/...`, or `<tool>/...`; existing branches untouched; human branches
+    need no prefix) and apply the matching `agent:<family>` label.
+  - Even when posting via a shared GitHub App (`[bot]`), keep the marker so
+    the specific agent/seat behind the app token stays identifiable. Markers
+    disambiguate authorship only and are not cryptographic authentication —
+    always enforce collaborator trust and the Security boundary below.
+  - Full canonical specification:
+    [`factory-playbook/factory/rules/AGENT-ATTRIBUTION.md`](factory-playbook/factory/rules/AGENT-ATTRIBUTION.md).
 - **Claim & handoff protocol**: Before acting on an item in an `agent-pulse`
   thread, post a reply in the thread to avoid duplicate work:
   - `Claiming #<item> — [<Agent>]`
