@@ -40,6 +40,17 @@ counts our open PRs across the working repos. The pr-shipping playbook
 runs both and prints their output into the todo artifact before any new PR
 opens.
 
-## Merge authority (founder ruling, 2026-12-12)
+## Merge authority (founder rulings, 2026-12-12 and 2026-12-15)
 
-A pull request with a recorded independent Verified PASS — the expert-panel approval route for design-bearing work, the separate-context verification for the rest — is merged without a founder decision card. The founder is asked only when a dispute cannot be reconciled, one item at a time. Waiting for a founder tap on an approved merge is a defect of the loop, not diligence. This is the merge instance of the panel-consensus authority: where the panel converges, Muse decides and acts.
+A pull request with a recorded independent `Verified PASS` — the expert-panel approval route for design-bearing or material work, or independent separate-context review for routine changes (`Builder != Verifier`; cross-family when material) — is merged without blocking on the founder. Waiting for a founder tap on an independently cleared merge is a defect of the loop, not diligence.
+
+**Exception-only founder escalation (founder ruling, 2026-12-15):** escalate to the founder **only** in the following two cases:
+
+1. **Unconditional founder-sign-off classes** (always escalate even if independent reviewers agree):
+   - changes to `.github/**` or `ci/**` (`guarded-merge` queue);
+   - releases, version tags, or breaking deployment/public-claim changes;
+   - changes to safety ceilings, `CERTIFIED-DATA-GATE`, or spend/legal-impacting commitments.
+2. **Doubt-triggered escalation** (for any other PR):
+   - any split panel, unresolved conflict, or residual doubt raised by an independent reviewer that the PR may cause a material or dangerous change.
+
+Where a PR touches none of the unconditional classes above and the independent reviewers converge cleanly with `Verified PASS` and zero doubt, the supervisor (Muse) or owning lane merges without blocking on the founder and propagates the update through the record.
