@@ -175,7 +175,6 @@ factory-playbook/
 │   ├── check_readme_tree.py      — verifies this map against the actual tree
 │   ├── check_stale_census.py     — stale-record detector on factory census JSON
 │   ├── CENSUS_INPUT_CONTRACT.md  — census JSON contract for the stale-record check
-│   ├── reconcile_rules.py        — reconciles the playbook against the internal rule registry, given its path
 │   ├── fixtures/                 — fixtures for automated playbook checks
 │   └── check_all.sh              — runs the whole check suite
 └── templates/

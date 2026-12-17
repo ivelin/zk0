@@ -149,29 +149,6 @@ record's header is newer than its body, or a blocker is reported again
 with no unblock outcome. `--self-test` runs the fixtures under
 `fixtures/stale_census/`.
 
-## `reconcile_rules.py` — registry reconciliation
-
-```
-python3 factory-playbook/tools/reconcile_rules.py --registry <path-to-registry-checkout>
-```
-
-The playbook is the published form of the factory's rules; a subset
-of them also lives in an internal rule registry, which is their
-source of record. This check proves the two have not drifted: for
-every registry rule it compares presence, state, scope, the operative
-sentence, and a hash of the normative body (the rule text after the
-frontmatter, excluding any trailing verification-record section,
-with the internal wording converted to the published public form by
-the substitution table documented in the script's header). Rules
-that exist only in the playbook are listed as published-only —
-informational, not failures; the registry is a growing subset.
-
-The registry is not part of this repository, so its path is always
-given explicitly with `--registry`; the playbook side defaults to
-the tree this copy of the script lives in. The same script also
-lives in the registry's own tools directory, where the defaults are
-reversed. Exits non-zero if any shared rule has drifted.
-
 ## `check_all.sh` — the whole suite
 
 ```
