@@ -579,7 +579,7 @@ a:hover { color: var(--amber-hover); }
   width: 100%;
   max-width: 100%;
   height: auto !important;
-  aspect-ratio: 1574 / 1180;
+  aspect-ratio: auto;
   object-fit: contain;
 }
 

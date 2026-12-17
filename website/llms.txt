@@ -15,7 +15,7 @@
 
 ## Onboarding & AI Agent Plugin
 
-- [Homepage](https://zk0.bot/): Visual overview of the zk0 Operator, community reactions (Austin Robotics HICAM talk & Flower × LeRobot posts), shared-training network, 3T + Trainer architecture, six-step training pipeline, public results, and Ways In.
+- [Homepage](https://zk0.bot/): Visual overview of the zk0 Operator, community reactions (F50 Physical AI Summit "Many Arms, One Brain" talk at UT Austin, Austin Robotics HICAM talk, & Flower × LeRobot posts), shared-training network, 3T + Trainer architecture, six-step training pipeline, public results, and Ways In.
 - [Onboard your agent — `/agents/#plugin`](https://zk0.bot/agents/#plugin): Agent onboarding page with the self-contained public `zk0-operator` v0.1.0 plugin, one-line `curl` install, copy-paste "Ask your bot" prompt, 5-step `AGENTS.md` operating guide, contributor roles, and FAQ.
 - [zk0 Operator Plugin Archive (`v0.1.0`)](https://zk0.bot/assets/plugins/zk0-operator-plugin-v0.1.0.tar.gz): Self-contained `.tar.gz` (`plugins/zk0-operator/` in `zk0bot/zk0`, Apache-2.0, public repo materials only).
 - [zk0 Operator Plugin Manifest (JSON)](https://zk0.bot/assets/plugins/zk0-operator-plugin-manifest.json): Machine-readable manifest with SHA-256 checksum, skill paths, connector guides, and rule URLs.

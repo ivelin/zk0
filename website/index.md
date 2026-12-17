@@ -114,8 +114,51 @@ permalink: /
   <section class="z-section" id="community">
     <div class="z-wrap">
       <p class="z-kicker">What people said</p>
-      <h2 class="z-h2">Reactions from our Austin talk and the open-robotics community.</h2>
-      <p class="z-section-lead">These posts followed our Austin Robotics talk at the HICAM robotics hub and our demo built with Flower and LeRobot, two open tools for shared robot training without sharing raw video.</p>
+      <h2 class="z-h2">Talks in Austin and reactions from the open-robotics community.</h2>
+      <p class="z-section-lead">Photos and community posts from our F50 Physical AI Summit talk at UT Austin, our Austin Robotics talk at the HICAM robotics hub, and our demo built with Flower and LeRobot, two open tools for shared robot training without sharing raw video.</p>
+      <article class="z-talk-feature">
+        <div class="z-talk-photo">
+          <img src="/assets/images/f50-talk-1-title-slide-wm.jpg" alt="Ivelin Ivanov presenting Many Arms, One Brain for zk0.bot at the F50 Physical AI Summit at UT Austin on Dec 3, 2026." width="1290" height="1290">
+        </div>
+        <div class="z-talk-body">
+          <div>
+            <div class="z-talk-tag">F50 Physical AI Summit &middot; UT Austin &middot; Dec 3, 2026</div>
+            <div class="z-quote-text">
+              <p>Thank you to David Cao and F50.AI for organizing such an amazing event, the Physical AI Summit at UT Austin, and inviting the Austin Robotics community.</p>
+              <p>Thank you to our Tech Talks speakers for sharing your technical work and sparking great conversations across the room: Charles Donly, Kimate Richards, Jon Olsen, <strong>Ivelin Ivanov</strong>, Hugo Ponte, Joyjit Roy, Victor Fang, Ph.D., Lior Kolnik, Jason Meaux, Ayush Dwivedi</p>
+            </div>
+          </div>
+          <div class="z-quote-foot">
+            <div class="z-quote-author">
+              <strong>Austin Robotics</strong>
+              <span>LinkedIn &middot; December 6, 2026</span>
+            </div>
+            <a class="z-quote-link" href="https://www.linkedin.com/posts/austin-robotics_thank-you-to-david-cao-and-f50ai-for-organizing-activity-7535388913469698049-PISR" target="_blank" rel="noopener noreferrer">View post on LinkedIn &#8599;</a>
+          </div>
+        </div>
+      </article>
+      <article class="z-talk-feature">
+        <div class="z-talk-photo">
+          <img src="/assets/images/f50-talk-3-audience-wide-wm.jpg" alt="Full room with the Austin Robotics banner watching Ivelin Ivanov present Many Arms, One Brain (One Desk vs. Many Desks slide) at the F50 Physical AI Summit at UT Austin on Dec 3, 2026." width="1290" height="968">
+        </div>
+        <div class="z-talk-body">
+          <div>
+            <div class="z-talk-tag">F50 Physical AI Summit &middot; Official Recap</div>
+            <div class="z-quote-text">
+              <p>RECAP: Austin delivered: our biggest Physical AI Summit yet.</p>
+              <p>On December 3, the F50 Physical AI Summit came home to UT Austin, where this movement started 14 months ago. We set a new high-water mark: 430 registered attendees &middot; 56 speakers &middot; 50 investors &middot; 23 live demo tables: drones, robots, UGVs and chips &middot; 7 Startup Showcase companies.</p>
+              <p>And thank you to our sponsor TriNet and our co-hosts: Physical AI Builders, The AI Space Podcast, Austin Robotics, Long 100, Austin - San Antonio Entrepreneurs and the Texas AI Alliance.</p>
+            </div>
+          </div>
+          <div class="z-quote-foot">
+            <div class="z-quote-author">
+              <strong>F50.AI</strong>
+              <span>LinkedIn &middot; December 4, 2026</span>
+            </div>
+            <a class="z-quote-link" href="https://www.linkedin.com/posts/f50_recap-austin-delivered-biggest-physical-activity-7534668857404252160-y6Ir" target="_blank" rel="noopener noreferrer">View post on LinkedIn &#8599;</a>
+          </div>
+        </div>
+      </article>
       <article class="z-talk-feature">
         <div class="z-talk-photo">
           <img src="/assets/images/austin-robotics-hicam-talk-wm.jpg" alt="Packed room of over 200 builders at the Austin Robotics meetup at HICAM watching the Decentralized Robotics AI / LeRobot presentation." width="1574" height="1180">
