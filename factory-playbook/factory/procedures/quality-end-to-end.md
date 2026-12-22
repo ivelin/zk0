@@ -58,6 +58,15 @@ fallback routes instead of stopping, and capacity claims are made
 only through the executable check specified in
 [judge-capacity-check.md](judge-capacity-check.md).
 
+For large, rate-tolerant bulk pools (such as large training corpora)
+that clear the economic and homogeneity trigger, cross-family judging
+may scale through the calibrated tiered-sampling standard in
+[TIERED-JUDGING-STANDARD.md](../rules/TIERED-JUDGING-STANDARD.md):
+100% full-fidelity frontier Tier-1 judging paired with a blind, seeded,
+stratified cross-family Tier-2 audit, independent adjudication, and
+pre-registered escalation — while evaluation sets, safety gates, and
+high-risk census strata remain 100% two-judge cross-family.
+
 ## Independent verification
 
 The builder never certifies its own work. Any new claim, result, or

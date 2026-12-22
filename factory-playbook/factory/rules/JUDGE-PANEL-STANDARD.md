@@ -27,6 +27,7 @@ operative: Certification panels run two blind judges from different model famili
 - Segments that cannot be camera-checked are certified on the
   telemetry path. The rubric states both paths explicitly.
 - A single-judge verdict is never final.
+- **Tiered Judging at Scale:** For large, rate-tolerant repetitive pools that meet the trigger and census carve-out rules (excluding evaluation/holdout sets, safety-shaped gates, provenance-broken strata, and new-line qualification lots), cross-family verification may operate under the calibrated tiered-sampling standard in [TIERED-JUDGING-STANDARD.md](TIERED-JUDGING-STANDARD.md).
 
 ## Advisory screener
 
