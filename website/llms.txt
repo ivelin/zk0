@@ -8,14 +8,16 @@
 - Public Hugging Face inventory under `zk0bot` (counted Dec 14, 2026): **18 experimental models, 27 task datasets, and 3 packs of 3D simulation objects** (https://huggingface.co/zk0bot), alongside our earlier shared-training prototype hosted under `ivelin/zk0-smolvla-fl`.
 - Simulation baseline to beat: our first shared model solved **0 of 20** tabletop robot-arm tasks in 3D physics simulation. Training across diverse real desktop robot arms is next.
 
-## Open Code & Data (Primary Public Repositories)
+## Open Code, Hardware & Data (Primary Public Repositories)
 
 - [GitHub — `zk0bot/zk0`](https://github.com/zk0bot/zk0): Apache-2.0 robot-training software, factory playbook, `AGENTS.md`, `RESULTS.md`, and `plugins/zk0-operator/`.
+- [GitHub — `zk0bot/tx-101` (`rc2-physics-true-2026-12-20`)](https://github.com/zk0bot/tx-101): Floor 7 Hardware Design & Prototyping — TX-101 ("The PC of robotics. Personal Autonomous Robot."), first open design of our 6-DOF coaxial-belt robot-arm program. RC2 design release candidate tested in MuJoCo 4.2.0 (`DESIGN.md`, `DECISIONS.md`, preliminary `BOM.md`, `simulation/`, static `viewer/`); physical bench tests (gates `G2`–`G15`) remain open (not a built or shipping robot).
+- [Hugging Face — `zk0bot/tx-101-media`](https://huggingface.co/datasets/zk0bot/tx-101-media): TX-101 RC2 physics simulation renders, belt close-ups, and x-ray simulation videos.
 - [Hugging Face — `zk0bot`](https://huggingface.co/zk0bot): 18 experimental models, 27 task datasets, and 3 collections (verified Dec 14, 2026) — SmolVLA checkpoints, quality-checked recordings, and CC BY 4.0 simulation assets.
 
 ## Onboarding & AI Agent Plugin
 
-- [Homepage](https://zk0.bot/): Visual overview of the zk0 Operator, community reactions (F50 Physical AI Summit "Many Arms, One Brain" talk at UT Austin, Austin Robotics HICAM talk, & Flower × LeRobot posts), shared-training network, 3T + Trainer architecture, six-step training pipeline, public results, and Ways In.
+- [Homepage](https://zk0.bot/): Visual overview of the zk0 Operator, community reactions (F50 Physical AI Summit "Many Arms, One Brain" talk at UT Austin, Austin Robotics HICAM talk, & Flower × LeRobot posts), shared-training network, 3T + Trainer architecture, six software floors plus Floor 7 open hardware design (including TX-101 RC2 click-to-load MuJoCo 4.2.0 WebAssembly viewer, requiring WebGL 2), public results, and Ways In.
 - [Onboard your agent — `/agents/#plugin`](https://zk0.bot/agents/#plugin): Agent onboarding page with the self-contained public `zk0-operator` v0.1.0 plugin, one-line `curl` install, copy-paste "Ask your bot" prompt, 5-step `AGENTS.md` operating guide, contributor roles, and FAQ.
 - [zk0 Operator Plugin Archive (`v0.1.0`)](https://zk0.bot/assets/plugins/zk0-operator-plugin-v0.1.0.tar.gz): Self-contained `.tar.gz` (`plugins/zk0-operator/` in `zk0bot/zk0`, Apache-2.0, public repo materials only).
 - [zk0 Operator Plugin Manifest (JSON)](https://zk0.bot/assets/plugins/zk0-operator-plugin-manifest.json): Machine-readable manifest with SHA-256 checksum, skill paths, connector guides, and rule URLs.

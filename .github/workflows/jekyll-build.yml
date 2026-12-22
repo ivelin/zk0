@@ -42,12 +42,48 @@ jobs:
         with:
           path: ./_site/
 
+      - name: Upload built site for viewer tests
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-site
+          path: ./_site/
+          retention-days: 1
+
+  viewer-tests:
+    name: TX-101 Viewer CI Tests
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download built site
+        uses: actions/download-artifact@v4
+        with:
+          name: built-site
+          path: ./_site
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run TX-101 viewer verification suite
+        run: |
+          node scripts/test_tx101_viewer_ci.mjs --site-dir ./_site
+
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, viewer-tests]
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

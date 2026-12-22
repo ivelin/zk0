@@ -57,7 +57,9 @@
           },
           "sameAs": [
             "https://github.com/zk0bot/zk0",
+            "https://github.com/zk0bot/tx-101",
             "https://huggingface.co/zk0bot",
+            "https://huggingface.co/datasets/zk0bot/tx-101-media",
             "https://x.com/ivelini",
             "https://discord.gg/dhMnEne7RP"
           ]
@@ -90,6 +92,7 @@
       ]
     }
     </script>
+    <noscript><style>.z-tx-js-only { display: none !important; }</style></noscript>
     <script>
       (function () {
         try {
@@ -98,6 +101,7 @@
         } catch (e) {}
       })();
     </script>
+    <script defer src="{{ '/assets/js/tx101-viewer-loader.js' | relative_url }}"></script>
   </head>
   <body class="zk0-home">
     {{ content }}
