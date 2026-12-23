@@ -331,6 +331,15 @@ zk0bot uses native Flower CLI + tmux for persistence. For custom setups:
 - `WANDB_API_KEY`: Weights & Biases API key
 - `ZK0_SERVER_URL`: Custom server URL (default: auto-discovery)
 
+## Reproducible SO-101 Autonomous Bench
+
+Setting up a physical **SO-101** real-world data, safety, and local-eval bench?
+See [`docs/SO101-AUTONOMOUS-BENCH.md`](SO101-AUTONOMOUS-BENCH.md) for the
+reproducible guide (no wrist camera, `20 Hz` enriched LeRobot v3.0 schema,
+table geofence & conjunction collision guard, zero-wear `systemd --user`
+shutdown hook, fail-closed privacy gate, and open-source-first collaboration
+paths via [zk0.bot](https://zk0.bot)).
+
 ## Contributing
 
 We welcome contributions to improve the zk0 platform:
