@@ -5,7 +5,7 @@
   <title>{{ page.title | default: site.title | escape }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <link rel="canonical" href="{% if page.canonical_url %}{{ page.canonical_url }}{% else %}{{ site.url }}{{ page.url | replace: 'index.html', '' }}{% endif %}">
   <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ "/sitemap.xml" | relative_url }}">
   <link rel="alternate" type="text/plain" title="LLMs.txt" href="{{ "/llms.txt" | relative_url }}">
   <meta property="og:site_name" content="zk0">

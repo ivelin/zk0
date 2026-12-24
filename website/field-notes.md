@@ -14,6 +14,7 @@ These notes track what we tested, what failed, and what we changed. In our Study
 
 ## Published Engineering Write-Ups
 
+- [**SO-101 Pick and Place Without the Leader Arm**](/throw-the-leader-arm-away/): driving an SO-101 follower arm with two fixed USB cameras, Placo IK, and STS3215 servo feedback—no leader arm required.
 - [**Frontier Models Became Robot Teachers**](/frontier-models-became-robot-teachers/): how we used top general-purpose AI models to audit hundreds of task videos, compare 15 shared-training setups, test whether trained models actually finish tasks, and break hard tasks into simpler steps.
 - [**The Week Our Training Box Died Three Times**](/the-week-our-training-box-died-three-times/): three times in four days, our training machine froze dead. Here is what killed it, how we found out, and what fixed it.
 - [**47× Too Much Force. Five Passes Flipped. One Dangling Mug.**](/open-source-robotics-simulators-physics-engines-object-libraries/) — we tested six 3D physics simulators for the SO-101 desktop robot arm, caught one that let a mug dangle using 47× more grip force than the real arm can exert, and built a grasp check that overturned all 5 of our previously passing scenes to FAIL.
