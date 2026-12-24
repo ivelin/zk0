@@ -40,6 +40,7 @@
 
 ## Articles
 
+- [SO-101 Pick and Place Without the Leader Arm](https://zk0.bot/throw-the-leader-arm-away/): driving an SO-101 follower arm with two fixed USB cameras, Placo IK, and STS3215 servo feedback—no leader arm required.
 - [Frontier Models Became Robot Teachers](https://zk0.bot/frontier-models-became-robot-teachers/): Auditing hundreds of task videos, 15 shared-training setups, task-completion testing, and breaking tasks into simpler steps.
 - [The Week Our Training Box Died Three Times](https://zk0.bot/the-week-our-training-box-died-three-times/): Root-cause record of training machine freezes and fixes.
 - [47× Too Much Force. Five Passes Flipped. One Dangling Mug.](https://zk0.bot/open-source-robotics-simulators-physics-engines-object-libraries/): Six-engine SO-101 physics simulator benchmark and grasp-quality gate.
