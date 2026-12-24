@@ -16,7 +16,7 @@ permalink: /
       <a href="#network">How it works</a>
       <a href="#hardware">Hardware</a>
       <a href="/evidence/">Public Results</a>
-      <a href="/field-notes/">Field notes</a>
+      <a href="/field-notes/">Articles</a>
       <a href="/crew/">Crew</a>
       <a href="/agents/">For Agents</a>
       <a href="https://github.com/zk0bot/zk0">GitHub</a>
@@ -31,7 +31,7 @@ permalink: /
     <a href="#network">How it works</a>
     <a href="#hardware">Hardware</a>
     <a href="/evidence/">Public Results</a>
-    <a href="/field-notes/">Field notes</a>
+    <a href="/field-notes/">Articles</a>
     <a href="/crew/">Crew</a>
     <a href="/agents/">For Agents</a>
     <a href="https://github.com/zk0bot/zk0">GitHub</a>
@@ -51,6 +51,7 @@ permalink: /
         <div class="z-hero-cta">
           <a class="z-btn z-btn-primary" href="#ways-in" id="z-hero-join">Join the network</a>
           <a class="z-hero-sublink" href="#evidence">See our test results &rarr;</a>
+          <a class="z-hero-sublink" href="#subscribe">Get email updates &rarr;</a>
         </div>
       </div>
       <div class="z-hero-media">
@@ -123,6 +124,24 @@ permalink: /
       <a href="#hardware">TX-101 Hardware (RC2)</a>
       <span class="z-strip-sep" aria-hidden="true">/</span>
       <a href="https://huggingface.co/zk0bot">Models &amp; datasets on Hugging Face</a>
+    </div>
+  </section>
+  <section class="z-section z-article-callout" id="featured-article" aria-labelledby="z-featured-article-title">
+    <div class="z-wrap">
+      <article class="z-article-feature">
+        <a class="z-article-photo" href="/throw-the-leader-arm-away/">
+          <img src="/docs/images/throw-the-leader-arm-away/linkedin-og-1200x630-zk0.jpg" alt="SO-101 follower arm on the bench, trained for autonomous pick-and-place without a leader arm." width="1200" height="630">
+        </a>
+        <div class="z-article-body">
+          <p class="z-kicker">Featured Article &middot; Field Notes</p>
+          <h2 class="z-h2" id="z-featured-article-title">Throw the Leader Arm Away: SO-101 Pick-and-Place Without Teleop</h2>
+          <p class="z-section-lead">How we trained an autonomous SO-101 pick-and-place policy from physics simulation without a leader arm or human teleoperation.</p>
+          <div class="z-article-cta">
+            <a class="z-btn z-btn-primary" href="/throw-the-leader-arm-away/">Read the article &rarr;</a>
+            <a class="z-hero-sublink" href="/field-notes/">All articles &amp; field notes &rarr;</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
   <section class="z-section" id="community">
@@ -480,7 +499,7 @@ permalink: /
       </div>
       <div class="z-deep-links">
         <a class="z-chip-link" href="/evidence/">Public results &amp; downloads &rarr;</a>
-        <a class="z-chip-link" href="/field-notes/">Engineering notes &rarr;</a>
+        <a class="z-chip-link" href="/field-notes/">Articles &amp; field notes &rarr;</a>
         <a class="z-chip-link" href="/crew/">Who builds and checks this &rarr;</a>
         <a class="z-chip-link" href="https://github.com/zk0bot/zk0/blob/main/RESULTS.md">Full results log on GitHub &rarr;</a>
       </div>
@@ -508,6 +527,7 @@ permalink: /
           <button class="z-door-action" type="button" data-door="Invent a task">Share a task idea &rarr;</button>
         </div>
       </div>
+      <p class="z-ways-follow"><a href="#subscribe">Not ready to run a node? Subscribe for free updates &rarr;</a></p>
       <div class="z-register-panel">
         <div class="z-register-head">
           <div>
@@ -557,6 +577,26 @@ permalink: /
       </div>
     </div>
   </section>
+  <section class="z-section z-section-alt" id="subscribe">
+    <div class="z-wrap z-subscribe-wrap">
+      <p class="z-kicker">Follow the project</p>
+      <h2 class="z-h2">Subscribe to updates</h2>
+      <p class="z-section-lead">Not ready to run a node yet? Get a note when we publish a new field note or benchmark. No GitHub issue, and we never post your email.</p>
+      <form class="z-newsletter-form" id="z-newsletter-form" action="https://www.pirin.ai/insights#subscribe" method="get">
+        <div class="z-field">
+          <label for="z-newsletter-email">Email</label>
+          <input type="email" id="z-newsletter-email" name="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="z-hp" aria-hidden="true">
+          <label for="z-newsletter-website">Website</label>
+          <input type="text" id="z-newsletter-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="z-btn z-btn-primary" id="z-newsletter-submit" type="submit">Subscribe</button>
+      </form>
+      <p class="z-newsletter-status" id="z-newsletter-status" role="status" aria-live="polite"></p>
+      <p class="z-note">Free updates when we publish a new field note or benchmark. Double opt-in via Pirin.ai Insights; unsubscribe anytime. Prefer the form on Pirin? <a href="https://www.pirin.ai/insights#subscribe">Subscribe on Pirin.ai Insights</a>.</p>
+    </div>
+  </section>
 </main>
 
 <footer class="z-footer">
@@ -569,7 +609,8 @@ permalink: /
       <ul class="z-footer-links">
         <li><a href="#hardware">TX-101 Hardware</a></li>
         <li><a href="/evidence/">Public Results</a></li>
-        <li><a href="/field-notes/">Field notes</a></li>
+        <li><a href="/field-notes/">Articles</a></li>
+        <li><a href="#subscribe">Newsletter</a></li>
         <li><a href="/crew/">Crew</a></li>
         <li><a href="/docs/INSTALLATION.html">Installation</a></li>
         <li><a href="/docs/ARCHITECTURE.html">Architecture</a></li>

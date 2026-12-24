@@ -1354,6 +1354,82 @@ a:hover { color: var(--amber-hover); }
   cursor: pointer;
 }
 
+.z-article-callout {
+  padding: 36px 0 28px;
+}
+
+.z-article-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--hero-shadow);
+}
+
+.z-article-photo {
+  display: block;
+  background: var(--hero-frame-bg);
+}
+
+.z-article-photo img {
+  width: 100%;
+  height: auto !important;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+}
+
+.z-article-body {
+  padding: 22px 22px 24px;
+}
+
+.z-article-body .z-h2 { margin-bottom: 10px; }
+.z-article-body .z-section-lead { margin-bottom: 18px; }
+
+.z-article-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.z-ways-follow {
+  margin: 0 0 20px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.z-subscribe-wrap { max-width: 720px; }
+
+.z-newsletter-form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  align-items: end;
+  margin: 0 0 12px;
+}
+
+.z-newsletter-form .z-field { margin: 0; }
+
+.z-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.z-newsletter-status {
+  min-height: 1.4em;
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  color: var(--text-2);
+}
+
+.z-newsletter-status.is-ok { color: var(--cyan); }
+.z-newsletter-status.is-error { color: var(--amber); }
+
 .z-note {
   margin: 0;
   font-size: 0.85rem;
@@ -1463,7 +1539,7 @@ a:hover { color: var(--amber-hover); }
   .z-wrap { padding: 0 32px; }
   .z-strip-sep { display: inline; }
   .z-open-grid { grid-template-columns: repeat(2, 1fr); }
-  .z-network-frame, .z-arch-frame, .z-factory-art, .z-talk-feature, .z-tx-viewer-card, .z-tx-closeup-frame { border-radius: 14px; }
+  .z-network-frame, .z-arch-frame, .z-factory-art, .z-talk-feature, .z-article-feature, .z-tx-viewer-card, .z-tx-closeup-frame { border-radius: 14px; }
   .z-tx-bar {
     flex-direction: row;
     align-items: center;
@@ -1510,6 +1586,19 @@ a:hover { color: var(--amber-hover); }
     gap: 40px;
   }
   .z-open-grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .z-article-feature {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: stretch;
+  }
+  .z-article-body {
+    padding: 28px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .z-newsletter-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
   .z-tx-detail-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: 24px;

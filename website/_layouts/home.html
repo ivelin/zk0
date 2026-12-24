@@ -187,6 +187,56 @@
             window.open(url, '_blank', 'noopener');
           });
         }
+        var newsForm = document.getElementById('z-newsletter-form');
+        if (newsForm) {
+          newsForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var emailEl = document.getElementById('z-newsletter-email');
+            var websiteEl = newsForm.querySelector('input[name="website"]');
+            var submitBtn = document.getElementById('z-newsletter-submit');
+            var statusEl = document.getElementById('z-newsletter-status');
+            var email = emailEl ? emailEl.value.trim() : '';
+            var website = websiteEl ? websiteEl.value : '';
+            var fallback = 'https://www.pirin.ai/insights#subscribe';
+            function setStatus(msg, kind) {
+              if (!statusEl) return;
+              statusEl.textContent = msg;
+              statusEl.className = 'z-newsletter-status' + (kind ? ' is-' + kind : '');
+            }
+            if (!email) {
+              setStatus('Enter an email address, or subscribe on Pirin.ai Insights.', 'error');
+              return;
+            }
+            if (submitBtn) submitBtn.disabled = true;
+            setStatus('Subscribing...', '');
+            fetch('https://www.pirin.ai/api/insights-subscribe', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email: email, website: website })
+            }).then(function (res) {
+              return res.json().then(function (data) {
+                return { ok: res.ok, data: data || {} };
+              }).catch(function () {
+                return { ok: res.ok, data: {} };
+              });
+            }).then(function (result) {
+              if (result.ok && result.data.success) {
+                setStatus('Check your email to confirm. We only add you after you click the confirmation link.', 'ok');
+                if (emailEl) emailEl.value = '';
+              } else if (statusEl) {
+                statusEl.innerHTML = 'Could not subscribe right now. Use the form on <a href="' + fallback + '">Pirin.ai Insights</a>.';
+                statusEl.className = 'z-newsletter-status is-error';
+              }
+            }).catch(function () {
+              if (statusEl) {
+                statusEl.innerHTML = 'Could not reach the signup service. Use the form on <a href="' + fallback + '">Pirin.ai Insights</a>.';
+                statusEl.className = 'z-newsletter-status is-error';
+              }
+            }).then(function () {
+              if (submitBtn) submitBtn.disabled = false;
+            });
+          });
+        }
       })();
     </script>
   </body>
