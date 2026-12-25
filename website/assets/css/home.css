@@ -1590,6 +1590,9 @@ a:hover { color: var(--amber-hover); }
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     align-items: stretch;
   }
+  .z-article-photo img {
+    height: 100% !important;
+  }
   .z-article-body {
     padding: 28px 30px;
     display: flex;
