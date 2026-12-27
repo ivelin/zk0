@@ -43,23 +43,84 @@ has set them; otherwise the target is marked not yet ruled.
 - **Target:** not yet ruled. Battery sizes follow their preregistered
   designs; no factory-wide repetition count has been ruled.
 
-## Chained-run pass rate against the bar
+## Chained-run pass rate against the bar (Qualification Standard)
 
-- **Computation:** share of chained whole-task runs — planning,
-  navigation, and driving together — that succeed end to end.
-- **Source:** chained evaluation reports, with decision traces for
-  failure attribution.
-- **Target (the bar):** 80% chained whole-task success (source: the
-  PRIM-001 decision set, ruling of 2026-12-02; status: provisional).
-  Component results do not substitute for this measure.
-- **Headline rule:** in every Floor 4 readout, the headline is this
-  chained whole-task completion figure, on camera-checkable episodes.
-  A highest-milestone, mean-progress, or segment-completion number is
-  not the headline and is not composability evidence; where one of
-  those numbers is printed, it is labelled diagnostic, and the
-  completion figure appears in the same readout. (CurrentDojo panel
-  consensus C1, 2026-12-12; the bar above is unchanged — no external
-  figure is adopted in its place.)
+- **Computation:** share of continuous whole-task plan-following runs —
+  a Driver executing the ordered, back-to-back segment prompts that
+  represent a task's solution in one scene with **zero resets between
+  segments** — that achieve whole-task PASS under the governing
+  whole-task judging brief (clean seating/engagement, gripper
+  open/released, clean disengagement, contact-free settle tail, no
+  post-release undo), reported alongside **mandatory per-segment
+  boundary attribution** (which transition failed and the re-entry state
+  at each boundary).
+- **Source:** chained evaluation reports, with per-segment boundary
+  attribution and decision traces for failure localization.
+- **Target (the qualification bar):** **≥50% pooled chained whole-task
+  completion over ≥500 chains**, with **≥40% per-task floor** (source:
+  founder ruling, 2026-12-25,
+  `rules/FULL-TASK-QUALIFICATION-STANDARD.md`; supersedes the earlier
+  provisional 80% PRIM-001 figure of 2026-12-02 until revised through a
+  formal panel and preregistration update).
+- **Qualification & diagnostics rule:** this chained whole-task
+  completion figure is **THE sole qualification standard** for Driver
+  checkpoints, Planner/Navigator claims that depend on Driver execution,
+  and architecture/training cell KEEP decisions. Segment-level,
+  per-primitive, highest-milestone, or mean-progress numbers are
+  **diagnostics only** — never presented as qualification, passing, or
+  certification on any surface, never grandfathered, and always
+  explicitly labelled diagnostic alongside the chained completion figure
+  (or **UNQUALIFIED** when no chained readout exists yet). A cell that
+  improves segment scores without improving chained whole-task
+  completion is **not a KEEP**.
+
+## Frontier virtual-driver ceiling pass rate (Segment Thesis QA)
+
+- **Computation:** intent-to-treat (ITT) share of stitched end-to-end
+  full-task replays excluding unresolved infrastructure-class exits
+  (`whole_task_PASS / (scenes_attempted − INFRA_EXHAUSTED − INCOMPLETE_TIME)`)
+  — produced by a frontier virtual driver executing the identical
+  qualification plans **one segment at a time** under strict interface
+  parity (current camera views — plus robot-intrinsic proprioception
+  where the real Driver receives it — and current segment prompt only,
+  memoryless, no privileged scene or object state, zero resets,
+  achieved-state chaining across borders,
+  per-segment video and telemetry recorded and stitched continuously) —
+  ruled whole-task PASS by an **independent two-family judging panel**
+  reading full video (and required end-state telemetry where configured)
+  under the governing whole-task brief (including the no-undo settle
+  tail). Published alongside the strict sensitivity bound retaining both
+  `INFRA_EXHAUSTED` voids and `INCOMPLETE_TIME` wall-guard exits as
+  failures (`whole_task_PASS / scenes_attempted`), the three-way
+  per-border attribution breakdown (`Infrastructure` / `Plan/Contract`
+  / `Subject/Execution`, plus secondary scene-level `mixed`
+  compound-cause annotations when distinct infrastructure and execution
+  failures co-occur), border-failure and recovery co-statistics when
+  continuation mode is active, the per-scene **three-way split** against
+  candidate Driver panel verdicts (both pass / ceiling-only / neither),
+  and per-segment boundary attribution logs. Every ceiling readout must
+  explicitly distinguish a **segment-contract ceiling** from a
+  **whole-task search ceiling**, label any cap- or timeout-starved run
+  as a **starved lower bound** rather than a ceiling, and publish
+  mandatory funnel telemetry (turns and steps consumed vs. caps,
+  cap/stall/wall-guard/timeout termination rates, false completion
+  declarations, attempt counts with `pass@1` vs. `pass@k` where resets
+  are permitted, and stage-by-stage capture conversion funnels)
+  alongside headline rates. Border verdicts are
+  diagnostics/process gates only — never headline qualification rates and
+  never a substitute for standalone `Leg 2` segment certification.
+  Mechanical scorer outputs are supporting evidence only; the whole-task
+  panel's verdict is the result of record.
+- **Source:** frontier ceiling QA reports, stitched replay blind packs,
+  independent two-family panel verdict records, start-state-blind
+  adjudication logs, and per-segment boundary attribution logs
+  (`rules/SEGMENT-THESIS-AND-CEILING-QA.md`).
+- **Target:** diagnostic ceiling bar (not a checkpoint qualification
+  score); separates plan/segmentation defects (`neither pass`) from
+  Driver capability gaps (`ceiling-only pass`). **Standing re-run
+  rule:** re-run whenever the segment vocabulary, cutter, or judging
+  brief changes materially (auditor rules on materiality per the seal
+  registry; founder rulings, 2026-12-25 & 2026-12-26).
 
 ## Skeleton items
 

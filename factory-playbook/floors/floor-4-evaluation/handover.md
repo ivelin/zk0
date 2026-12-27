@@ -52,8 +52,22 @@
 
 ### To decision-makers
 
-- **What:** chained end-to-end results against the registered bar, and
-  battery statistics, each labelled as measurement.
-- **Gate:** no readout from this floor is worded as a certification.
-  Battery results are statistics; chained results judge composability;
-  neither certifies training data or a component.
+- **What:** continuous chained whole-task plan-following results against
+  the registered qualification bar (≥50% pooled over ≥500 chains, ≥40%
+  per task, zero resets, mandatory per-segment boundary attribution),
+  frontier virtual-driver ceiling QA verdicts and three-way splits
+  (`rules/SEGMENT-THESIS-AND-CEILING-QA.md`), plus battery statistics
+  and diagnostic-labelled segment breakdowns.
+- **Gate:** `rules/FULL-TASK-QUALIFICATION-STANDARD.md`,
+  `rules/SEGMENT-THESIS-AND-CEILING-QA.md`, and
+  `rules/SELF-CONTAINED-SEGMENT-PROMPTS.md` (founder rulings,
+  2026-12-25). No checkpoint, cell, or Planner/Navigator claim depending
+  on Driver execution is called qualified or KEEP on segment evidence
+  alone; checkpoints without a chained readout are labelled
+  **UNQUALIFIED**; ceiling QA verdicts rest on independent two-family
+  panel reads of stitched full-video replays and re-trigger on any
+  material vocabulary, cutter, or brief change (auditor rules on
+  materiality per the seal registry); any readout served under
+  non-self-contained prompts carries suspended capability attribution
+  until re-run under valid prompts; no readout is worded as a data
+  certification.

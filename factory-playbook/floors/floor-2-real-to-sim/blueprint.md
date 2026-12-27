@@ -69,10 +69,17 @@ Target beyond the counts above: not yet ruled.
    then solver, then segmentation, then panels last. Panels judge finished
    packages; they are not a debugging tool for scenes that have not passed
    the earlier stages.
-6. **Segmentation belt.** Recorded sim material is segmented into
-   panel-ready packages. The belt's state is counted as fed versus
-   dispositioned versus undispositioned, and packaged-but-unpaneled clips
-   are visible backlog, not invisible inventory.
+6. **Segmentation belt and prompt curation.** Recorded sim material is
+   segmented into panel-ready packages. The belt's state is counted as
+   fed versus dispositioned versus undispositioned, and
+   packaged-but-unpaneled clips are visible backlog, not invisible
+   inventory. Every curated segment prompt must satisfy the
+   self-containment and human-executability standard
+   ([SELF-CONTAINED-SEGMENT-PROMPTS.md](../floor-4-evaluation/rules/SELF-CONTAINED-SEGMENT-PROMPTS.md))
+   — identifying every referent visually, stating the end state and
+   contact allowance, matching the certified dialect, and failing loudly
+   rather than substituting placeholder labels (see the Garbage Register
+   curation anti-example in that rule).
 7. **Enrichments.** Per-episode appearance fits (for example Gaussian
    splats) run as standing idle-fill work on spare capacity. Enrichment
    assets are never training data directly.
@@ -103,3 +110,8 @@ Target beyond the counts above: not yet ruled.
   producing nothing certifiable. The zero-yield circuit breaker (rule
   `THREE-LAYER-INTAKE`) stops that work until the cause is fixed at the
   scene or solver level.
+- It does not emit simplified, placeholder-defaulted, or
+  non-self-contained segment prompts. Any curation step that cannot
+  identify a referent visually from prompt plus camera views alone fails
+  loudly instead of silently degrading output
+  ([SELF-CONTAINED-SEGMENT-PROMPTS.md](../floor-4-evaluation/rules/SELF-CONTAINED-SEGMENT-PROMPTS.md)).

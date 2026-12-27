@@ -35,7 +35,26 @@ because the dataset it arrived in is generally good.
 Certification evidence is the full record of the item — for a
 recorded episode, the full video from all cameras plus the full
 physics or motion telemetry where it exists — judged against the
-task's own success condition.
+task's own success condition. For segmented data, certification runs
+through **three ordered blocking legs** under
+[LEG0-AMBIGUITY-SCREEN.md](../rules/LEG0-AMBIGUITY-SCREEN.md) and
+[TWO-LEG-SEGMENT-CERTIFICATION.md](../rules/TWO-LEG-SEGMENT-CERTIFICATION.md):
+**Leg 0 (Ambiguity Screen)** — a blind fresh-context frontier checker
+receiving only the prompt and starting camera frames, failing closed
+into the minimal-touch enrichment pass whenever referent or destination
+is not uniquely identifiable (never substituting for Leg 2) —
+**Leg 1 (Review)** — cross-family two-judge review of the recorded
+demonstration against the prompt — AND **Leg 2 (Blind Execution)** — a
+blind frontier model executing the segment from prompt and current
+camera views alone (memoryless, no plan or scene files), certified by a
+blind judge from a different model family. The separate prompt-quality
+flag is abolished; executability lives inside certification, and every
+count must state explicitly which canonical leg-status label it reflects
+(**`authored pending certification`**, **`Leg 0`**, **`Leg 1 only`**,
+**`Leg 0 + Leg 1`**, or **`Leg 0 + Leg 1 + Leg 2`**). Silent placeholder
+simplification is a disqualifying curation
+defect recorded as the canonical Garbage Register anti-example in
+[SELF-CONTAINED-SEGMENT-PROMPTS.md](../../floors/floor-4-evaluation/rules/SELF-CONTAINED-SEGMENT-PROMPTS.md).
 
 ## Two-judge panels
 
