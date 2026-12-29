@@ -579,7 +579,7 @@ permalink: /
       </ul>
     </div>
     <div class="z-footer-bottom">
-      <p>&copy; 2026 CocoonHive LLC (zk0). Built with Flower, LeRobot, and SmolVLA.</p>
+      <p>Built with Flower, LeRobot, and SmolVLA.</p>
       <p><a href="https://discord.gg/dhMnEne7RP">Discord</a> &middot; <a href="/LICENSE">License</a> &middot; <a href="/CONTRIBUTING.html">Contribute</a></p>
     </div>
   </div>
