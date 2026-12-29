@@ -1,7 +1,7 @@
 {
   "name": "zk0-operator",
   "version": "0.1.0",
-  "description": "Public AI agent plugin for joining and contributing to zk0 (zk0bot/zk0) — includes the AGENTS.md onboarding contract, node-operator workflow, independent verification checklist, and public GitHub / Hugging Face connectors.",
+  "description": "Public AI agent plugin for joining and contributing to zk0 (zk0bot/zk0) — includes onboarding, node-operator, independent verifier, tool-selection-gate, zk0-sota-robotics-stack, and zk0-certified-asset-and-privacy-gate skills plus public GitHub / Hugging Face connectors. Code and docs are Apache-2.0; simulation assets on Hugging Face are CC-BY-4.0.",
   "author": {
     "name": "zk0",
     "url": "https://zk0.bot"
@@ -40,6 +40,21 @@
       "name": "zk0-verifier",
       "path": "skills/zk0-verifier/SKILL.md",
       "description": "Independent separate-context verification of zk0 PRs and public claims against raw artifacts, provenance marks (sim-trained / sim-validated / real-validated), and RESULTS.md."
+    },
+    {
+      "name": "tool-selection-gate",
+      "path": "skills/tool-selection-gate/SKILL.md",
+      "description": "Domain-agnostic 60-second pre-build gate ('No Heuristic Before SOTA Lookup'): hard constraint filtering, pre-registered quality-floor tripwires, stdlib scripts/tool_selection_gate.py checker, and weekly scout / monthly first-Monday refresh cadence."
+    },
+    {
+      "name": "zk0-sota-robotics-stack",
+      "path": "skills/zk0-sota-robotics-stack/SKILL.md",
+      "description": "Vetted MIT/Apache-2.0 robotics SOTA defaults, MacBook Air 16 GB / 24 GB zero-CUDA profiles, disqualified license/portability traps, and quality-floor tripwires."
+    },
+    {
+      "name": "zk0-certified-asset-and-privacy-gate",
+      "path": "skills/zk0-certified-asset-and-privacy-gate/SKILL.md",
+      "description": "zk0-asset-index-v1 4-tier asset certification, intrinsic-vs-extrinsic bump recovery, fail-closed privacy/provenance release scanning, and physical-arm gentleness checks."
     }
   ],
   "connectors": [

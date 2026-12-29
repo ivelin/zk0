@@ -1,0 +1,41 @@
+{
+  "schema": "tool-exploration-record-v1",
+  "recorded_at": "2026-12-29",
+  "domain": "robotics",
+  "job_stage": "sim_twin | solution_finding | real_world_execution | general",
+  "subproblem": "2D segmentation of dark wooden chess pieces on a textured board",
+  "hard_constraints": {
+    "license_allowlist": ["MIT", "Apache-2.0", "CC-BY-4.0"],
+    "hardware_profile": "M16 (16 GB unified memory, zero mandatory CUDA extensions)",
+    "budget": "zero marginal API cost"
+  },
+  "candidates_tested": [
+    {
+      "name": "Naive HSV value thresholding",
+      "license": "BSD/Apache-2.0 (OpenCV)",
+      "status": "deprecated",
+      "falsifier_metric": "mean_profile_fit_iou=0.727 (pawn=0.576, dark-square bleed)"
+    },
+    {
+      "name": "Ultralytics YOLOv8/11",
+      "license": "AGPL-3.0",
+      "status": "disqualified",
+      "reason": "Violates permissive license allowlist"
+    },
+    {
+      "name": "SAM 2.1 Hiera Tiny",
+      "license": "Apache-2.0",
+      "status": "winner",
+      "falsifier_metric": "mean_pred_iou=0.913, mean_profile_fit_iou=0.838, gpu_ms=56-63, cpu_1080p_ms=986-1011"
+    }
+  ],
+  "quality_floor_tripwire": {
+    "metric": "mean_pred_iou",
+    "min_value": 0.85,
+    "on_fail": "Escalate to next approved tier or refine prompt boxes; do not ship weak heuristic."
+  },
+  "reusable_artifacts_published": [
+    "approved_tool_stack.json / sota-stack-registry.yaml",
+    "scripts/tool_selection_gate.py"
+  ]
+}

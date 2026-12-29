@@ -1,0 +1,19 @@
+{
+  "schema": "approved-tool-stack-template-v1",
+  "license_allowlist": ["MIT", "Apache-2.0", "CC-BY-4.0"],
+  "disqualified_traps": [
+    {
+      "pattern": "example_copyleft_package",
+      "reason": "Replace with vetted permissive alternative.",
+      "severity": "hard_block"
+    }
+  ],
+  "deprecated_heuristics": [
+    {
+      "id": "naive_color_thresholding",
+      "patterns": ["cv2.inRange"],
+      "requires_one_of": ["Sam2Model", "TOOL_SELECTION_WAIVER:"],
+      "reason": "Run a vetted segmentation model or record an explicit benchmark waiver."
+    }
+  ]
+}
