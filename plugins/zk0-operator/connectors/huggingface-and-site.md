@@ -11,6 +11,7 @@ All endpoints below are public and read-only (no credentials required).
 - Key public collections & artifacts:
   - Simulation Assets (CC BY 4.0): `https://huggingface.co/collections/zk0bot/zk0-simulation-assets`
   - Simulation Solution Library: `https://huggingface.co/datasets/zk0bot/sim-scene-solutions`
+  - SO-101 3T OODA Bench Archive & Asset Index (`T1_ESTIMATE`, SO-101 only): `https://huggingface.co/datasets/zk0bot/so101-popos-community-v3` (nested 3T OODA status: `docs/ARCHITECTURE_3T_OODA_STATUS.md`)
   - FL-era SmolVLA checkpoint (`v0.8.1`): `https://huggingface.co/ivelin/zk0-smolvla-fl`
 
 ## `zk0.bot` machine-readable entrypoints
