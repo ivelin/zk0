@@ -45,7 +45,7 @@ mypy src/
 sh factory-playbook/tools/check_all.sh
 ```
 
-For site changes under `website/` or `docs/`, build with `./build-site.sh` (Ruby 3.0 + Bundler; never edit generated `_site/` or `website/docs/`).
+Website changes are made in [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web).
 
 ## 4. Reference docs
 

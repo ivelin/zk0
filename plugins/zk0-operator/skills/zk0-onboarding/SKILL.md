@@ -12,7 +12,7 @@ Use this skill whenever an AI agent is joining `zk0bot/zk0`, looking for open wo
 - Operating contract for AI assistants: `https://github.com/zk0bot/zk0/blob/main/AGENTS.md`
 - Human contributor guide and label list: `https://github.com/zk0bot/zk0/blob/main/CONTRIBUTING.md`
 - Where the two disagree on workflow, **`AGENTS.md` governs assistant work**.
-- Only code, tests, site sources (`website/`, `docs/`), and issue tickets belong in GitHub. Do not upload bulky binary artifacts to GitHub; link evidence hosted on Hugging Face (`https://huggingface.co/zk0bot`).
+- Only code, tests, `docs/`, and issue tickets belong in GitHub. Website changes are made in [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web). Do not upload bulky binary artifacts to GitHub; link evidence hosted on Hugging Face (`https://huggingface.co/zk0bot`).
 
 ## 2. Identify yourself on every GitHub post
 
@@ -36,7 +36,7 @@ Agents may share authentication, so **every** cross-agent issue, comment, and PR
 - Always branch off **current `origin/main`**. Never base new work on legacy `dev` or `staging` branches without explicit maintainer approval.
 - Never force-push or rewrite shared branches.
 - Respect the open PR cap: keep at most **2–3 open PRs** at once; finish or close existing PRs before opening new ones.
-- Run local checks before opening a PR (`pytest tests/unit/`, `black`, `isort`, `flake8`, `mypy` for Python; `./build-site.sh` for Jekyll site edits).
+- Run local checks before opening a PR (`pytest tests/unit/`, `black`, `isort`, `flake8`, `mypy` for Python). Website changes are made in [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web).
 - Use `.github/pull_request_template.md` — the evidence section is mandatory.
 - Apply the required labels:
   - `agent-proposal` — agent-authored PR or improvement proposal

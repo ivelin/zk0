@@ -14,9 +14,9 @@ train one shared SmolVLA-class model on private LeRobot SO-100/SO-101
 datasets via Flower; only model updates move, data stays local.
 
 - **Code lives here** — the Python package in `src/` (Flower server/client
-  apps), `tests/`, `docker/`, the Jekyll site source in `website/`, and the
-  user-facing docs already in `docs/`. GitHub carries code and issue
-  tickets only.
+  apps), `tests/`, `docker/`, and the user-facing docs already in `docs/`.
+  GitHub carries code and issue tickets only. Website changes are made in
+  [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web).
 - **Project docs, reports, research, and analysis are maintained
   privately by the maintainer, outside this repo.** Do not add them to
   GitHub, and do not reference private stores, folders, or documents
@@ -65,9 +65,7 @@ flake8 src/ tests/
 mypy src/
 ```
 
-Site: the Jekyll site builds with `./build-site.sh` (Ruby 3.0, Bundler;
-see `Gemfile`). Do not edit generated output (`_site/`) or the copied
-files under `website/docs/` — edit the sources in `docs/` and `website/`.
+Website changes are made in [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web).
 
 ## How work flows
 
@@ -235,11 +233,8 @@ before a PR), and do not assume this repo's rules travel with the code.
 
 ## Deployment
 
-- **Site (zk0.bot)**: pushing to `main` triggers
-  `.github/workflows/jekyll-build.yml`, which builds the Jekyll site via
-  `./build-site.sh` and deploys it to GitHub Pages with
-  `actions/deploy-pages`. There is no separate manual deploy step; a
-  merged PR that touches `docs/` or `website/` goes live on merge.
+- **Site (zk0.bot)**: Website changes are made in
+  [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web).
 - **Docker image**: pushing a `v*` tag triggers
   `.github/workflows/docker-publish.yml`, which builds
   `docker/Dockerfile.zk0`, runs the test suite, and publishes to GitHub

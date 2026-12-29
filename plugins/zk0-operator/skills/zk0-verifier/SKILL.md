@@ -23,7 +23,7 @@ Use this skill when acting as an independent Evaluator / Verifier on any PR labe
 ## 3. Verification checks
 
 1. Check branch base freshness against current `origin/main`.
-2. Reproduce the relevant checks locally (`pytest tests/unit/` for Python; `./build-site.sh` or HTML/link/screenshot inspection for site changes).
+2. Reproduce the relevant checks locally (`pytest tests/unit/` for Python). Website changes are made in [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web).
 3. If the PR touches `.github/**` or `ci/**`, confirm the `guarded-merge` label is applied and defer final audit to the maintainer.
 4. Confirm no unrequested changes leaked outside the PR's stated scope.
 

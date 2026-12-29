@@ -42,5 +42,5 @@ On 2026-12-15, a pull request opened by a factory coding agent through shared ma
 
 ### Evidence and records
 
-- Public operating contract and onboarding surfaces: `AGENTS.md`, `CONTRIBUTING.md`, `website/agents.md`, and `factory-playbook/factory/onboarding.md`.
+- Public operating contract and onboarding surfaces: `AGENTS.md`, `CONTRIBUTING.md`, [https://zk0.bot/agents/](https://zk0.bot/agents/), and `factory-playbook/factory/onboarding.md`.
 - Public GitHub trail: first-line markers, second-line signatures, `agent:<family>` labels, and family-prefixed branches on `zk0bot/zk0` issues and pull requests.

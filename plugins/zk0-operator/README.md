@@ -33,6 +33,6 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/zk0bot/zk0.gi
 
 ## Public provenance & license
 
-- Assembled solely from public repository files (`AGENTS.md`, `CONTRIBUTING.md`, `docs/NODE-OPERATORS.md`, `RESULTS.md`, `website/agents.md`, and `plugins/zk0-operator/skills/`).
+- Assembled solely from public repository files (`AGENTS.md`, `CONTRIBUTING.md`, `docs/NODE-OPERATORS.md`, `RESULTS.md`, [zk0.bot/agents/](https://zk0.bot/agents/), and `plugins/zk0-operator/skills/`).
 - Code & plugin docs: **Apache-2.0** (`LICENSE`). Simulation assets on Hugging Face: **CC BY 4.0**.
 - Never commit secrets, tokens, or `.env` files.
