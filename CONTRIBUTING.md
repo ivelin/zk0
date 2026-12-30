@@ -52,10 +52,7 @@ Run the check that matches what you changed:
   This checks our rule files, doc links, directory indexes, and file lists so every new or edited public file stays linked and up to date.
 
 - **Website (`zk0.bot`):**
-  Edit source files in `website/` and `docs/` only. Never hand-edit generated `_site/` output or copied `website/docs/` files. Build locally with Ruby 3.0 and Bundler:
-  ```bash
-  ./build-site.sh
-  ```
+  Website changes are made in [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web).
 
 - **3D simulation replay verification (MuJoCo 4.0.1):**
   Follow [`sim/REPRODUCE.md`](https://github.com/zk0bot/zk0/blob/main/sim/REPRODUCE.md) to replay a verified task solution in MuJoCo and compare the output bit for bit.
