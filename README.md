@@ -20,7 +20,7 @@ Open-source federated learning platform for SmolVLA models on SO-100 datasets us
 | What | Where |
 | --- | --- |
 | 📦 **Simulation assets** | [zk0 Simulation Assets collection](https://huggingface.co/collections/zk0bot/zk0-simulation-assets) — sim-only; see each card for license and evidence |
-| 🗂️ **Public asset homes** | Code and config live in this GitHub repo; simulation assets in the [zk0 Simulation Assets collection](https://huggingface.co/collections/zk0bot/zk0-simulation-assets); certified scenes and solutions in [zk0bot/sim-scene-solutions](https://huggingface.co/datasets/zk0bot/sim-scene-solutions); the SO-101 3T OODA bench archive, community spec, and `T1_ESTIMATE` asset index in [zk0bot/so101-popos-community-v3](https://huggingface.co/datasets/zk0bot/so101-popos-community-v3); episode annotations in [zk0bot/certification-annotations](https://huggingface.co/datasets/zk0bot/certification-annotations); significant checkpoints in zk0bot model repositories; and the shipped model at [ivelin/zk0-smolvla-fl](https://huggingface.co/ivelin/zk0-smolvla-fl) |
+| 🗂️ **Public asset homes** | Code and config live in this GitHub repo (including 3T OODA tooling under `ooda/` and `docs/3t-ooda/`); sim-only assets in the [zk0 Simulation Assets collection](https://huggingface.co/collections/zk0bot/zk0-simulation-assets); active 3T OODA assets, 16-view embeddings & 2×/day `internal-bench` live status in [zk0bot/3t-ooda-assets](https://huggingface.co/datasets/zk0bot/3t-ooda-assets); sim-only scenes and solutions in [zk0bot/sim-scene-solutions](https://huggingface.co/datasets/zk0bot/sim-scene-solutions); historical SO-101 archive in [zk0bot/so101-popos-community-v3](https://huggingface.co/datasets/zk0bot/so101-popos-community-v3); episode annotations in [zk0bot/certification-annotations](https://huggingface.co/datasets/zk0bot/certification-annotations); significant checkpoints in [zk0bot model repositories](https://huggingface.co/zk0bot/models); and the shipped model at [ivelin/zk0-smolvla-fl](https://huggingface.co/ivelin/zk0-smolvla-fl) |
 | 🤖 **Model checkpoint** | [ivelin/zk0-smolvla-fl](https://huggingface.co/ivelin/zk0-smolvla-fl) |
 | 🗺️ **Roadmap** | [zk0.bot/docs/ROADMAP.html](https://zk0.bot/docs/ROADMAP.html) |
 | 💬 **Community** | [Discord](https://discord.gg/dhMnEne7RP) · [GitHub Discussions](https://github.com/zk0bot/zk0/discussions) |
@@ -30,13 +30,17 @@ Open-source federated learning platform for SmolVLA models on SO-100 datasets us
 
 ## Repository map — what lives where
 
+**For the full cross-org map across every `zk0bot` GitHub repo and Hugging Face dataset/collection (plus how humans and AI agents locate assets), see [`docs/REPO_MAP.md`](docs/REPO_MAP.md).**
+
 | Path | What it is |
 | --- | --- |
 | `src/` | The zk0 Python package: the node software, federated training (Flower), and evaluation code that operators run. |
 | `sim/` | The simulation workbench: MuJoCo scenes and arm models for the SO-101, reproduction notes (`REPRODUCE.md`), and staging for simulation assets before they are published to Hugging Face. |
+| `ooda/` | Reusable 3-tier (`Planner` / `Navigator` / `Driver`) OODA loop tooling, bump guard, tool-selection gate, planner harness, and thin `asset_registry.py` CLI shim (binary assets live on [`zk0bot/3t-ooda-assets`](https://huggingface.co/datasets/zk0bot/3t-ooda-assets)). |
+| `plugins/` | Agent operator plugins & skills (`zk0-operator`), including `scripts/asset_registry.py`, `references/robot_embodiment_schema.json`, and `references/COMMUNITY_ASSET_COLLAB_GUIDE.md`. |
 | `tools/` | Operator and maintenance scripts used to run nodes, training jobs, and fleet chores. |
 | `tests/` | The test suite for the package and the harness. |
-| `docs/` | The written record: `ARCHITECTURE.md` (how the system fits together), `ROADMAP.md`, `INSTALLATION.md`, `NODE-OPERATORS.md`, `RUNNING.md`, the white paper, and long-form write-ups of results and incidents. |
+| `docs/` | The written record: **`REPO_MAP.md`** (cross-org GitHub + HF navigation map), `3t-ooda/` (community spec & status notes), `ARCHITECTURE.md`, `ROADMAP.md`, `INSTALLATION.md`, `NODE-OPERATORS.md`, `RUNNING.md`, the white paper, and long-form write-ups. |
 | `factory-playbook/` | The published operating manual for the six-floor factory: blueprints, rules, handover gates, escalation procedures, loop specifications, and playbook lint tools (`factory-playbook/tools/check_all.sh`). |
 | Website | The zk0.bot website lives in [zk0bot/zk0-web](https://github.com/zk0bot/zk0-web). |
 | `ci/` | Continuous-integration guards: the guard audit, leak scan, and self-check scripts, plus the pinned dependency constraints they enforce. |
@@ -144,21 +148,22 @@ Full write-up: linked from [zk0.bot](https://zk0.bot). The assets in the next se
 
 ## Simulation assets on Hugging Face
 
-Free, open-licensed, and verified the hard way — every asset below ships with its verification sheet, and this project's scenes load only from the collection:
+Sim-only assets — every asset below ships with its evaluation sheet and license card, and this project's scenes load only from the collection:
 
 **[zk0 Simulation Assets](https://huggingface.co/collections/zk0bot/zk0-simulation-assets)** (collection)
 
 - **[zk0bot/so101-realistic](https://huggingface.co/zk0bot/so101-realistic)** — SO-101 arm realism variant, v0.2.0: de-tuned gripper contacts so the grasped object's material governs friction, a measured elbow joint limit, and the BAM fitted-servo profile as a switchable option. Apache-2.0.
 - **[zk0bot/ycb-025-mug](https://huggingface.co/datasets/zk0bot/ycb-025-mug)** — the YCB mug, converted for simulation around its *measured* mass (0.118 kg — most object libraries guess), and probe-passed against our asset battery. CC BY 4.0.
 - **[zk0bot/triposg-mug](https://huggingface.co/datasets/zk0bot/triposg-mug)** — a generated mug, and the collection's one **sealed** asset: its files are hash-stamped against the exact test record that validated them, so anyone can check the proof instead of re-running it. CC BY 4.0.
-- **[zk0bot/so101-popos-community-v3](https://huggingface.co/datasets/zk0bot/so101-popos-community-v3)** — **Live SO-101 Bench Status Dashboard** (synced 2×/day on the dataset card `README.md` & [`docs/BENCH_STATUS.md`](https://huggingface.co/datasets/zk0bot/so101-popos-community-v3/blob/main/docs/BENCH_STATUS.md); internal bench record, SO-101 only, TX-101 parity owed), part of the **[zk0 3T OODA Loop & Asset Index](https://huggingface.co/collections/zk0bot/zk0-3t-ooda-loop-and-asset-index-6b343e24daaf55866fc4dfd4)** collection, alongside the [Nested 3T OODA architecture status & asset ledger](https://huggingface.co/datasets/zk0bot/so101-popos-community-v3/blob/main/docs/ARCHITECTURE_3T_OODA_STATUS.md), the [4-step community asset collaboration guide](https://huggingface.co/datasets/zk0bot/so101-popos-community-v3/blob/main/docs/COMMUNITY_ASSET_COLLAB_GUIDE.md), and 10 SHA-256-sealed `T1_ESTIMATE` bundles (`zk0-asset-index-v1`). Code Apache-2.0; assets/docs CC BY 4.0.
+- **[zk0bot/3t-ooda-assets](https://huggingface.co/datasets/zk0bot/3t-ooda-assets)** — **Active 3T OODA Assets & Live Bench Status Dashboard** (`internal-bench`; synced 2×/day on the dataset card `README.md` & [`docs/BENCH_STATUS.md`](https://huggingface.co/datasets/zk0bot/3t-ooda-assets/blob/main/docs/BENCH_STATUS.md); `SO-101 only, TX-101 parity owed` — TX-101 RC2 sim-only parity report, physical bring-up owed), leading the pinned **[zk0 3T OODA Loop & Asset Index](https://huggingface.co/collections/zk0bot/zk0-3t-ooda-loop-and-asset-index-6b343e24daaf55866fc4dfd4)** collection. Holds 10 SHA-256 `T1_ESTIMATE` bundles (`zk0-asset-index-v1`), 16-view `fp16` public embeddings, parity reports & docs; Python code & CLI live in [`ooda/`](ooda/) and [`plugins/zk0-operator/skills/zk0-certified-asset-and-privacy-gate/`](plugins/zk0-operator/skills/zk0-certified-asset-and-privacy-gate/). See each card for license and evidence details.
+- **[zk0bot/so101-popos-community-v3](https://huggingface.co/datasets/zk0bot/so101-popos-community-v3)** — Frozen historical SO-101 & LeRobot v3 archive preserved for URL/SHA-256 citation continuity (active work moved to `zk0bot/3t-ooda-assets` and `ooda/`).
 - **[ivelin/zk0-smolvla-fl](https://huggingface.co/ivelin/zk0-smolvla-fl)** — the federated SmolVLA checkpoint (see Latest Model Release).
 
 ## Data & models
 
-- Data & models: [zk0bot on Hugging Face](https://huggingface.co/zk0bot) · [zk0 3T OODA Loop & Asset Index](https://huggingface.co/collections/zk0bot/zk0-3t-ooda-loop-and-asset-index-6b343e24daaf55866fc4dfd4) · [zk0 Simulation Assets](https://huggingface.co/collections/zk0bot/zk0-simulation-assets-6afb5ce7bfdcb6bf0503f2aa) · [zk0 Certified Real-World Episodes](https://huggingface.co/collections/zk0bot/zk0-certified-real-world-episodes-6b172171ed8b98cd7d928b92) · [zk0 Harness Records & Metadata](https://huggingface.co/collections/zk0bot/zk0-harness-records-and-metadata-6b172172607c3c0b24abd1ec) · [Shipped SmolVLA model](https://huggingface.co/ivelin/zk0-smolvla-fl) · [All zk0bot models](https://huggingface.co/zk0bot/models)
-- Active asset index and live internal-bench status: [zk0bot/3t-ooda-assets](https://huggingface.co/datasets/zk0bot/3t-ooda-assets). Historical archive: [zk0bot/so101-popos-community-v3](https://huggingface.co/datasets/zk0bot/so101-popos-community-v3).
-- Related code: [Website](https://github.com/zk0bot/zk0-web) · [TX-101 hardware](https://github.com/zk0bot/tx-101).
+- Hugging Face: [zk0bot](https://huggingface.co/zk0bot) · collections: [zk0 3T OODA Loop & Asset Index](https://huggingface.co/collections/zk0bot/zk0-3t-ooda-loop-and-asset-index-6b343e24daaf55866fc4dfd4) · [zk0 Simulation Assets](https://huggingface.co/collections/zk0bot/zk0-simulation-assets-6afb5ce7bfdcb6bf0503f2aa) · [zk0 Certified Real-World Episodes](https://huggingface.co/collections/zk0bot/zk0-certified-real-world-episodes-6b172171ed8b98cd7d928b92) · [zk0 Harness Records & Metadata](https://huggingface.co/collections/zk0bot/zk0-harness-records-and-metadata-6b172172607c3c0b24abd1ec)
+- Active asset index and live internal-bench status: [zk0bot/3t-ooda-assets](https://huggingface.co/datasets/zk0bot/3t-ooda-assets). Models: [Shipped SmolVLA](https://huggingface.co/ivelin/zk0-smolvla-fl) · [All zk0bot models](https://huggingface.co/zk0bot/models).
+- Full map: [docs/REPO_MAP.md](docs/REPO_MAP.md).
 - Evidence: simulation assets and results are sim-only; bench updates are internal-bench. Neither establishes real-world validation.
 
 ## Quick Start
@@ -275,7 +280,7 @@ Day-to-day work on this repo — setup, upkeep, deployment, issue triage, and PR
 
 ## Get involved
 
-- **Try the assets** — everything in the [zk0 Simulation Assets collection](https://huggingface.co/collections/zk0bot/zk0-simulation-assets) is free and open-licensed. Download a mug, stress our physics, tell us what you find.
+- **Try the assets** — explore the [zk0 Simulation Assets collection](https://huggingface.co/collections/zk0bot/zk0-simulation-assets) (sim-only assets; see each card for license and evidence). Download a mug, stress our physics, tell us what you find.
 - **Star / watch this repo** — follow along as verified results and releases land.
 - **Join the community** — [Discord](https://discord.gg/dhMnEne7RP) for operators and builders; [GitHub Discussions](https://github.com/zk0bot/zk0/discussions) for longer-form questions.
 - **Own an SO-100/SO-101 arm?** zk0 is recruiting its **first external node operators** — the milestone this whole project is pointed at. Start with the [node-operator application](https://github.com/zk0bot/zk0/issues/new/choose) or say hello in Discord.

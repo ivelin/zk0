@@ -22,6 +22,7 @@ datasets via Flower; only model updates move, data stays local.
   GitHub, and do not reference private stores, folders, or documents
   from anything in this repo. When a task needs such a document, the
   maintainer provides it in the task brief.
+- **Cross-org repo & asset map:** read [`docs/REPO_MAP.md`](docs/REPO_MAP.md) before moving or linking files. Active 3T OODA code/CLI/tests live in `ooda/` and `plugins/zk0-operator/skills/zk0-certified-asset-and-privacy-gate/`; active public 3T OODA assets, 16-view `fp16` embeddings & 2×/day live bench status live at [`hf:datasets/zk0bot/3t-ooda-assets`](https://huggingface.co/datasets/zk0bot/3t-ooda-assets); `zk0bot/so101-popos-community-v3` is a **frozen historical SO-101 archive** (do not rename/delete).
 - **Objects, models, and asset evidence live on Hugging Face** — the
   `zk0bot` org and the
   [zk0 Simulation Assets](https://huggingface.co/collections/zk0bot/zk0-simulation-assets)

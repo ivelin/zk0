@@ -51,3 +51,25 @@ Safety lives in an **external Safety Guard** (hardware torque, velocity, and the
 - **Dedicated sideways-push guard:** monitor `shoulder_pan` current independently (trip on sustained moderate load or instant spike) to catch lateral collisions early.
 - **Air-close gripper tare (`~0.3 s`):** re-measure empty-close effort before every session so added tape, foam, or pad wear never triggers false contact grasps.
 - **Never exceed actuator thermal caps** and always disable torque (`Torque_Enable = 0`) when idle.
+
+## 5. Runnable Registry CLI, `robot_embodiment` Schema & Collaboration Guide
+
+- **Canonical CLI & loader:** `scripts/asset_registry.py` (also re-exported via `ooda/asset_registry.py`). Supports `ZK0_ASSETS_DIR` env override for testing or pointing at any checkout of [`hf:datasets/zk0bot/3t-ooda-assets`](https://huggingface.co/datasets/zk0bot/3t-ooda-assets):
+  ```bash
+  ZK0_ASSETS_DIR=/path/to/3t-ooda-assets/assets python scripts/asset_registry.py --info
+  ZK0_ASSETS_DIR=/path/to/3t-ooda-assets/assets python scripts/asset_registry.py --verify
+  HF_HUB_OFFLINE=1 python scripts/asset_registry.py --render-views 16 --reindex-public
+  HF_HUB_OFFLINE=1 python scripts/asset_registry.py --reindex-local
+  ```
+- **Robot embodiment schema:** `references/robot_embodiment_schema.json` documents `category: "robot_embodiment"` bundles (`so101_follower@2.0.0`, `tx101_rc2@1.0.0`).
+- **4-step contributor guide:** `references/COMMUNITY_ASSET_COLLAB_GUIDE.md`.
+
+## 6. Sim Twin Diligence & Anti-Omission Gate
+
+Apply these 5 rules whenever designing, updating, or reviewing a simulation twin:
+
+1. **Object Conservation & Cardinality:** Enforce known-set cardinality ceilings (`<= 1K/1Q/2B/2N/2R/8P` per color) **and** publish an explicit `inventory_conservation` count (`visible`, `missing`, `completeness_status`) — never silently omit occluded/merged pieces or hallucinate missing ones.
+2. **Finite Support & Drop-Off Geometry:** Model real finite tabletop/support edges and drop floor below, plus visual `SAFE_OFFBOARD` (green) and `DROP_CLIFF` / `NO-PLACE` (red) zones — never substitute an oversized flat plane that hides overhanging drop risks.
+3. **Contact-First Detail Budget:** Prioritize contact surfaces (inner jaw pads, moving-vs-fixed jaw offset, piece convex hulls, board overhang) over non-task clutter.
+4. **Raw-Crop Visual GT Audit:** Visually inspect zoomed raw-camera crops and contact sheets *before* quoting benchmark scores so clipped rims or mislabelled look-alikes are caught early.
+5. **Automated Pre-Push Regression & Out-of-Set Rejection:** Run `ooda/pre_push_eval_gate.py` (asset SHA-256, SPDX hygiene, Sim Twin settling + conservation, retrieval non-regression, out-of-set distractors returning `T0_UNTRUSTED`, occlusion & lighting stress) fail-closed before every upstream push.

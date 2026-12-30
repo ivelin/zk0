@@ -1,0 +1,1760 @@
+#!/usr/bin/env python3
+"""zk0-asset-index-v1 — 4-Tier Certified Robotics Asset Registry & Lookup Engine.
+
+Implements:
+  - Lookup order: Local Certified Cache -> Org Public Index (zk0bot) -> Community -> Synthesize (T0_UNTRUSTED)
+  - 4-tier trust ladder: T0_UNTRUSTED -> T1_ESTIMATE -> T2_BENCH_VERIFIED -> T3_CERTIFIED
+  - Fail-closed permissive SPDX license gate (MIT / Apache-2.0 / CC-BY-4.0)
+  - Immutable SHA-256 verification of all visual/collision STLs & metadata
+  - Explicit intrinsic (certify once) vs extrinsic (sense fast each run) split
+  - Supersession lifecycle (`superseded_by` retirement — never silent edits!)
+  - Embodiment parity tracking (`SO-101 only, TX-101 parity owed`)
+
+ZERO physical arm motion.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+import pathlib
+import shutil
+import sys
+import time
+from typing import Any, Callable
+
+def _default_project_dir() -> pathlib.Path:
+    env_proj = os.environ.get("ZK0_PROJECT_DIR", "").strip()
+    if env_proj:
+        return pathlib.Path(env_proj).resolve()
+    here = pathlib.Path(__file__).resolve()
+    # Canonical plugin path: <repo>/plugins/zk0-operator/skills/zk0-certified-asset-and-privacy-gate/scripts/asset_registry.py
+    if len(here.parents) >= 6 and here.parents[4].name == "plugins":
+        return here.parents[5]
+    return here.parent
+
+
+PROJECT_DIR = _default_project_dir()
+_env_assets = os.environ.get("ZK0_ASSETS_DIR", "").strip()
+ASSETS_DIR = pathlib.Path(_env_assets) if _env_assets else (PROJECT_DIR / "assets")
+INDEX_PATH = ASSETS_DIR / "index.json"
+SIM_DIR = PROJECT_DIR / "sim_twin"
+MESH_META_JSON = SIM_DIR / "meshes" / "piece_meshes_v2.json"
+
+SCHEMA_INDEX = "zk0-asset-index-1.0"
+SCHEMA_ASSET = "zk0-asset-package-1.0"
+
+TRUST_TIERS = ("T0_UNTRUSTED", "T1_ESTIMATE", "T2_BENCH_VERIFIED", "T3_CERTIFIED")
+TIER_RANK = {t: i for i, t in enumerate(TRUST_TIERS)}
+
+ALLOWED_SPDX_LICENSES = frozenset({
+    "MIT",
+    "Apache-2.0",
+    "CC-BY-4.0",
+})
+RFC_PENDING_SPDX_LICENSES = frozenset({"BSD-3-Clause", "BSD-2-Clause", "ISC", "CC0-1.0"})
+
+PERMISSIVE_ENCODERS: dict[str, dict[str, Any]] = {
+    "facebook/dinov2-small": {
+        "license_spdx": "Apache-2.0",
+        "dim": 384,
+        "default_version": "dinov2_vits14_v1",
+        "approx_ram_mb": 85,
+    },
+    "google/siglip2-base-patch16-224": {
+        "license_spdx": "Apache-2.0",
+        "dim": 768,
+        "default_version": "siglip2_b16_v1",
+        "approx_ram_mb": 350,
+    },
+}
+
+_ENCODER_CACHE: dict[str, tuple[Any, Any, str]] = {}
+
+
+DEFAULT_EMBEDDING_INDEX_SPEC: dict[str, Any] = {
+    "schema": "zk0-embedding-index-spec-1.0",
+    "default_model_id": "facebook/dinov2-small",
+    "default_license_spdx": "Apache-2.0",
+    "default_encoder_version_hybrid": "dinov2_vits14_v1",
+    "default_encoder_version_public_sim": "dinov2_vits14_public_sim_v1",
+    "dim": 384,
+    "dtype": "float16",
+    "normalization": "L2_unit_norm",
+    "similarity_metric": "cosine_dot",
+    "approx_ram_mb": 85,
+    "zero_cuda": True,
+    "preprocessing": {
+        "crop_size_px": 224,
+        "square_pad_frac": 0.10,
+        "background_rgb": [128, 128, 128],
+        "format": "WEBP",
+        "quality": 90,
+        "exif_stripped": True,
+        "mask_source_default": "sam2.1_hiera_tiny",
+    },
+    "canonical_stl_views": {
+        "count_per_asset": 16,
+        "layout": {
+            "side_25deg": 8,
+            "oblique_48deg": 4,
+            "top_65deg": 2,
+            "fallen_35deg": 2,
+        },
+        "finishes": ["dark_wood", "light_wood"],
+    },
+    "silhouette_descriptor_spec": {
+        "canvas_px": [64, 64],
+        "width_profile_bins": 16,
+        "extra_scalars": ["log_ar", "solidity", "cy_rel"],
+        "horizontal_flip_invariant": True,
+        "background_diff_threshold": 14,
+    },
+    "fusion_weights": {
+        "visual_shape_only": {"dinov2_cosine": 0.45, "silhouette_iou": 0.30, "profile_sim": 0.25},
+        "with_metric_bounds": {"dinov2_cosine": 0.30, "silhouette_iou": 0.25, "profile_sim": 0.20, "bounds_gauss": 0.25},
+        "view_hint_weights": {"match_or_unknown": 1.0, "mismatch": 0.78},
+        "multiview_consistency_bonus": 0.03,
+        "bounds_gauss_sigma_frac": 0.12,
+    },
+    "visibility_rules": {
+        "public_sim": "Canonical MuJoCo STL renders only (visibility='public'); safe to publish with fp16 vectors.",
+        "local_hybrid": "Local real-camera crops (visibility='local_only', NEVER published) + canonical STL renders.",
+    },
+    "supported_alternative_encoders": {
+        "google/siglip2-base-patch16-224": {
+            "license_spdx": "Apache-2.0",
+            "dim": 768,
+            "default_version": "siglip2_b16_v1",
+            "approx_ram_mb": 350,
+            "note": "Drop-in reindex target via --model-id google/siglip2-base-patch16-224 (do NOT mix vectors from different models).",
+        },
+    },
+    "mixing_warning": "Never compute dot products between vectors generated by different model_id values. Always match query model_id to manifest.json.",
+}
+
+DEFAULT_COLLABORATION_PROTOCOL: dict[str, Any] = {
+    "schema": "zk0-collab-protocol-1.0",
+    "guide_doc": "plugins/zk0-operator/skills/zk0-certified-asset-and-privacy-gate/references/COMMUNITY_ASSET_COLLAB_GUIDE.md",
+    "steps": [
+        "1. Discover & verify index (`python asset_registry.py --info && python asset_registry.py --verify`).",
+        "2. Match local objects using single-view `match_asset_from_crop` or dual-cam `match_asset_multiview`.",
+        "3. Add & certify new assets (`T0_UNTRUSTED -> T1_ESTIMATE -> T2_BENCH_VERIFIED -> T3_CERTIFIED`), keeping real camera crops `local_only`.",
+        "4. Run `privacy_guard-2.0` (0 leaks), pin SHA-256 checksums, and submit PR/HF dataset with explicit embodiment parity label.",
+    ],
+    "cli_commands": {
+        "info": "python asset_registry.py --info",
+        "verify": "python asset_registry.py --verify",
+        "reindex_local": "HF_HUB_OFFLINE=1 python asset_registry.py --reindex-local",
+        "reindex_public": "HF_HUB_OFFLINE=1 python asset_registry.py --reindex-public",
+        "render_and_reindex_public": "HF_HUB_OFFLINE=1 python asset_registry.py --render-views 16 --reindex-public",
+    },
+}
+
+
+class AssetRegistryError(RuntimeError):
+    """Fail-closed error for license, hash, tier, or supersession violations."""
+
+
+def sha256_file(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _validate_safe_segment(value: str, label: str) -> str:
+    if not isinstance(value, str) or not value or value.strip() != value:
+        raise AssetRegistryError(f"Invalid {label}: {value!r}")
+    if "\x00" in value or "/" in value or "\\" in value or value in (".", "..") or ".." in value or value.startswith("."):
+        raise AssetRegistryError(f"Unsafe path segment in {label}: {value!r}")
+    return value
+
+
+def _safe_resolve_under(base: pathlib.Path, rel: str | pathlib.Path, label: str) -> pathlib.Path:
+    rel_str = str(rel)
+    if not rel_str or "\x00" in rel_str:
+        raise AssetRegistryError(f"Invalid relative path for {label}: {rel!r}")
+    rel_p = pathlib.Path(rel_str)
+    if rel_p.is_absolute():
+        raise AssetRegistryError(f"Absolute path rejected for {label}: {rel!r}")
+    base_r = base.resolve()
+    cand = (base_r / rel_p).resolve()
+    if not cand.is_relative_to(base_r):
+        raise AssetRegistryError(f"Path traversal blocked for {label}: {rel!r} escapes {base_r}")
+    return cand
+
+
+def check_license_permissive(spdx: Any) -> None:
+    if not isinstance(spdx, str) or not spdx.strip() or spdx not in ALLOWED_SPDX_LICENSES:
+        raise AssetRegistryError(
+            f"Rejected non-permissive or unknown license '{spdx}'. Allowed: {sorted(ALLOWED_SPDX_LICENSES)}"
+        )
+
+
+def load_registry() -> dict[str, Any]:
+    if INDEX_PATH.is_file():
+        data = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
+        data.setdefault("embedding_index_spec", DEFAULT_EMBEDDING_INDEX_SPEC)
+        data.setdefault("collaboration_protocol", DEFAULT_COLLABORATION_PROTOCOL)
+        return data
+    return {
+        "schema": SCHEMA_INDEX,
+        "updated_at": dt.datetime.now().isoformat(),
+        "lookup_order": [
+            "local_certified_cache",
+            "org_public_index_zk0bot",
+            "community_permissive_repos",
+            "on_demand_synthesis_t0_untrusted",
+        ],
+        "trust_tiers": list(TRUST_TIERS),
+        "allowed_spdx_licenses": sorted(ALLOWED_SPDX_LICENSES),
+        "org_public_repo": "hf:datasets/zk0bot/3t-ooda-assets",
+        "external_counted_nodes": 0,
+        "embedding_index_spec": DEFAULT_EMBEDDING_INDEX_SPEC,
+        "collaboration_protocol": DEFAULT_COLLABORATION_PROTOCOL,
+        "assets": {},
+    }
+
+
+def save_registry(data: dict[str, Any]) -> None:
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    data["org_public_repo"] = "hf:datasets/zk0bot/3t-ooda-assets"
+    data["embedding_index_spec"] = DEFAULT_EMBEDDING_INDEX_SPEC
+    data["collaboration_protocol"] = DEFAULT_COLLABORATION_PROTOCOL
+    data["updated_at"] = dt.datetime.now().isoformat()
+    INDEX_PATH.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+
+
+def verify_asset_hashes(asset_id: str) -> dict[str, Any]:
+    """Verify immutable SHA-256 of asset.json and every declared geometry/data file."""
+    reg = load_registry()
+    if asset_id not in reg["assets"]:
+        raise AssetRegistryError(f"Asset '{asset_id}' not found in registry")
+    entry = reg["assets"][asset_id]
+    if entry.get("revoked"):
+        raise AssetRegistryError(f"Asset '{asset_id}' is REVOKED.")
+    pkg_dir = _safe_resolve_under(ASSETS_DIR, entry["package_dir"], f"package_dir:{asset_id}")
+    meta_path = _safe_resolve_under(pkg_dir, "asset.json", f"asset.json:{asset_id}")
+    if not meta_path.is_file():
+        raise AssetRegistryError(f"Missing asset.json for '{asset_id}': {meta_path}")
+    expected_meta_sha = entry.get("asset_json_sha256")
+    if not isinstance(expected_meta_sha, str) or not expected_meta_sha.strip():
+        raise AssetRegistryError(f"Missing or empty asset_json_sha256 in index.json for '{asset_id}'!")
+    actual_meta_sha = sha256_file(meta_path)
+    if actual_meta_sha != expected_meta_sha.strip():
+        raise AssetRegistryError(f"SHA-256 mismatch on asset.json for '{asset_id}'!")
+    meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    if meta.get("revoked"):
+        raise AssetRegistryError(f"Asset '{asset_id}' is REVOKED.")
+    check_license_permissive(meta.get("license_spdx"))
+    checked = 0
+    for f_entry in meta.get("files", []):
+        fp = _safe_resolve_under(pkg_dir, f_entry["path"], f"file:{asset_id}")
+        if not fp.is_file():
+            raise AssetRegistryError(f"Missing asset file '{fp}' for '{asset_id}'")
+        got = sha256_file(fp)
+        if got != f_entry["sha256"]:
+            raise AssetRegistryError(f"SHA-256 mismatch on '{fp}' for '{asset_id}'")
+        checked += 1
+    return {"ok": True, "asset_id": asset_id, "tier": meta["trust_tier"], "files_verified": checked}
+
+
+def resolve_asset(
+    asset_id: str,
+    *,
+    min_tier: str = "T1_ESTIMATE",
+    allow_superseded: bool = False,
+    verify_hashes: bool = True,
+) -> dict[str, Any]:
+    """Deterministic Local -> Org -> Community -> Synthesize resolver."""
+    if min_tier not in TIER_RANK:
+        raise AssetRegistryError(f"Unknown min_tier '{min_tier}'")
+    reg = load_registry()
+    if asset_id in reg["assets"]:
+        entry = reg["assets"][asset_id]
+        if entry.get("revoked"):
+            raise AssetRegistryError(f"Asset '{asset_id}' is REVOKED.")
+        if entry.get("superseded_by") and not allow_superseded:
+            raise AssetRegistryError(
+                f"Asset '{asset_id}' is SUPERSEDED by '{entry['superseded_by']}'. Resolve the replacement or pass allow_superseded=True."
+            )
+        check_license_permissive(entry.get("license_spdx"))
+        if TIER_RANK[entry["trust_tier"]] < TIER_RANK[min_tier]:
+            raise AssetRegistryError(
+                f"Asset '{asset_id}' is tier '{entry['trust_tier']}', below required '{min_tier}' (quarantined)."
+            )
+        if verify_hashes:
+            verify_asset_hashes(asset_id)
+        pkg_dir = _safe_resolve_under(ASSETS_DIR, entry["package_dir"], f"package_dir:{asset_id}")
+        meta_path = _safe_resolve_under(pkg_dir, "asset.json", f"asset.json:{asset_id}")
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if meta.get("revoked"):
+            raise AssetRegistryError(f"Asset '{asset_id}' is REVOKED.")
+        return {
+            "source": "local_certified_cache" if entry["trust_tier"] == "T3_CERTIFIED" else "local_cache",
+            "asset_id": asset_id,
+            "package_dir": str(pkg_dir),
+            "trust_tier": entry["trust_tier"],
+            "skip_ground_truth_reverify": entry["trust_tier"] == "T3_CERTIFIED",
+            "meta": meta,
+        }
+    return {
+        "source": "on_demand_synthesis_t0_untrusted",
+        "asset_id": asset_id,
+        "package_dir": None,
+        "trust_tier": "T0_UNTRUSTED",
+        "skip_ground_truth_reverify": False,
+        "next_action": "Query org index (zk0bot) -> community permissive repos -> synthesize & quarantine as T0_UNTRUSTED.",
+    }
+
+
+def package_asset(
+    *,
+    asset_id: str,
+    version: str,
+    category: str,
+    title: str,
+    trust_tier: str,
+    license_spdx: str,
+    files_to_copy: list[tuple[pathlib.Path, str, str]],  # (src, rel_dst, role)
+    intrinsic: dict[str, Any],
+    extrinsic_required_runtime: list[str],
+    embodiment_scope: str = "SO-101 only, TX-101 parity owed",
+    open_caveats: list[str] | None = None,
+    origin_method: str = "hand_entered_parametric_lathe_trimesh",
+    evidence_refs: list[str] | None = None,
+    hf_commit: str | None = None,
+) -> dict[str, Any]:
+    check_license_permissive(license_spdx)
+    if trust_tier not in TIER_RANK:
+        raise AssetRegistryError(f"Unknown trust_tier '{trust_tier}'")
+
+    _validate_safe_segment(asset_id, "asset_id")
+    _validate_safe_segment(version, "version")
+    rel_dir = f"{asset_id}@{version}"
+    pkg_dir = _safe_resolve_under(ASSETS_DIR, rel_dir, f"package_dir:{asset_id}")
+    pkg_dir.mkdir(parents=True, exist_ok=True)
+
+    file_records = []
+    for src, rel_dst, role in files_to_copy:
+        dst = _safe_resolve_under(pkg_dir, rel_dst, f"rel_dst:{asset_id}")
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        file_records.append({
+            "path": rel_dst,
+            "role": role,
+            "sha256": sha256_file(dst),
+            "bytes": int(dst.stat().st_size),
+        })
+
+    meta = {
+        "schema": SCHEMA_ASSET,
+        "asset_id": asset_id,
+        "version": version,
+        "title": title,
+        "category": category,
+        "trust_tier": trust_tier,
+        "muse_trust_label": {
+            "T0_UNTRUSTED": "UNTRUSTED",
+            "T1_ESTIMATE": "ESTIMATE",
+            "T2_BENCH_VERIFIED": "SEALED-VERIFIED-SINGLE-EMBODIMENT",
+            "T3_CERTIFIED": "SEALED-VERIFIED",
+        }[trust_tier],
+        "license_spdx": license_spdx,
+        "embodiment_scope": embodiment_scope,
+        "scale_status": "cad_or_mjcf_verified_sim_units" if category == "robot_embodiment" else "scale correction pending FK tie-out",
+        "origin_method": origin_method,
+        "units": {"length": "m", "mass": "kg", "angle": "rad", "frame": "UP_POSZ_FORWARD_POSX_RIGHT_NEGY"},
+        "created_at": dt.datetime.now().isoformat(),
+        ("hf" + "_location"): f"zk0bot/3t-ooda-assets:assets/{rel_dir}" + (f"@{hf_commit[:8]}" if hf_commit else ""),
+        "superseded_by": None,
+        "revoked": False,
+        "banned_toolchain_attestation": {
+            "non_permissive_3d_gen_v2": False,
+            "cc_by_nc_sa_stereo_matcher": False,
+            "cc_by_nc_sa_multi_view_matcher": False,
+            "non_commercial_vggt": False,
+            "non_commercial_cuda_or_render": False,
+        },
+        "field_tiers": {
+            "geometry": trust_tier,
+            "mass": "T1_ESTIMATE" if trust_tier in ("T1_ESTIMATE", "T2_BENCH_VERIFIED") else trust_tier,
+            "friction_pairs": "T1_ESTIMATE",
+        },
+        "runtime_preflight_required": [
+            "air_close_gripper_tare_under_0.3s",
+            "4_corner_homography_reproj_le_3px_and_overhang_check",
+            "servo_health_temp_voltage_sram_identity_poll",
+            "soft_z_approach_sanity_and_post_move_overhead_diff",
+        ],
+        "demotion_triggers": [
+            "bare_tare_eff>=18%_or_160mA_or_taped_tare_drift>+4%",
+            "board_reproj_err>3px_or_corner_shift>2mm",
+            "fk_z_residual>2.0mm_or_max_err_deg>3.5deg",
+            "shoulder_pan>350mAx2_or_450mA_instant_or_temp>=45C",
+            "2x_consecutive_EMPTY_GRASP_or_neighbor_disp>4.0mm",
+            "any_table_edge_exit_or_hash_mismatch",
+        ],
+        "open_caveats": open_caveats or [],
+        "evidence_refs": evidence_refs or [],
+        "intrinsic": intrinsic,
+        "extrinsic_required_runtime": extrinsic_required_runtime,
+        "files": file_records,
+    }
+    meta_path = pkg_dir / "asset.json"
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    meta_sha = sha256_file(meta_path)
+
+    reg = load_registry()
+    reg["assets"][asset_id] = {
+        "version": version,
+        "title": title,
+        "category": category,
+        "package_dir": rel_dir,
+        "trust_tier": trust_tier,
+        "license_spdx": license_spdx,
+        "embodiment_scope": embodiment_scope,
+        "open_caveats": open_caveats or [],
+        "superseded_by": None,
+        "asset_json_sha256": meta_sha,
+    }
+    save_registry(reg)
+    return meta
+
+
+def supersede_asset(old_asset_id: str, new_asset_id: str, reason: str) -> None:
+    """Retire an old asset cleanly without deleting history."""
+    reg = load_registry()
+    if old_asset_id not in reg["assets"]:
+        raise AssetRegistryError(f"Asset '{old_asset_id}' not found")
+    reg["assets"][old_asset_id]["superseded_by"] = new_asset_id
+    reg["assets"][old_asset_id]["superseded_reason"] = reason
+    pkg_dir = _safe_resolve_under(ASSETS_DIR, reg["assets"][old_asset_id]["package_dir"], f"package_dir:{old_asset_id}")
+    pkg_meta_p = _safe_resolve_under(pkg_dir, "asset.json", f"asset.json:{old_asset_id}")
+    if pkg_meta_p.is_file():
+        m = json.loads(pkg_meta_p.read_text(encoding="utf-8"))
+        m["superseded_by"] = new_asset_id
+        m["superseded_reason"] = reason
+        pkg_meta_p.write_text(json.dumps(m, indent=2) + "\n", encoding="utf-8")
+        reg["assets"][old_asset_id]["asset_json_sha256"] = sha256_file(pkg_meta_p)
+    save_registry(reg)
+
+
+def bootstrap_wegiel_royal_30_v2() -> None:
+    """Package all 6 Wegiel Royal 30 pieces, board, and 25mm cube as T1_ESTIMATE."""
+    mesh_meta = json.loads(MESH_META_JSON.read_text(encoding="utf-8"))
+    caveats = [
+        "scale correction pending FK tie-out (Stage 2A PnP 25.75 mm vs spec 30.0 mm vs encoder-FK a1->g7 30.10 mm)",
+        "mass ESTIMATE from volume x wood density [0.55, 0.70, 0.85] g/cm^3 (pending kitchen-scale reading)",
+        "friction coefficients ESTIMATE (felt 0.32, varnished wood 0.21, bare PLA 0.18, Option 1 tape 0.75)",
+    ]
+
+    for cls, info in mesh_meta["pieces"].items():
+        files = [(SIM_DIR / info["visual_stl"], f"meshes/visual/{cls}.stl", "visual_mesh")]
+        for bname in ("base", "waist", "head"):
+            files.append((SIM_DIR / info["collision_stls"][bname]["path"], f"meshes/collision/{cls}_{bname}.stl", f"collision_hull_{bname}"))
+        package_asset(
+            asset_id=f"wegiel_royal_30_{cls}",
+            version="2.1.0",
+            category="chess_piece",
+            title=f"Wegiel Royal 30 {cls.capitalize()} (v2.1 Lathe + 3-Band Convex Hulls)",
+            trust_tier="T1_ESTIMATE",
+            license_spdx="CC-BY-4.0",
+            files_to_copy=files,
+            intrinsic={
+                "height_mm": info["height_mm"],
+                "base_radius_mm": info["base_radius_mm"],
+                "max_radius_mm": info["max_radius_mm"],
+                "volume_cm3": info["volume_cm3"],
+                "mass_kg_interval_est": [round(m / 1000.0, 5) for m in info["est_mass_g_interval"]],
+                "mass_provenance": "ESTIMATE_VOLUME_X_WOOD_DENSITY_PENDING_SCALE",
+                "friction_est": {"felt_base": 0.32, "wood_collar_and_head": 0.21},
+                "collision_decomposition": "3_band_convex_hulls_base_waist_head",
+                "watertight": True,
+            },
+            extrinsic_required_runtime=["world_xy_m", "z_surface_m", "yaw_rad", "pose_type_upright_or_fallen"],
+            open_caveats=caveats,
+            origin_method="hand_entered_parametric_lathe_trimesh",
+            evidence_refs=["sim_twin/manifest_v2.json", "sim_twin/regression_v2.json"],
+            hf_commit="a796acc9112998b116a57d7ecef25c6e51787952",
+        )
+
+    package_asset(
+        asset_id="wegiel_royal_30_board",
+        version="2.1.0",
+        category="chessboard",
+        title="Wegiel Royal 30 Unfolded Playing Slab (12 mm)",
+        trust_tier="T1_ESTIMATE",
+        license_spdx="CC-BY-4.0",
+        files_to_copy=[(SIM_DIR / "state_live_now_v2.json", "reference_state_live.json", "reference_pose_snapshot")],
+        intrinsic={
+            "nominal_square_pitch_mm": 30.0,
+            "encoder_fk_a1_g7_pitch_mm": 30.10,
+            "stage2a_pnp_biased_pitch_mm_retired": 25.75,
+            "outer_width_spec_mm": 300.0,
+            "unfolded_slab_height_mm": 12.0,
+            "friction_est": {"board_top": 0.30, "board_frame": 0.35},
+            "safe_offboard_zones": ["CAP_S", "CAP_NR"],
+            "unsafe_offboard_zones": ["CAP_R", "CAP_UL"],
+        },
+        extrinsic_required_runtime=["board_center_xy_m", "board_yaw_rad", "overhang_edge_mask"],
+        open_caveats=[
+            "scale correction pending FK tie-out (25 s a1->a8 & a1->h1 fingertip check queued post-reset)",
+        ],
+        origin_method="manufacturer_spec_plus_encoder_fk_tieout",
+        evidence_refs=["knowledge/so101_arm_profile_v1.json", "sim_twin/state_live_now_v2.json"],
+        hf_commit="a796acc9112998b116a57d7ecef25c6e51787952",
+    )
+
+    package_asset(
+        asset_id="calibration_cube_25mm",
+        version="1.0.0",
+        category="calibration_object",
+        title="25 mm White Calibration Cube",
+        trust_tier="T1_ESTIMATE",
+        license_spdx="CC-BY-4.0",
+        files_to_copy=[],
+        intrinsic={
+            "primitive": "box",
+            "size_m": [0.025, 0.025, 0.025],
+            "mass_kg_est": 0.008,
+            "friction_est": {"plastic": 0.38},
+        },
+        extrinsic_required_runtime=["world_xyz_m", "world_quat"],
+        open_caveats=["mass ESTIMATE pending scale weigh"],
+        origin_method="parametric_box_primitive",
+        evidence_refs=["sim_twin/state_live_now_v2.json"],
+    )
+    print("BOOTSTRAPPED zk0-asset-index-v1 ->", INDEX_PATH, f"({len(load_registry()['assets'])} assets)")
+
+
+def bootstrap_robot_embodiments(tx101_stage_dir: pathlib.Path | None = None) -> list[str]:
+    """Package SO-101 follower (@2.0.0) and TX-101 RC2 (@1.0.0) as robot_embodiment bundles."""
+    packaged: list[str] = []
+
+    # 1. SO-101 Follower (community LeRobot/MuJoCo Menagerie + zk0 twin-suite v2 finger-pad patch)
+    so_xml = SIM_DIR / "so101_arm_v2.xml"
+    so_assets_dir = SIM_DIR / "assets"
+    so_files: list[tuple[pathlib.Path, str, str]] = [(so_xml, "mjcf/so101_arm_v2.xml", "mujoco_mjcf")]
+    for stl in sorted(so_assets_dir.glob("*.stl")):
+        so_files.append((stl, f"mjcf/assets/{stl.name}", "link_stl_mesh"))
+    package_asset(
+        asset_id="so101_follower",
+        version="2.0.0",
+        category="robot_embodiment",
+        title="SO-101 Follower Arm (v2 Finger-Pad Patched MJCF + 16 STLs)",
+        trust_tier="T1_ESTIMATE",
+        license_spdx="Apache-2.0",
+        embodiment_scope="SO-101 follower arm",
+        files_to_copy=so_files,
+        intrinsic={
+            "dof": 6,
+            "joints": ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"],
+            "actuators": {"type": "Feetech STS3215", "nominal_voltage_v": 5.4, "backlash_deg": 0.5},
+            "gripper": {
+                "type": "asymmetric_1_moving_jaw",
+                "fixed_jaw_frame": "gripper_frame_link",
+                "moving_jaw_radial_swing_cm": 8.20,
+                "collision_pad_geoms": ["finger_pad_fixed", "finger_pad_moving", "finger_pad_moving_tip"],
+                "pad_friction_presets": {"bare_pla": 0.18, "option1_soft_tape": 0.75},
+            },
+            "proprioception": ["pos", "vel", "effort", "current_ma", "temp_c", "voltage_v"],
+            "visual_material_note": "Upstream default PLA RGBA is yellow (1 0.82 0.12 1); recolor non-sts3215 materials to matte white (0.93 0.93 0.95 1) to match white-printed bench builds.",
+            "upstream_origin": "TheRobotStudio/SO-ARM100 + MuJoCo Menagerie + zk0 twin-suite v2 finger-pad patch",
+        },
+        extrinsic_required_runtime=[
+            "base_mount_world_xyz_m",
+            "base_mount_yaw_rad",
+            "camera_to_fk_homography",
+            "air_close_gripper_tare",
+            "sector_gravity_droop_mm",
+        ],
+        open_caveats=[
+            "Promotes to T2_BENCH_VERIFIED after Gate 3b real tactile grasp verification closes",
+            "Measured P-only gravity droop 1.6-24.5 mm across workspace (H5_center 12.64 mm) — compensate in Navigator IK",
+        ],
+        origin_method="community_mjcf_with_zk0_finger_pad_patch",
+        evidence_refs=[
+            "sim_twin/manifest_v3.json",
+            "knowledge/so101_arm_profile_v2_post_clamp.json",
+            "sim_twin/SIM_TWIN_BUILD_LOG.md",
+        ],
+    )
+    packaged.append("so101_follower")
+
+    # 2. TX-101 RC2 (clean Apache-2.0 primitive MJCF + calibration/tactile verification from zk0bot/tx-101)
+    if tx101_stage_dir is not None:
+        tx_map = [
+            ("tx101_rc2_render.xml", "mjcf/tx101_rc2_render.xml", "mujoco_mjcf_render"),
+            ("model_A_mu1p2_level.xml", "mjcf/model_A_mu1p2_level.xml", "mujoco_mjcf_sim_mu1p2"),
+            ("model_A_mu0p5_level.xml", "mjcf/model_A_mu0p5_level.xml", "mujoco_mjcf_sim_mu0p5"),
+            ("gen_rc2_xml.py", "mjcf/gen_rc2_xml.py", "parametric_mjcf_generator"),
+            ("mu_calibration.json", "verification/mu_calibration.json", "friction_calibration"),
+            ("pad_verification.json", "verification/pad_verification.json", "pad_center_verification"),
+            ("tactile_rc2_results.json", "verification/tactile_rc2_results.json", "tactile_battery_results"),
+        ]
+        tx_files: list[tuple[pathlib.Path, str, str]] = []
+        for src_name, dst_rel, role in tx_map:
+            src_p = tx101_stage_dir / src_name
+            if not src_p.is_file():
+                raise AssetRegistryError(f"Missing staged TX-101 RC2 file: {src_p}")
+            tx_files.append((src_p, dst_rel, role))
+        tx_sha = "b583218520d36059b2aeec3e30cd3be70e0b1967"
+        package_asset(
+            asset_id="tx101_rc2",
+            version="1.0.0",
+            category="robot_embodiment",
+            title="TX-101 RC2 Arm (Primitive MJCF, Generator & Sim Verification)",
+            trust_tier="T1_ESTIMATE",
+            license_spdx="Apache-2.0",
+            embodiment_scope="TX-101 RC2 (sim-verified; physical hardware bring-up owed)",
+            files_to_copy=tx_files,
+            intrinsic={
+                "dof": 6,
+                "joints": ["j1", "j2", "j3", "j4", "j5", "j6a", "j6b"],
+                "geometry_type": "pure_mujoco_primitives_zero_third_party_meshes",
+                "gripper": {"type": "dual_finger_symmetric_parallel_jaws", "tcp_site": "tcp"},
+                "pad_verification": {
+                    "pad_r_m": [0.115, 0.026, 0.0],
+                    "pad_l_m": [0.115, -0.026, 0.0],
+                    "max_abs_diff_m": 0.0,
+                    "pass": True,
+                },
+                "mu_calibration": {
+                    "design_mu1p2_geom_v": 1.175,
+                    "dusty_mu0p5_geom_v": 0.4813,
+                    "pad_clamp_normal_N": 5.0,
+                },
+                "tactile_sensors": {
+                    "barometric": "10x LPS28DFW",
+                    "piezo": "2x LDT0-028K",
+                    "motor_current": "DRV8873HPWPR IPROPI",
+                },
+                "upstream_origin": f"https://github.com/zk0bot/tx-101@{tx_sha}",
+                "media_repo": "hf:datasets/zk0bot/tx-101-media",
+                "wasm_viewer": "https://zk0.bot/assets/tx101-viewer/",
+            },
+            extrinsic_required_runtime=[
+                "base_mount_world_xyz_m",
+                "base_mount_yaw_rad",
+                "camera_to_fk_homography",
+                "tactile_zero_baseline",
+                "air_close_gripper_tare",
+            ],
+            open_caveats=[
+                "Sim-verified in MuJoCo (RC2 checkpoint 2026-12-20); physical bench hardware bring-up and T2_BENCH_VERIFIED promotion owed",
+            ],
+            origin_method="parametric_primitive_mjcf_generator",
+            evidence_refs=[
+                f"https://github.com/zk0bot/tx-101/blob/{tx_sha}/PROVENANCE.md",
+                f"https://github.com/zk0bot/tx-101/blob/{tx_sha}/simulation/SIM_VERIFICATION.md",
+            ],
+        )
+        packaged.append("tx101_rc2")
+
+    print(f"PACKAGED ROBOT EMBODIMENTS: {packaged} ({len(load_registry()['assets'])} total assets in index)")
+    return packaged
+
+
+def _import_privacy_guard() -> Any:
+    rec_dir = pathlib.Path(
+        os.environ.get(
+            "ZK0_RECORDER_DIR",
+            str(PROJECT_DIR.parent / "zk0-so101-recorder"),
+        )
+    )
+    if rec_dir.is_dir() and str(rec_dir) not in sys.path:
+        sys.path.insert(0, str(rec_dir))
+    import privacy_guard  # type: ignore
+    return privacy_guard
+
+
+def _mask_and_crop_square_rgb(image_bgr: Any, mask_u8: Any, size: int = 224, pad_frac: float = 0.10) -> Any:
+    """Apply neutral-gray (128,128,128) foreground masking, square pad crop, resize to size x size RGB."""
+    import cv2
+    import numpy as np
+
+    bgr = np.asarray(image_bgr)
+    if mask_u8 is None:
+        fg = np.ones(bgr.shape[:2], dtype=np.uint8)
+    else:
+        fg = (np.asarray(mask_u8) > 0).astype(np.uint8)
+    ys, xs = np.where(fg > 0)
+    if len(ys) < 16:
+        raise AssetRegistryError("Foreground mask too small (< 16 pixels) for reference crop.")
+    h, w = bgr.shape[:2]
+    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    x0, x1 = int(xs.min()), int(xs.max()) + 1
+    side = int(math.ceil(max(y1 - y0, x1 - x0) * (1.0 + 2.0 * pad_frac)))
+    side = max(side, 16)
+    cy, cx = 0.5 * (y0 + y1), 0.5 * (x0 + x1)
+
+    canvas = np.full((side, side, 3), 128, dtype=np.uint8)
+    masked_bgr = np.full_like(bgr, 128)
+    masked_bgr[fg > 0] = bgr[fg > 0]
+
+    sy0 = int(round(cy - side * 0.5))
+    sx0 = int(round(cx - side * 0.5))
+    iy0, iy1 = max(0, sy0), min(h, sy0 + side)
+    ix0, ix1 = max(0, sx0), min(w, sx0 + side)
+    dy0, dx0 = iy0 - sy0, ix0 - sx0
+    canvas[dy0 : dy0 + (iy1 - iy0), dx0 : dx0 + (ix1 - ix0)] = masked_bgr[iy0:iy1, ix0:ix1]
+
+    resized_bgr = cv2.resize(canvas, (size, size), interpolation=cv2.INTER_AREA)
+    return cv2.cvtColor(resized_bgr, cv2.COLOR_BGR2RGB)
+
+
+def append_reference_crop(
+    asset_id: str,
+    image_bgr: Any,
+    mask_u8: Any,
+    *,
+    view_tag: str,
+    source: str = "real_camera",
+    mask_source: str = "sam2.1_hiera_tiny",
+    visibility: str | None = None,
+    contributor_crop_consent: bool = False,
+    update_asset_json: bool = False,
+) -> dict[str, Any]:
+    """Save a privacy-screened, EXIF-stripped 224x224 neutral-gray masked WebP to reference_samples/."""
+    from PIL import Image
+
+    if visibility is None:
+        vis = "public" if source == "canonical_stl_render" else "local_only"
+    else:
+        vis = visibility
+    if vis not in ("local_only", "public"):
+        raise AssetRegistryError(f"Unknown visibility '{vis}'. Expected 'local_only' or 'public'.")
+    if source == "real_camera" and vis == "public" and not contributor_crop_consent:
+        raise AssetRegistryError(
+            "Real camera crops cannot be marked visibility='public' without explicit contributor_crop_consent=True."
+        )
+
+    reg = load_registry()
+    if asset_id not in reg["assets"]:
+        raise AssetRegistryError(f"Asset '{asset_id}' not found in registry")
+    entry = reg["assets"][asset_id]
+    pkg_dir = _safe_resolve_under(ASSETS_DIR, entry["package_dir"], f"package_dir:{asset_id}")
+    ref_dir = _safe_resolve_under(pkg_dir, "reference_samples", f"reference_samples:{asset_id}")
+    ref_dir.mkdir(parents=True, exist_ok=True)
+
+    crop_rgb = _mask_and_crop_square_rgb(image_bgr, mask_u8, size=224, pad_frac=0.10)
+
+    # Fail-closed bystander face check before storing any real-camera crop
+    pg = _import_privacy_guard()
+    clean, hits, details = pg.inspect_frames_for_bystanders({"top": [crop_rgb]}, stride=1)
+    if not clean:
+        raise AssetRegistryError(f"Privacy gate blocked reference crop for '{asset_id}': {hits} hit(s) {details}")
+
+    # Encode EXIF-stripped WebP in memory to compute deterministic short SHA
+    import io
+
+    buf = io.BytesIO()
+    Image.fromarray(crop_rgb).save(buf, format="WEBP", quality=90, method=4)
+    webp_bytes = buf.getvalue()
+    full_sha = hashlib.sha256(webp_bytes).hexdigest()
+    safe_tag = "".join(ch if (ch.isalnum() or ch in "-_") else "_" for ch in view_tag.strip()) or "view"
+    sub = ref_dir / "stl_views" if source == "canonical_stl_render" else ref_dir
+    sub.mkdir(parents=True, exist_ok=True)
+    out_file = sub / f"{safe_tag}_{full_sha[:10]}.webp"
+    rel_path = str(out_file.relative_to(pkg_dir))
+    if not out_file.exists():
+        out_file.write_bytes(webp_bytes)
+
+    record = {
+        "path": rel_path,
+        "source": source,
+        "visibility": vis,
+        "contributor_crop_consent": bool(contributor_crop_consent) if source == "real_camera" else None,
+        "view_tag": safe_tag,
+        "mask_source": mask_source,
+        "sha256": full_sha,
+        "bytes": len(webp_bytes),
+    }
+
+    gallery_path = ref_dir / "gallery.json"
+    if gallery_path.is_file():
+        gallery = json.loads(gallery_path.read_text(encoding="utf-8"))
+    else:
+        gallery = {"schema": "zk0-reference-gallery-1.0", "asset_id": asset_id, "crops": []}
+    existing = next((c for c in gallery["crops"] if c.get("sha256") == full_sha), None)
+    if existing is None:
+        gallery["crops"].append(record)
+        gallery["updated_at"] = dt.datetime.now().isoformat()
+        gallery_path.write_text(json.dumps(gallery, indent=2) + "\n", encoding="utf-8")
+    elif existing.get("visibility") != vis:
+        existing["visibility"] = vis
+        existing["contributor_crop_consent"] = record["contributor_crop_consent"]
+        gallery["updated_at"] = dt.datetime.now().isoformat()
+        gallery_path.write_text(json.dumps(gallery, indent=2) + "\n", encoding="utf-8")
+
+    if update_asset_json:
+        meta_path = pkg_dir / "asset.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        ret = meta.setdefault("retrieval", {})
+        crops = ret.setdefault("reference_crops", [])
+        if not any(c.get("sha256") == full_sha for c in crops):
+            crops.append({k: record[k] for k in ("path", "source", "visibility", "view_tag", "mask_source", "sha256")})
+            meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+            entry["asset_json_sha256"] = sha256_file(meta_path)
+            save_registry(reg)
+    return record
+
+
+def render_canonical_stl_views(asset_id: str, n_views: int = 16) -> list[dict[str, Any]]:
+    """Render n_views canonical 224x224 neutral-gray WebP views of the bundle visual STL via MuJoCo EGL.
+
+    When n_views >= 16 (dual-finish + oblique + fallen upgrade):
+      - 4 upright dark-wood side-oblique (25 deg elev)
+      - 4 upright light/ivory-wood side-oblique (25 deg elev)
+      - 4 upright oblique mid-high (48 deg elev: 2 dark + 2 light)
+      - 2 top-oblique (65 deg elev: 1 dark + 1 light)
+      - 2 fallen horizontal (90 deg pitch: 1 dark + 1 light)
+    When 12 <= n_views < 16:
+      - 8 side (25 deg), 2 top (65 deg), 2 fallen (35 deg)
+    """
+    os.environ.setdefault("MUJOCO_GL", "egl")
+    import cv2
+    import mujoco
+    import numpy as np
+
+    reg = load_registry()
+    if asset_id not in reg["assets"]:
+        raise AssetRegistryError(f"Asset '{asset_id}' not found in registry")
+    entry = reg["assets"][asset_id]
+    pkg_dir = _safe_resolve_under(ASSETS_DIR, entry["package_dir"], f"package_dir:{asset_id}")
+    meta = json.loads(_safe_resolve_under(pkg_dir, "asset.json", f"asset.json:{asset_id}").read_text(encoding="utf-8"))
+    vis_files = [f["path"] for f in meta.get("files", []) if f.get("role") == "visual_mesh"]
+    if not vis_files:
+        return []
+    stl_path = _safe_resolve_under(pkg_dir, vis_files[0], f"visual_mesh:{asset_id}")
+    intr = meta.get("intrinsic", {})
+    h_m = float(intr.get("height_mm", 40.0)) / 1000.0
+    r_m = float(intr.get("max_radius_mm", 15.0)) / 1000.0
+    center_z = h_m * 0.5
+    dist = max(0.08, max(h_m, 2.0 * r_m) * 2.2)
+
+    DARK_RGBA = "0.20 0.12 0.07 1"
+    LIGHT_RGBA = "0.86 0.77 0.59 1"
+
+    def _build_model(rgba: str, fallen: bool = False) -> tuple[Any, Any, list[float]]:
+        quat = "0.7071 0 0.7071 0" if fallen else "1 0 0 0"
+        pos = f"{-center_z:.5f} 0 0" if fallen else "0 0 0"
+        lookat = [0.0, 0.0, 0.0] if fallen else [0.0, 0.0, center_z]
+        xml = f"""
+        <mujoco model="stl_view_render">
+          <visual><global offwidth="224" offheight="224"/></visual>
+          <asset><mesh name="obj" file="{stl_path}"/></asset>
+          <worldbody>
+            <light pos="0.2 -0.2 0.4" dir="-0.5 0.5 -0.8" diffuse="0.95 0.93 0.90" ambient="0.45 0.45 0.45"/>
+            <light pos="-0.2 0.2 0.3" dir="0.5 -0.5 -0.6" diffuse="0.45 0.45 0.48"/>
+            <body name="piece" pos="{pos}" quat="{quat}">
+              <geom name="mesh_geom" type="mesh" mesh="obj" rgba="{rgba}"/>
+            </body>
+          </worldbody>
+        </mujoco>
+        """
+        mdl = mujoco.MjModel.from_xml_string(xml)
+        dt_m = mujoco.MjData(mdl)
+        mujoco.mj_forward(mdl, dt_m)
+        return mdl, dt_m, lookat
+
+    if n_views >= 16:
+        specs: list[tuple[str, float, float, str, bool]] = []
+        for az in (0.0, 90.0, 180.0, 270.0):
+            specs.append((f"stl_dark_side_{int(az):03d}", az, 25.0, DARK_RGBA, False))
+        for az in (45.0, 135.0, 225.0, 315.0):
+            specs.append((f"stl_light_side_{int(az):03d}", az, 25.0, LIGHT_RGBA, False))
+        for az in (0.0, 180.0):
+            specs.append((f"stl_dark_oblique_{int(az):03d}", az, 48.0, DARK_RGBA, False))
+        for az in (90.0, 270.0):
+            specs.append((f"stl_light_oblique_{int(az):03d}", az, 48.0, LIGHT_RGBA, False))
+        specs.append(("stl_dark_top_045", 45.0, 65.0, DARK_RGBA, False))
+        specs.append(("stl_light_top_225", 225.0, 65.0, LIGHT_RGBA, False))
+        specs.append(("stl_dark_fallen_030", 30.0, 35.0, DARK_RGBA, True))
+        specs.append(("stl_light_fallen_210", 210.0, 35.0, LIGHT_RGBA, True))
+    elif n_views >= 12:
+        specs = []
+        for az in (0.0, 90.0, 180.0, 270.0):
+            specs.append((f"stl_dark_side_{int(az):03d}", az, 25.0, DARK_RGBA, False))
+        for az in (45.0, 135.0, 225.0, 315.0):
+            specs.append((f"stl_light_side_{int(az):03d}", az, 25.0, LIGHT_RGBA, False))
+        specs.append(("stl_dark_top_045", 45.0, 65.0, DARK_RGBA, False))
+        specs.append(("stl_light_top_225", 225.0, 65.0, LIGHT_RGBA, False))
+        specs.append(("stl_dark_fallen_030", 30.0, 35.0, DARK_RGBA, True))
+        specs.append(("stl_light_fallen_210", 210.0, 35.0, LIGHT_RGBA, True))
+    else:
+        specs = []
+        n_side = max(1, n_views - 2) if n_views >= 4 else n_views
+        for i in range(n_side):
+            az = (360.0 * i) / float(n_side)
+            specs.append((f"stl_side_{int(az):03d}", az, 25.0, DARK_RGBA, False))
+        for i in range(max(0, n_views - n_side)):
+            az = 45.0 + 180.0 * i
+            specs.append((f"stl_top_{int(az):03d}", az, 65.0, DARK_RGBA, False))
+
+    model_cache: dict[tuple[str, bool], tuple[Any, Any, list[float], Any, Any]] = {}
+    out: list[dict[str, Any]] = []
+    try:
+        for tag, az_deg, el_deg, rgba, fallen in specs:
+            key = (rgba, fallen)
+            if key not in model_cache:
+                mdl, dt_m, lookat = _build_model(rgba, fallen=fallen)
+                r_seg = mujoco.Renderer(mdl, height=224, width=224)
+                r_seg.enable_segmentation_rendering()
+                r_rgb = mujoco.Renderer(mdl, height=224, width=224)
+                model_cache[key] = (mdl, dt_m, lookat, r_seg, r_rgb)
+            mdl, dt_m, lookat, r_seg, r_rgb = model_cache[key]
+            cam = mujoco.MjvCamera()
+            cam.type = mujoco.mjtCamera.mjCAMERA_FREE
+            cam.lookat[:] = lookat
+            cam.distance = dist
+            cam.azimuth = az_deg
+            cam.elevation = -el_deg
+            r_rgb.update_scene(dt_m, camera=cam)
+            rgb = r_rgb.render()
+            r_seg.update_scene(dt_m, camera=cam)
+            seg = r_seg.render()
+            mask = (seg[:, :, 0] >= 0).astype(np.uint8)
+            bgr = cv2.cvtColor(rgb, cv2.COLOR_RGB2BGR)
+            rec = append_reference_crop(
+                asset_id,
+                bgr,
+                mask,
+                view_tag=tag,
+                source="canonical_stl_render",
+                mask_source="mujoco_egl_seg",
+                update_asset_json=False,
+            )
+            out.append(rec)
+    finally:
+        for _mdl, _dt_m, _look, r_seg, r_rgb in model_cache.values():
+            r_seg.close()
+            r_rgb.close()
+    return out
+
+
+def _load_encoder(model_id: str) -> tuple[Any, Any, str]:
+    if model_id not in PERMISSIVE_ENCODERS:
+        raise AssetRegistryError(
+            f"Encoder '{model_id}' not in permissive allowlist: {sorted(PERMISSIVE_ENCODERS)}"
+        )
+    check_license_permissive(PERMISSIVE_ENCODERS[model_id]["license_spdx"])
+    if model_id in _ENCODER_CACHE:
+        return _ENCODER_CACHE[model_id]
+    import torch
+    from transformers import AutoImageProcessor, AutoModel
+
+    device = "cuda" if torch.cuda.is_available() else "cpu"
+    proc = AutoImageProcessor.from_pretrained(model_id)
+    model = AutoModel.from_pretrained(model_id).to(device).eval()
+    _ENCODER_CACHE[model_id] = (proc, model, device)
+    return proc, model, device
+
+
+def _encode_rgb_images(rgb_images: list[Any], model_id: str) -> Any:
+    import numpy as np
+    import torch
+    from PIL import Image
+
+    proc, model, device = _load_encoder(model_id)
+    pil_list = [Image.fromarray(np.asarray(im, dtype=np.uint8)) for im in rgb_images]
+    inputs = proc(images=pil_list, return_tensors="pt").to(device)
+    with torch.no_grad():
+        if "siglip" in model_id.lower() and hasattr(model, "get_image_features"):
+            feats = model.get_image_features(**inputs)
+        else:
+            out = model(**inputs)
+            if hasattr(out, "pooler_output") and out.pooler_output is not None and "dinov2" not in model_id.lower():
+                feats = out.pooler_output
+            else:
+                feats = out.last_hidden_state[:, 0, :]
+    arr = feats.detach().cpu().numpy().astype(np.float32)
+    norms = np.linalg.norm(arr, axis=1, keepdims=True)
+    arr = arr / np.maximum(norms, 1e-8)
+    return arr
+
+
+def reindex_embeddings(
+    model_id: str = "facebook/dinov2-small",
+    encoder_version: str | None = None,
+    asset_ids: list[str] | None = None,
+    public_only: bool = False,
+) -> dict[str, Any]:
+    """Batch-derive L2-normalized fp16 multiview embeddings from constant reference_samples/ WebPs.
+
+    When public_only=True, embeds ONLY visibility=='public' canonical STL renders (zero local_only real bench crops).
+    """
+    import numpy as np
+    from PIL import Image
+
+    if model_id not in PERMISSIVE_ENCODERS:
+        raise AssetRegistryError(f"Encoder '{model_id}' not in permissive allowlist.")
+    enc_info = PERMISSIVE_ENCODERS[model_id]
+    base_ver = encoder_version or str(enc_info["default_version"])
+    ver = f"{base_ver.replace('_v1', '')}_public_sim_v1" if (public_only and encoder_version is None) else base_ver
+    emb_key = f"{ver}_multiview_fp16"
+
+    reg = load_registry()
+    reg["allowed_spdx_licenses"] = sorted(ALLOWED_SPDX_LICENSES)
+    targets = sorted(asset_ids) if asset_ids else sorted(reg["assets"].keys())
+
+    indexed = 0
+    total_views = 0
+    t0 = time.monotonic()
+    for aid in targets:
+        if aid not in reg["assets"]:
+            continue
+        entry = reg["assets"][aid]
+        pkg_dir = _safe_resolve_under(ASSETS_DIR, entry["package_dir"], f"package_dir:{aid}")
+        ref_dir = _safe_resolve_under(pkg_dir, "reference_samples", f"reference_samples:{aid}")
+        gallery_path = _safe_resolve_under(ref_dir, "gallery.json", f"gallery.json:{aid}")
+        if not gallery_path.is_file():
+            continue
+        gallery = json.loads(gallery_path.read_text(encoding="utf-8"))
+        crop_paths: list[pathlib.Path] = []
+        crop_tags: list[str] = []
+        for c in gallery.get("crops", []):
+            if public_only and c.get("visibility", "local_only" if c.get("source") == "real_camera" else "public") != "public":
+                continue
+            fp = _safe_resolve_under(pkg_dir, c["path"], f"crop:{aid}")
+            if fp.is_file():
+                crop_paths.append(fp)
+                crop_tags.append(str(c.get("view_tag", fp.stem)))
+        if not crop_paths:
+            continue
+
+        rgbs = [np.asarray(Image.open(fp).convert("RGB")) for fp in crop_paths]
+        vecs = _encode_rgb_images(rgbs, model_id=model_id).astype(np.float16)
+
+        emb_dir = pkg_dir / "embeddings" / ver
+        emb_dir.mkdir(parents=True, exist_ok=True)
+        npy_path = emb_dir / "multiview.fp16.npy"
+        np.save(str(npy_path), vecs)
+        npy_sha = sha256_file(npy_path)
+        rel_npy = str(npy_path.relative_to(pkg_dir))
+
+        manifest = {
+            "schema": "zk0-embeddings-manifest-1.0",
+            "asset_id": aid,
+            "encoder_version": ver,
+            "model_id": model_id,
+            "license_spdx": enc_info["license_spdx"],
+            "public_only": bool(public_only),
+            "dim": int(vecs.shape[1]),
+            "dtype": "float16",
+            "normalization": "L2_unit_norm",
+            "similarity_metric": "cosine_dot",
+            "preprocessing": DEFAULT_EMBEDDING_INDEX_SPEC["preprocessing"],
+            "views": int(vecs.shape[0]),
+            "view_tags": crop_tags,
+            "view_classes": [_classify_view_tag(t) for t in crop_tags],
+            "tensor_path": rel_npy,
+            "sha256": npy_sha,
+            "derived_from_gallery_sha256": sha256_file(gallery_path),
+            "created_at": dt.datetime.now().isoformat(),
+        }
+        (emb_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        if not public_only:
+            (pkg_dir / "embeddings" / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+        meta_path = pkg_dir / "asset.json"
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        ret = meta.setdefault("retrieval", {})
+        embs = ret.setdefault("embeddings", {})
+        embs[emb_key] = {
+            "model_id": model_id,
+            "license_spdx": enc_info["license_spdx"],
+            "public_only": bool(public_only),
+            "dim": int(vecs.shape[1]),
+            "views": int(vecs.shape[0]),
+            "tensor_path": rel_npy,
+            "sha256": npy_sha,
+        }
+        meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        entry["asset_json_sha256"] = sha256_file(meta_path)
+        if not public_only:
+            entry["retrieval_summary"] = {
+                "bounds_mm": ret.get("bounds_mm"),
+                "symmetry_class": ret.get("symmetry_class"),
+                "tags": ret.get("tags", []),
+                "visibility_mode": ret.get("visibility_mode", "local_real_plus_public_sim"),
+                "embedding_views": int(vecs.shape[0]),
+                "encoder_version": ver,
+            }
+        else:
+            rs = entry.setdefault("retrieval_summary", {})
+            rs["public_sim_views"] = int(vecs.shape[0])
+            rs["public_sim_encoder_version"] = ver
+        indexed += 1
+        total_views += int(vecs.shape[0])
+
+    _clear_gallery_cache()
+    save_registry(reg)
+    return {
+        "ok": True,
+        "model_id": model_id,
+        "encoder_version": ver,
+        "public_only": bool(public_only),
+        "assets_indexed": indexed,
+        "total_views": total_views,
+        "elapsed_ms": round((time.monotonic() - t0) * 1000.0, 1),
+    }
+
+
+def _bounds_match(query_mm: list[float] | tuple[float, ...], cand_mm: list[float] | tuple[float, ...], tol: float) -> bool:
+    if len(query_mm) != 3 or len(cand_mm) != 3:
+        return True
+    q = sorted(float(v) for v in query_mm)
+    c = sorted(float(v) for v in cand_mm)
+    for qv, cv in zip(q, c):
+        if cv <= 0:
+            return False
+        if abs(qv - cv) / cv > tol:
+            return False
+    return True
+
+
+def _continuous_bounds_score(
+    query_mm: list[float] | tuple[float, ...],
+    cand_mm: list[float] | tuple[float, ...],
+    sigma_frac: float = 0.12,
+) -> float:
+    """Smooth Gaussian similarity over sorted 3D bounding dimensions (mm)."""
+    if len(query_mm) != 3 or len(cand_mm) != 3:
+        return 1.0
+    q = sorted(float(v) for v in query_mm)
+    c = sorted(float(v) for v in cand_mm)
+    sq_errs = []
+    for qv, cv in zip(q, c):
+        if cv <= 0:
+            return 0.0
+        sq_errs.append(((qv - cv) / max(1e-6, sigma_frac * cv)) ** 2)
+    return float(math.exp(-0.5 * (sum(sq_errs) / len(sq_errs))))
+
+
+_SILHOUETTE_CACHE: dict[tuple[str, bool], list[dict[str, Any]]] = {}
+_VIEW_TAGS_CACHE: dict[str, list[str]] = {}
+
+
+def _clear_gallery_cache() -> None:
+    _SILHOUETTE_CACHE.clear()
+    _VIEW_TAGS_CACHE.clear()
+
+
+def _classify_view_tag(tag: str) -> str:
+    """Classify a gallery view_tag into 'fallen', 'top', 'oblique', 'side', or 'unknown'."""
+    t = tag.lower()
+    if "fallen" in t or "horiz" in t:
+        return "fallen"
+    if "oblique" in t:
+        return "oblique"
+    if "top" in t:
+        return "top"
+    if "side" in t:
+        return "side"
+    return "unknown"
+
+
+def _view_weight(view_class: str, view_hint: str | None) -> float:
+    """Return view-hint multiplier: 1.0 match (or untagged/unknown), 0.78 mismatch."""
+    if not view_hint:
+        return 1.0
+    h = view_hint.strip().lower()
+    if not h or h == "auto" or view_class == "unknown":
+        return 1.0
+    return 1.0 if view_class == h else 0.78
+
+
+def _extract_silhouette_descriptor(mask_u8: Any) -> dict[str, Any] | None:
+    """Compute lighting/texture-invariant binary silhouette descriptor.
+
+    Returns:
+      - `bin64`: 64x64 aspect-preserved centered float32 binary mask (for Silhouette IoU)
+      - `profile16`: L2-normalized 16-bin horizontal width profile along major/vertical axis
+      - `log_ar`: log(height / width)
+      - `solidity`: mask_area / bbox_area
+      - `cy_rel`: vertical center of mass in [0, 1]
+    """
+    import cv2
+    import numpy as np
+
+    if mask_u8 is None:
+        return None
+    m = (np.asarray(mask_u8) > 0).astype(np.uint8)
+    if int(m.sum()) < 25:
+        return None
+    # Keep largest connected component
+    n, lbl, stats, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+    if n > 2:
+        largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+        m = (lbl == largest).astype(np.uint8)
+    ys, xs = np.where(m > 0)
+    if len(ys) < 25:
+        return None
+    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    x0, x1 = int(xs.min()), int(xs.max()) + 1
+    crop = m[y0:y1, x0:x1]
+    ch, cw = crop.shape
+    if ch < 3 or cw < 3:
+        return None
+
+    # Center aspect-preserved crop onto 64x64 canvas
+    scale = 60.0 / float(max(ch, cw))
+    nw = max(2, min(62, int(round(cw * scale))))
+    nh = max(2, min(62, int(round(ch * scale))))
+    resized = cv2.resize(crop.astype(np.float32), (nw, nh), interpolation=cv2.INTER_AREA)
+    bin_small = (resized >= 0.45).astype(np.float32)
+    bin64 = np.zeros((64, 64), dtype=np.float32)
+    oy = (64 - nh) // 2
+    ox = (64 - nw) // 2
+    bin64[oy : oy + nh, ox : ox + nw] = bin_small
+
+    # 16-bin horizontal width profile along vertical axis (normalized to max width)
+    row_widths = crop.sum(axis=1).astype(np.float32)
+    edges = np.linspace(0, ch, 17).astype(int)
+    prof = np.zeros(16, dtype=np.float32)
+    for bi in range(16):
+        lo, hi = int(edges[bi]), max(int(edges[bi]) + 1, int(edges[bi + 1]))
+        prof[bi] = float(np.mean(row_widths[lo:hi]))
+    norm = float(np.linalg.norm(prof))
+    if norm > 1e-6:
+        prof /= norm
+
+    log_ar = float(math.log(max(1.0, float(ch)) / max(1.0, float(cw))))
+    solidity = float(crop.sum()) / float(max(1, ch * cw))
+    cy_rel = float((ys.mean() - y0) / max(1.0, float(ch)))
+    return {
+        "bin64": bin64,
+        "bin64_flip": np.fliplr(bin64),
+        "profile16": prof,
+        "log_ar": log_ar,
+        "solidity": solidity,
+        "cy_rel": cy_rel,
+    }
+
+
+def _silhouette_similarity(q: dict[str, Any], g: dict[str, Any]) -> tuple[float, float]:
+    """Return (sil_iou, profile_sim) between query and gallery silhouette descriptors."""
+    import numpy as np
+
+    qb = q["bin64"]
+    qsum = float(qb.sum())
+    gsum = float(g["bin64"].sum())
+    inter1 = float(np.minimum(qb, g["bin64"]).sum())
+    inter2 = float(np.minimum(qb, g["bin64_flip"]).sum())
+    inter = max(inter1, inter2)
+    union = max(1.0, qsum + gsum - inter)
+    sil_iou = inter / union
+
+    p_cos = float(np.dot(q["profile16"], g["profile16"]))
+    p_cos = max(0.0, min(1.0, p_cos))
+    ar_sim = math.exp(-0.5 * (((q["log_ar"] - g["log_ar"]) / 0.45) ** 2))
+    sol_sim = math.exp(-0.5 * (((q["solidity"] - g["solidity"]) / 0.18) ** 2))
+    cy_sim = math.exp(-0.5 * (((q["cy_rel"] - g["cy_rel"]) / 0.18) ** 2))
+    profile_sim = p_cos * (0.60 * ar_sim + 0.20 * sol_sim + 0.20 * cy_sim)
+    return float(sil_iou), float(profile_sim)
+
+
+def _load_gallery_silhouettes(pkg_dir: pathlib.Path, public_only: bool) -> list[dict[str, Any]]:
+    """Extract and cache binary silhouettes from neutral-gray (128,128,128) gallery WebPs."""
+    import cv2
+    import numpy as np
+
+    key = (str(pkg_dir), bool(public_only))
+    if key in _SILHOUETTE_CACHE:
+        return _SILHOUETTE_CACHE[key]
+    gal_path = pkg_dir / "reference_samples" / "gallery.json"
+    if not gal_path.is_file():
+        _SILHOUETTE_CACHE[key] = []
+        return []
+    gal = json.loads(gal_path.read_text(encoding="utf-8"))
+    out: list[dict[str, Any]] = []
+    for c in gal.get("crops", []):
+        if public_only and c.get("visibility") != "public":
+            continue
+        p = _safe_resolve_under(pkg_dir, c["path"], "gallery_crop")
+        if not p.is_file():
+            continue
+        bgr = cv2.imread(str(p))
+        if bgr is None:
+            continue
+        diff = np.max(np.abs(bgr.astype(np.int16) - 128), axis=2)
+        mask = (diff > 14).astype(np.uint8)
+        desc = _extract_silhouette_descriptor(mask)
+        if desc is not None:
+            vtag = str(c.get("view_tag", p.stem))
+            desc["view_tag"] = vtag
+            desc["view_class"] = _classify_view_tag(vtag)
+            out.append(desc)
+    _SILHOUETTE_CACHE[key] = out
+    return out
+
+
+def _load_embedding_view_classes(npy_path: pathlib.Path, n_rows: int) -> list[str]:
+    cache_key = str(npy_path)
+    if cache_key in _VIEW_TAGS_CACHE and len(_VIEW_TAGS_CACHE[cache_key]) == n_rows:
+        return _VIEW_TAGS_CACHE[cache_key]
+    man_path = npy_path.parent / "manifest.json"
+    if man_path.is_file():
+        man = json.loads(man_path.read_text(encoding="utf-8"))
+        vclasses = man.get("view_classes")
+        if isinstance(vclasses, list) and len(vclasses) == n_rows:
+            out = [str(v) for v in vclasses]
+            _VIEW_TAGS_CACHE[cache_key] = out
+            return out
+        vtags = man.get("view_tags")
+        if isinstance(vtags, list) and len(vtags) == n_rows:
+            out = [_classify_view_tag(str(t)) for t in vtags]
+            _VIEW_TAGS_CACHE[cache_key] = out
+            return out
+    return ["unknown"] * n_rows
+
+
+def _check_physical_probe(meta: dict[str, Any], probe: dict[str, Any], tol: float = 0.25) -> tuple[bool, list[str]]:
+    intr = meta.get("intrinsic", {})
+    reasons: list[str] = []
+    if "mass_g" in probe and probe["mass_g"] is not None:
+        m_g = float(probe["mass_g"])
+        interval = intr.get("mass_kg_interval_est")
+        if isinstance(interval, list) and len(interval) >= 3:
+            lo_g = float(interval[0]) * 1000.0 * (1.0 - tol)
+            hi_g = float(interval[2]) * 1000.0 * (1.0 + tol)
+            if not (lo_g <= m_g <= hi_g):
+                reasons.append(f"mass_g={m_g:.2f} outside [{lo_g:.2f}, {hi_g:.2f}]")
+        elif "mass_kg_est" in intr:
+            nom_g = float(intr["mass_kg_est"]) * 1000.0
+            if abs(m_g - nom_g) / max(1e-3, nom_g) > tol:
+                reasons.append(f"mass_g={m_g:.2f} vs nominal {nom_g:.2f} (> {int(tol*100)}%)")
+    if "grasp_width_mm" in probe and probe["grasp_width_mm"] is not None:
+        gw = float(probe["grasp_width_mm"])
+        if "max_radius_mm" in intr:
+            nom_w = 2.0 * float(intr["max_radius_mm"])
+            if gw > nom_w * (1.0 + tol) or gw < nom_w * 0.25:
+                reasons.append(f"grasp_width_mm={gw:.1f} vs diameter {nom_w:.1f}")
+    return len(reasons) == 0, reasons
+
+
+def match_asset_from_crop(
+    image_bgr: Any,
+    mask_u8: Any = None,
+    *,
+    bounds_mm: list[float] | tuple[float, float, float] | None = None,
+    bounds_tol: float = 0.20,
+    tags: list[str] | None = None,
+    category: str | None = None,
+    min_tier: str = "T1_ESTIMATE",
+    top_k: int = 10,
+    silhouette_iou_fn: Callable[[str], float] | None = None,
+    silhouette_floor: float = 0.85,
+    physical_probe: dict[str, Any] | None = None,
+    model_id: str = "facebook/dinov2-small",
+    encoder_version: str | None = None,
+    use_silhouette_fusion: bool = False,
+    use_continuous_bounds: bool = False,
+    view_hint: str | None = None,
+) -> dict[str, Any]:
+    """4-tier progressive asset lookup: Visual (DINOv2 + optional Silhouette + view_hint) -> Metric -> IoU + SHA-256 -> Physical."""
+    import numpy as np
+
+    if min_tier not in TIER_RANK:
+        raise AssetRegistryError(f"Unknown min_tier '{min_tier}'")
+    enc_info = PERMISSIVE_ENCODERS.get(model_id)
+    if enc_info is None:
+        raise AssetRegistryError(f"Encoder '{model_id}' not in permissive allowlist.")
+    ver = encoder_version or str(enc_info["default_version"])
+    emb_key = f"{ver}_multiview_fp16"
+    is_public_only = "public_sim" in ver
+
+    crop_rgb = _mask_and_crop_square_rgb(image_bgr, mask_u8, size=224, pad_frac=0.10)
+    t_enc0 = time.monotonic()
+    q_vec = _encode_rgb_images([crop_rgb], model_id=model_id)[0].astype(np.float32)
+    encode_ms = (time.monotonic() - t_enc0) * 1000.0
+    q_sil = _extract_silhouette_descriptor(mask_u8) if use_silhouette_fusion else None
+
+    # Tier 0: Exact NumPy cosine search (+ optional lighting-invariant binary silhouette fusion & view_hint)
+    reg = load_registry()
+    t_dot0 = time.monotonic()
+    scored: list[dict[str, Any]] = []
+    meta_cache: dict[str, dict[str, Any]] = {}
+    for aid, entry in reg["assets"].items():
+        if entry.get("superseded_by") or entry.get("revoked"):
+            continue
+        pkg_dir = _safe_resolve_under(ASSETS_DIR, entry["package_dir"], f"package_dir:{aid}")
+        meta_path = _safe_resolve_under(pkg_dir, "asset.json", f"asset.json:{aid}")
+        if not meta_path.is_file():
+            continue
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if meta.get("revoked"):
+            continue
+        meta_cache[aid] = meta
+        emb_meta = meta.get("retrieval", {}).get("embeddings", {}).get(emb_key)
+        if not emb_meta:
+            continue
+        npy_path = _safe_resolve_under(pkg_dir, emb_meta["tensor_path"], f"tensor_path:{aid}")
+        if not npy_path.is_file():
+            continue
+        expected_npy_sha = emb_meta.get("sha256")
+        if not isinstance(expected_npy_sha, str) or not expected_npy_sha.strip():
+            raise AssetRegistryError(f"Missing or empty embedding sha256 for '{aid}' ({emb_key}).")
+        if sha256_file(npy_path) != expected_npy_sha.strip():
+            raise AssetRegistryError(f"SHA-256 mismatch on embedding tensor '{npy_path}' for '{aid}'.")
+        mat = np.load(str(npy_path), allow_pickle=False).astype(np.float32)
+        sims = mat @ q_vec
+        if view_hint:
+            vclasses = _load_embedding_view_classes(npy_path, int(mat.shape[0]))
+            w_arr = np.asarray([_view_weight(vc, view_hint) for vc in vclasses], dtype=np.float32)
+            sims_w = sims * w_arr
+        else:
+            sims_w = sims
+        best_sim = float(np.max(sims_w))
+        best_raw_sim = float(np.max(sims))
+        mean_top3 = float(np.mean(np.sort(sims_w)[-min(3, len(sims_w)):]))
+        best_sil_iou = 0.0
+        best_prof_sim = 0.0
+        if q_sil is not None:
+            g_sils = _load_gallery_silhouettes(pkg_dir, public_only=is_public_only)
+            for gs in g_sils:
+                si, ps = _silhouette_similarity(q_sil, gs)
+                vw = _view_weight(str(gs.get("view_class", "unknown")), view_hint)
+                si_w = si * vw
+                ps_w = ps * vw
+                if si_w > best_sil_iou:
+                    best_sil_iou = si_w
+                if ps_w > best_prof_sim:
+                    best_prof_sim = ps_w
+            vis_shape_score = 0.45 * best_sim + 0.30 * best_sil_iou + 0.25 * best_prof_sim
+        else:
+            vis_shape_score = best_sim
+        scored.append({
+            "asset_id": aid,
+            "tier0_max_cosine": round(best_raw_sim, 4),
+            "tier0_weighted_cosine": round(best_sim, 4),
+            "tier0_top3_cosine": round(mean_top3, 4),
+            "sil_iou_desc": round(best_sil_iou, 4) if q_sil is not None else None,
+            "profile_sim": round(best_prof_sim, 4) if q_sil is not None else None,
+            "vis_shape_score": round(vis_shape_score, 4),
+            "views": int(mat.shape[0]),
+            "view_hint": view_hint,
+        })
+    scored.sort(key=lambda r: (r["vis_shape_score"], r["tier0_max_cosine"]), reverse=True)
+    tier0_top = scored[:top_k]
+    gallery_dot_ms = (time.monotonic() - t_dot0) * 1000.0
+
+    # Tier 1: Metadata / SPDX / tier / tag / metric bounds_mm filter + optional continuous fusion
+    req_tags = set(t.lower() for t in (tags or []))
+    tier1: list[dict[str, Any]] = []
+    for cand in tier0_top:
+        aid = cand["asset_id"]
+        entry = reg["assets"][aid]
+        meta = meta_cache[aid]
+        if entry["license_spdx"] not in ALLOWED_SPDX_LICENSES:
+            continue
+        if TIER_RANK[entry["trust_tier"]] < TIER_RANK[min_tier]:
+            continue
+        if category and entry.get("category") != category:
+            continue
+        ret = meta.get("retrieval", {})
+        if req_tags and not req_tags.issubset({t.lower() for t in ret.get("tags", [])}):
+            continue
+        bounds_sim = 1.0
+        if bounds_mm is not None and ret.get("bounds_mm"):
+            if not _bounds_match(bounds_mm, ret["bounds_mm"], tol=bounds_tol):
+                continue
+            if use_continuous_bounds:
+                bounds_sim = _continuous_bounds_score(bounds_mm, ret["bounds_mm"], sigma_frac=0.12)
+        if use_silhouette_fusion and bounds_mm is not None:
+            fused = (
+                0.30 * float(cand["tier0_weighted_cosine"])
+                + 0.25 * float(cand["sil_iou_desc"] or 0.0)
+                + 0.20 * float(cand["profile_sim"] or 0.0)
+                + 0.25 * bounds_sim
+            )
+        elif use_continuous_bounds and bounds_mm is not None:
+            fused = 0.65 * float(cand["tier0_weighted_cosine"]) + 0.35 * bounds_sim
+        else:
+            fused = float(cand["vis_shape_score"])
+        tier1.append({
+            **cand,
+            "bounds_mm": ret.get("bounds_mm"),
+            "bounds_sim": round(bounds_sim, 4) if (bounds_mm is not None and use_continuous_bounds) else None,
+            "fused_score": round(fused, 4),
+            "trust_tier": entry["trust_tier"],
+        })
+    if use_silhouette_fusion or use_continuous_bounds:
+        tier1.sort(key=lambda r: (r["fused_score"], r["tier0_max_cosine"]), reverse=True)
+
+    if not tier1:
+        return {
+            "status": "REJECT_SYNTHESIZE_T0",
+            "reason": "no_candidate_passed_tier1_metadata_and_bounds",
+            "trust_tier": "T0_UNTRUSTED",
+            "matched_asset_id": None,
+            "encode_ms": round(encode_ms, 2),
+            "gallery_dot_ms": round(gallery_dot_ms, 3),
+            "tier0_top": tier0_top,
+            "tier1_survivors": [],
+        }
+
+    # Tier 2: Geometric silhouette IoU gate + post-lookup SHA-256 integrity pin
+    winner = tier1[0]
+    sil_iou: float | None = None
+    if silhouette_iou_fn is not None:
+        sil_iou = float(silhouette_iou_fn(winner["asset_id"]))
+        if sil_iou < silhouette_floor:
+            return {
+                "status": "REJECT_SYNTHESIZE_T0",
+                "reason": f"tier2_silhouette_iou={sil_iou:.3f} < floor={silhouette_floor:.2f}",
+                "trust_tier": "T0_UNTRUSTED",
+                "matched_asset_id": None,
+                "rejected_candidate": winner["asset_id"],
+                "silhouette_iou": round(sil_iou, 4),
+                "encode_ms": round(encode_ms, 2),
+                "gallery_dot_ms": round(gallery_dot_ms, 3),
+                "tier0_top": tier0_top,
+                "tier1_survivors": tier1,
+            }
+
+    hash_check = verify_asset_hashes(winner["asset_id"])
+    meta_win = meta_cache[winner["asset_id"]]
+
+    # Tier 3: Active physical reality confirmation
+    if physical_probe:
+        phys_ok, phys_reasons = _check_physical_probe(meta_win, physical_probe)
+        if not phys_ok:
+            return {
+                "status": "QUARANTINE_PHYSICAL_MISMATCH",
+                "action": "fork_t0_untrusted",
+                "reason": "; ".join(phys_reasons),
+                "matched_asset_id": winner["asset_id"],
+                "trust_tier": "T0_UNTRUSTED",
+                "silhouette_iou": None if sil_iou is None else round(sil_iou, 4),
+                "hash_check": hash_check,
+                "encode_ms": round(encode_ms, 2),
+                "gallery_dot_ms": round(gallery_dot_ms, 3),
+                "tier0_top": tier0_top,
+                "tier1_survivors": tier1,
+            }
+
+    return {
+        "status": "MATCH_VERIFIED",
+        "matched_asset_id": winner["asset_id"],
+        "trust_tier": hash_check["tier"],
+        "tier0_max_cosine": winner["tier0_max_cosine"],
+        "silhouette_iou": None if sil_iou is None else round(sil_iou, 4),
+        "hash_check": hash_check,
+        "physical_confirmed": bool(physical_probe),
+        "encode_ms": round(encode_ms, 2),
+        "gallery_dot_ms": round(gallery_dot_ms, 3),
+        "tier0_top": tier0_top,
+        "tier1_survivors": tier1,
+    }
+
+
+def match_asset_multiview(
+    views: list[dict[str, Any]],
+    *,
+    bounds_mm: list[float] | tuple[float, float, float] | None = None,
+    bounds_tol: float = 0.22,
+    tags: list[str] | None = None,
+    category: str | None = None,
+    min_tier: str = "T1_ESTIMATE",
+    model_id: str = "facebook/dinov2-small",
+    encoder_version: str | None = None,
+    use_silhouette_fusion: bool = True,
+    use_continuous_bounds: bool = True,
+    consistency_bonus: float = 0.03,
+) -> dict[str, Any]:
+    """Fuse scores across 2+ camera views of the same object (mean + top-1 agreement bonus).
+
+    Each item in `views` is a dict: {"image_bgr": ..., "mask_u8": ..., "view_hint": "side"|"top"|"oblique"|"fallen"|None, "label": optional}.
+    """
+    if not views:
+        raise AssetRegistryError("match_asset_multiview requires at least 1 view.")
+    per_view_results: list[dict[str, Any]] = []
+    cand_scores: dict[str, list[float]] = {}
+    cand_views_detail: dict[str, dict[str, float]] = {}
+    top1_votes: dict[str, int] = {}
+    total_encode_ms = 0.0
+    total_dot_ms = 0.0
+
+    for idx, v in enumerate(views):
+        lbl = str(v.get("label", f"view_{idx}"))
+        res = match_asset_from_crop(
+            v["image_bgr"],
+            v.get("mask_u8"),
+            bounds_mm=bounds_mm,
+            bounds_tol=bounds_tol,
+            tags=tags,
+            category=category,
+            min_tier=min_tier,
+            top_k=50,
+            model_id=model_id,
+            encoder_version=encoder_version,
+            use_silhouette_fusion=use_silhouette_fusion,
+            use_continuous_bounds=use_continuous_bounds,
+            view_hint=v.get("view_hint"),
+        )
+        total_encode_ms += float(res.get("encode_ms", 0.0))
+        total_dot_ms += float(res.get("gallery_dot_ms", 0.0))
+        survivors = res.get("tier1_survivors") or []
+        if survivors:
+            t1 = survivors[0]["asset_id"]
+            top1_votes[t1] = top1_votes.get(t1, 0) + 1
+        for s in survivors:
+            aid = s["asset_id"]
+            sc = float(s.get("fused_score", s.get("vis_shape_score", 0.0)))
+            cand_scores.setdefault(aid, []).append(sc)
+            cand_views_detail.setdefault(aid, {})[lbl] = round(sc, 4)
+        per_view_results.append({
+            "label": lbl,
+            "view_hint": v.get("view_hint"),
+            "top1": survivors[0]["asset_id"] if survivors else None,
+            "top1_score": survivors[0].get("fused_score") if survivors else None,
+            "top3": [s["asset_id"] for s in survivors[:3]],
+        })
+
+    if not cand_scores:
+        return {
+            "status": "REJECT_SYNTHESIZE_T0",
+            "matched_asset_id": None,
+            "trust_tier": "T0_UNTRUSTED",
+            "per_view": per_view_results,
+            "candidates": [],
+        }
+
+    n_views = float(len(views))
+    fused_rows: list[dict[str, Any]] = []
+    for aid, sc_list in cand_scores.items():
+        mean_sc = sum(sc_list) / n_views
+        votes = top1_votes.get(aid, 0)
+        bonus = 0.0
+        if len(views) > 1 and votes > 1:
+            bonus = consistency_bonus * (float(votes - 1) / float(len(views) - 1))
+        fused_rows.append({
+            "asset_id": aid,
+            "multiview_score": round(mean_sc + bonus, 4),
+            "mean_view_score": round(mean_sc, 4),
+            "consistency_bonus": round(bonus, 4),
+            "top1_votes": votes,
+            "per_view_scores": cand_views_detail[aid],
+        })
+    fused_rows.sort(key=lambda r: (r["multiview_score"], r["mean_view_score"]), reverse=True)
+    winner = fused_rows[0]
+    hash_check = verify_asset_hashes(winner["asset_id"])
+    return {
+        "status": "MATCH_VERIFIED",
+        "fusion_method": "mean_score_plus_top1_consistency_bonus",
+        "model_id": model_id,
+        "matched_asset_id": winner["asset_id"],
+        "multiview_score": winner["multiview_score"],
+        "trust_tier": hash_check["tier"],
+        "hash_check": hash_check,
+        "encode_ms_total": round(total_encode_ms, 2),
+        "gallery_dot_ms_total": round(total_dot_ms, 3),
+        "per_view": per_view_results,
+        "candidates": fused_rows,
+    }
+
+
+def verify_all_assets() -> dict[str, Any]:
+    """Verify SHA-256 hashes, permissive SPDX gate, and T0_UNTRUSTED fallback across all assets."""
+    reg = load_registry()
+    verified = 0
+    tiers: dict[str, int] = {}
+    for aid in sorted(reg["assets"]):
+        res = resolve_asset(aid, min_tier="T0_UNTRUSTED", allow_superseded=True, verify_hashes=True)
+        t = res["trust_tier"]
+        tiers[t] = tiers.get(t, 0) + 1
+        verified += 1
+    miss = resolve_asset("unknown_coffee_mug_xyz")
+    if miss["trust_tier"] != "T0_UNTRUSTED":
+        raise AssetRegistryError("Unknown asset did not fall back to T0_UNTRUSTED!")
+    for bad_lic in ("CC-BY-NC-4.0", "BSD-3-Clause"):
+        try:
+            check_license_permissive(bad_lic)
+            raise AssertionError(f"Should have rejected {bad_lic}")
+        except AssetRegistryError:
+            pass
+    return {"ok": True, "assets_verified": verified, "tiers": tiers, "index_path": str(INDEX_PATH)}
+
+
+def _build_cli() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        description="zk0-asset-index-v1 — Self-describing asset registry, verifier, and embedding reindexer."
+    )
+    p.add_argument("--info", action="store_true", help="Print embedding_index_spec, collaboration_protocol, and index summary.")
+    p.add_argument("--verify", action="store_true", help="Verify SHA-256 integrity, SPDX allowlist, and T0 fallback for all assets.")
+    p.add_argument("--render-views", type=int, default=0, help="Render N canonical STL views per visual-mesh asset (e.g. 16).")
+    p.add_argument("--reindex-local", action="store_true", help="Re-embed hybrid local_only + public STL galleries.")
+    p.add_argument("--reindex-public", action="store_true", help="Re-embed public canonical STL galleries only.")
+    p.add_argument("--model-id", default="facebook/dinov2-small", help="Permissive encoder model_id (default: facebook/dinov2-small).")
+    p.add_argument("--bootstrap", action="store_true", help="Re-bootstrap Wegiel Royal 30 v2.1 asset bundles.")
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = _build_cli().parse_args(argv)
+    ran_any = False
+
+    if args.bootstrap:
+        bootstrap_wegiel_royal_30_v2()
+        ran_any = True
+
+    if args.render_views and args.render_views > 0:
+        reg_now = load_registry()
+        rendered_summary = {}
+        for aid, entry in sorted(reg_now["assets"].items()):
+            if entry.get("category") == "chess_piece":
+                recs = render_canonical_stl_views(aid, n_views=args.render_views)
+                rendered_summary[aid] = len(recs)
+        _clear_gallery_cache()
+        print(json.dumps({"rendered_canonical_views": rendered_summary}, indent=2))
+        ran_any = True
+
+    if args.reindex_local:
+        print(json.dumps(reindex_embeddings(model_id=args.model_id, public_only=False), indent=2))
+        ran_any = True
+
+    if args.reindex_public:
+        print(json.dumps(reindex_embeddings(model_id=args.model_id, public_only=True), indent=2))
+        ran_any = True
+
+    if args.info:
+        reg_now = load_registry()
+        cats: dict[str, int] = {}
+        tiers: dict[str, int] = {}
+        for _aid, entry in reg_now["assets"].items():
+            c = entry.get("category", "unknown")
+            t = entry.get("trust_tier", "unknown")
+            cats[c] = cats.get(c, 0) + 1
+            tiers[t] = tiers.get(t, 0) + 1
+        print(json.dumps({
+            "schema": reg_now.get("schema"),
+            "updated_at": reg_now.get("updated_at"),
+            "org_public_repo": reg_now.get("org_public_repo"),
+            "asset_count": len(reg_now["assets"]),
+            "categories": cats,
+            "trust_tiers": tiers,
+            "embedding_index_spec": reg_now.get("embedding_index_spec"),
+            "collaboration_protocol": reg_now.get("collaboration_protocol"),
+        }, indent=2))
+        ran_any = True
+
+    if args.verify or not ran_any:
+        res = verify_all_assets()
+        print(
+            f"REGISTRY_VERIFY_PASS: {res['assets_verified']}/{res['assets_verified']} assets SHA-256 verified, "
+            f"tiers={res['tiers']}, unknown->T0_UNTRUSTED, NC & BSD rejected!"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
