@@ -1,0 +1,5 @@
+{
+  "schema": "zk0-rulings-registry/v1",
+  "note": "Immutable signed waivers/rulings registry. Kills free-text single_phase_waiver_ref bypasses (P189-R06).",
+  "approved_waivers": {}
+}

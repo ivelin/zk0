@@ -1,0 +1,39 @@
+name: factory-gates
+
+on:
+  push:
+    paths:
+      - "factory/**"
+      - ".github/workflows/factory-gates.yml"
+  pull_request:
+    paths:
+      - "factory/**"
+      - ".github/workflows/factory-gates.yml"
+  schedule:
+    - cron: "0 6 * * 1" # Weekly Monday 06:00Z standing audit loop
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  factory-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install minimal dependencies
+        run: pip install --no-cache-dir numpy pillow pytest pytest-cov
+      - name: Run AST single-loader gate on factory gates & loader
+        run: |
+          python3 factory/gates/check_single_loader_ast_v2.py \
+            factory/loaders/canonical_v56_loader.py \
+            factory/gates/eval_parity_helpers.py \
+            factory/gates/fence4_learn_and_execute_gate.py
+      - name: Run self-contained factory-v2.2 CI regression suite
+        run: pytest -o addopts="" -v factory/tests/test_factory_ci.py --cov=factory --cov-report=term-missing
+      - name: Verify zero absolute user paths or IPv4 in factory/
+        run: |
+          ! grep -rnIE --exclude-dir=__pycache__ '(/home/|~/|([0-9]{1,3}\.){3}[0-9]{1,3})' factory/
