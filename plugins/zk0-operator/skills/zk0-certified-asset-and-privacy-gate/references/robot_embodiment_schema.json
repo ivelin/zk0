@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zk0.bot/schemas/robot-embodiment-bundle-1.0.json",
+  "title": "zk0-asset-index-v1 Robot Embodiment Bundle",
+  "description": "Schema for category='robot_embodiment' packages (e.g., so101_follower@2.0.0, tx101_rc2@1.0.0) in zk0-asset-index-v1.",
+  "type": "object",
+  "required": [
+    "schema",
+    "asset_id",
+    "version",
+    "title",
+    "category",
+    "trust_tier",
+    "license_spdx",
+    "embodiment_scope",
+    "intrinsic",
+    "extrinsic_required_runtime",
+    "files"
+  ],
+  "properties": {
+    "schema": { "const": "zk0-asset-package-1.0" },
+    "asset_id": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "title": { "type": "string" },
+    "category": { "const": "robot_embodiment" },
+    "trust_tier": {
+      "type": "string",
+      "enum": ["T0_UNTRUSTED", "T1_ESTIMATE", "T2_BENCH_VERIFIED", "T3_CERTIFIED"]
+    },
+    "license_spdx": {
+      "type": "string",
+      "enum": ["MIT", "Apache-2.0", "CC-BY-4.0"]
+    },
+    "embodiment_scope": { "type": "string" },
+    "intrinsic": {
+      "type": "object",
+      "required": ["dof", "joints", "gripper"],
+      "properties": {
+        "dof": { "type": "integer", "minimum": 1 },
+        "joints": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1
+        },
+        "actuators": { "type": "object" },
+        "gripper": {
+          "type": "object",
+          "required": ["type"],
+          "properties": {
+            "type": { "type": "string" },
+            "fixed_jaw_frame": { "type": "string" },
+            "tcp_site": { "type": "string" },
+            "collision_pad_geoms": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "proprioception": { "type": "array", "items": { "type": "string" } },
+        "tactile_sensors": { "type": "object" },
+        "upstream_origin": { "type": "string" }
+      }
+    },
+    "extrinsic_required_runtime": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "role", "sha256", "bytes"],
+        "properties": {
+          "path": { "type": "string" },
+          "role": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}
