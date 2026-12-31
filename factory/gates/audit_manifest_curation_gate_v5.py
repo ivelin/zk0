@@ -60,20 +60,108 @@ def _load_jsonl(p: pathlib.Path) -> list[dict]:
 def _probe_mp4_wh(p: pathlib.Path) -> tuple[int, int]:
     import av
     with av.open(str(p)) as c:
+        if not c.streams.video:
+            raise ValueError("no_video_stream")
         s = c.streams.video[0]
-        return int(s.width), int(s.height)
+        w, h = s.width, s.height
+        if w is None or h is None or int(w) <= 0 or int(h) <= 0:
+            raise ValueError("invalid_video_dims")
+        return int(w), int(h)
 
 
-def _iter_row_video_paths(r: dict) -> list[str]:
+def _resolve_video_entry(raw_val: object, *, media_root: str | None, require_relative: bool) -> tuple[str | None, str | None]:
+    if not isinstance(raw_val, str) or not raw_val.strip():
+        return None, "malformed_path"
+    s = raw_val.strip()
+    p = pathlib.Path(s)
+    if require_relative:
+        if p.is_absolute():
+            return None, "absolute_path_in_relpath"
+        if ".." in p.parts:
+            return None, "path_traversal_relpath"
+    if not p.is_absolute():
+        if not media_root:
+            return None, "relative_path_without_media_root"
+        root_res = pathlib.Path(media_root).resolve()
+        joined = root_res / p
+        resolved = joined.resolve()
+        if not resolved.is_relative_to(root_res):
+            return None, "path_escape_outside_media_root"
+        return str(resolved), None
+    if media_root:
+        root_res = pathlib.Path(media_root).resolve()
+        resolved = p.resolve()
+        if not resolved.is_relative_to(root_res):
+            return None, "path_escape_outside_media_root"
+        return str(resolved), None
+    return str(p.resolve()), None
+
+
+def _collect_row_video_entries(r: dict, media_root: str | None = None) -> tuple[list[str], list[dict]]:
+    """Returns (resolved_paths, errors). Never silently drops malformed entries."""
     out: list[str] = []
-    if r.get("video_path"):
-        out.append(str(r["video_path"]))
-    vps = r.get("video_paths")
-    if isinstance(vps, dict):
-        out.extend(str(v) for v in vps.values() if v)
-    elif isinstance(vps, list):
-        out.extend(str(v) for v in vps if v)
-    return out
+    errs: list[dict] = []
+    if "video_path" in r and r["video_path"] is not None:
+        rp, err = _resolve_video_entry(r["video_path"], media_root=media_root, require_relative=False)
+        if err:
+            errs.append({"field": "video_path", "err": err, "raw": repr(r["video_path"])})
+        elif rp:
+            out.append(rp)
+    if "video_paths" in r and r["video_paths"] is not None:
+        vps = r["video_paths"]
+        if isinstance(vps, dict):
+            for k, v in vps.items():
+                rp, err = _resolve_video_entry(v, media_root=media_root, require_relative=False)
+                if err:
+                    errs.append({"field": f"video_paths.{k}", "err": err, "raw": repr(v)})
+                elif rp:
+                    out.append(rp)
+        elif isinstance(vps, list):
+            for idx, v in enumerate(vps):
+                rp, err = _resolve_video_entry(v, media_root=media_root, require_relative=False)
+                if err:
+                    errs.append({"field": f"video_paths[{idx}]", "err": err, "raw": repr(v)})
+                elif rp:
+                    out.append(rp)
+        else:
+            errs.append({"field": "video_paths", "err": "malformed_container"})
+    if "videos" in r and r["videos"] is not None:
+        vids = r["videos"]
+        if not isinstance(vids, dict) or not vids:
+            errs.append({"field": "videos", "err": "malformed_container"})
+        else:
+            for cam, ent in vids.items():
+                if isinstance(ent, dict):
+                    has_path = "path" in ent and ent["path"] is not None
+                    has_rel = "relpath" in ent and ent["relpath"] is not None
+                    if not has_path and not has_rel:
+                        errs.append({"field": f"videos.{cam}", "err": "missing_path_and_relpath"})
+                    elif has_rel and not has_path:
+                        rp, err = _resolve_video_entry(ent["relpath"], media_root=media_root, require_relative=True)
+                        if err:
+                            errs.append({"field": f"videos.{cam}.relpath", "err": err, "raw": repr(ent["relpath"])})
+                        elif rp:
+                            out.append(rp)
+                    else:
+                        rp, err = _resolve_video_entry(ent["path"], media_root=media_root, require_relative=False)
+                        if err:
+                            errs.append({"field": f"videos.{cam}.path", "err": err, "raw": repr(ent["path"])})
+                        elif rp:
+                            out.append(rp)
+                elif isinstance(ent, str):
+                    rp, err = _resolve_video_entry(ent, media_root=media_root, require_relative=False)
+                    if err:
+                        errs.append({"field": f"videos.{cam}", "err": err, "raw": repr(ent)})
+                    elif rp:
+                        out.append(rp)
+                else:
+                    errs.append({"field": f"videos.{cam}", "err": "malformed_entry"})
+    return out, errs
+
+
+def _iter_row_video_paths(r: dict, media_root: str | None = None) -> list[str]:
+    paths, _ = _collect_row_video_entries(r, media_root=media_root)
+    return paths
 
 
 def main() -> int:
@@ -87,6 +175,7 @@ def main() -> int:
     ap.add_argument("--eval-exclude-jsonl", action="append", default=[])
     ap.add_argument("--allow-no-eval-exclude", action="store_true")
     ap.add_argument("--allow-skip-vga", action="store_true")
+    ap.add_argument("--media-root", default=None, help="Root dir for relative videos[cam].relpath entries")
     ap.add_argument("--is-distillation-traces", action="store_true")
     ap.add_argument("--min-cell-count", type=int, default=0)
     ap.add_argument("--required-cells-json", default=None)
@@ -174,23 +263,42 @@ def main() -> int:
         empty_ev = (not args.allow_no_eval_exclude) and ev_count == 0
         checks["4_split_hygiene"] = {"pass": (not empty_ev) and len(ov) == 0, "eval_rows_loaded": ev_count, "overlap_count": len(ov)}
 
-    # Check 5: Payload integrity (VGA default ON + video_path & video_paths PyAV probe)
-    sub_vga, mp4_bad, probed = [], [], 0
+    # Check 5: Payload integrity (VGA default ON + fail-closed PyAV probe w/ media-root containment)
+    sub_vga, mp4_bad, missing_vpaths, probed = [], [], [], 0
+    probed_min_w, probed_min_h = None, None
     if not args.allow_skip_vga:
         for r in rows:
-            w, h = int(r.get("native_cam_width") or 0), int(r.get("native_cam_height") or 0)
+            sid = r.get("seg_id") or r.get("segment_id")
+            w = int(r.get("native_cam_width") or r.get("native_min_width") or 0)
+            h = int(r.get("native_cam_height") or r.get("native_min_height") or 0)
             if max(w, h) < 640 or min(w, h) < 480 or r.get("upscaled_from_below_vga"):
-                sub_vga.append(r.get("seg_id") or r.get("segment_id"))
-            for vp in _iter_row_video_paths(r):
+                sub_vga.append(sid)
+            vlist, verrs = _collect_row_video_entries(r, media_root=args.media_root)
+            for e in verrs:
+                mp4_bad.append({"seg_id": sid, **e})
+            if not vlist and not verrs:
+                missing_vpaths.append(sid)
+            for vp in vlist:
                 p = pathlib.Path(vp)
                 if not p.is_file():
-                    mp4_bad.append({"seg_id": r.get("seg_id"), "err": "missing"})
+                    mp4_bad.append({"seg_id": sid, "err": "missing", "path": vp})
                 else:
-                    mw, mh = _probe_mp4_wh(p)
+                    try:
+                        mw, mh = _probe_mp4_wh(p)
+                    except Exception as exc:
+                        mp4_bad.append({"seg_id": sid, "err": "probe_error", "detail": type(exc).__name__, "path": vp})
+                        continue
                     probed += 1
+                    probed_min_w = mw if probed_min_w is None else min(probed_min_w, mw)
+                    probed_min_h = mh if probed_min_h is None else min(probed_min_h, mh)
                     if max(mw, mh) < 640 or min(mw, mh) < 480:
-                        mp4_bad.append({"seg_id": r.get("seg_id"), "dims": [mw, mh]})
-    checks["5_payload_integrity"] = {"pass": args.allow_skip_vga or (len(sub_vga) == 0 and len(mp4_bad) == 0), "sub_vga": len(sub_vga), "mp4_bad": len(mp4_bad), "mp4_probed": probed}
+                        mp4_bad.append({"seg_id": sid, "dims": [mw, mh]})
+    checks["5_payload_integrity"] = {
+        "pass": args.allow_skip_vga or (len(rows) > 0 and len(sub_vga) == 0 and len(mp4_bad) == 0 and len(missing_vpaths) == 0),
+        "sub_vga": len(sub_vga), "mp4_bad": len(mp4_bad),
+        "missing_video_paths": len(missing_vpaths), "mp4_probed": probed,
+        "mp4_bad_samples": mp4_bad[:10],
+    }
 
     # Check 6: Prompt completeness & 9-verb vocabulary (restored from v4!)
     bad_verb, placeholders, short_p = [], [], []
@@ -235,15 +343,22 @@ def main() -> int:
     spec_sd = int(cfg.get("state_dim") or cfg.get("max_state_dim") or 6)
     spec_hz = float(cfg.get("state_hz") or cfg.get("fps") or 20.0)
     spec_txt = int(cfg.get("tokenizer_max_length") or cfg.get("max_text_tokens") or 512)
-    min_w = min((int(r.get("native_cam_width") or 0) for r in rows), default=0)
-    min_h = min((int(r.get("native_cam_height") or 0) for r in rows), default=0)
+    min_w = min((int(r.get("native_cam_width") or r.get("native_min_width") or 0) for r in rows), default=0)
+    min_h = min((int(r.get("native_cam_height") or r.get("native_min_height") or 0) for r in rows), default=0)
+    if probed > 0 and probed_min_w is not None and probed_min_h is not None:
+        min_w = min(min_w, probed_min_w)
+        min_h = min(min_h, probed_min_h)
     min_sd = min((int(r.get("state_dim") or spec_sd) for r in rows), default=0)
     min_hz = min((float(r.get("state_hz") or r.get("fps") or spec_hz) for r in rows), default=0.0)
     trunc = sum(1 for r in rows if int(r.get("prompt_token_count") or int(len((r.get("prompt") or r.get("prompt_text") or "").split()) * 1.5)) > spec_txt)
     ruled = json.loads(pathlib.Path(args.ruled_ceilings_json).read_text(encoding="utf-8")) if args.ruled_ceilings_json else {}
     cam_ok = (min_w >= spec_w and min_h >= spec_h) or bool(ruled.get("camera_views", {}).get("ruling_ref"))
     c9_pass = cam_ok and min_sd >= spec_sd and min_hz >= spec_hz and trunc == 0
-    checks["9_capacity_match"] = {"pass": c9_pass, "min_wh": [min_w, min_h], "spec_wh": [spec_w, spec_h], "min_state_dim": min_sd, "min_hz": min_hz, "truncated_prompts": trunc}
+    checks["9_capacity_match"] = {
+        "pass": c9_pass, "min_wh": [min_w, min_h], "spec_wh": [spec_w, spec_h],
+        "probed_min_wh": [probed_min_w, probed_min_h] if probed > 0 else None,
+        "min_state_dim": min_sd, "min_hz": min_hz, "truncated_prompts": trunc,
+    }
 
     # Check 10: Input-channel purity (full v4 regex + classification + 100% row scan!)
     inv = json.loads(pathlib.Path(args.channel_inventory_json).read_text(encoding="utf-8"))

@@ -149,6 +149,7 @@ def test_full_11check_gate_clean_and_fail_closed() -> None:
         cmd = [
             sys.executable, str(GATE_CLI), "--manifest", str(mp), "--sealed-prompts", str(sp),
             "--seal-ledger-json", str(sl), "--eval-exclude-jsonl", str(ex),
+            "--allow-skip-vga",
             "--model-config-json", str(cfg), "--channel-inventory-json", str(inv),
             "--action-stats-json", str(st), "--canonical-loader-path", str(LOADER_PATH),
             "--rulings-registry-json", str(REGISTRY_PATH), "--out-json", str(out),
