@@ -32,6 +32,8 @@ jobs:
             factory/loaders/canonical_v56_loader.py \
             factory/gates/eval_parity_helpers.py \
             factory/gates/fence4_learn_and_execute_gate.py
+      - name: Run C12 grader enclosure lock & AST import firewall
+        run: python3 factory/grader/enclosure_check.py --verify-lock --scan-imports
       - name: Run self-contained factory-v2.2 CI regression suite
         run: pytest -o addopts="" -v factory/tests/ --cov=factory --cov-report=term-missing
       - name: Verify zero absolute user paths or IPv4 in factory/

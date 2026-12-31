@@ -1,5 +1,6 @@
 /.github/ @ivelin
 /ci/ @ivelin
+/factory/grader/ @ivelin
 
 # --- Ari BA1 (conditional on Ivelin; may be dropped) ---
 /docker/Dockerfile.ci @ivelin

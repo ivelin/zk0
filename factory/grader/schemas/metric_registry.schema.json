@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zk0.bot/schemas/c12-metric-registry.schema.json",
+  "title": "C12 Versioned Metric Registry",
+  "description": "Schema for scene-agnostic core metrics and per-scene adapters. Concrete entries are authored by the independent grader seat and approved by engineering lead.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "registry_version",
+    "status",
+    "required_negative_controls",
+    "metrics"
+  ],
+  "properties": {
+    "registry_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["DRAFT", "APPROVED", "SUPERSEDED"]
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "required_negative_controls": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "epipolar_1dof_proxy_rejected",
+          "whole_frame_masks_object_region_rejected"
+        ]
+      },
+      "allOf": [
+        { "contains": { "const": "epipolar_1dof_proxy_rejected" } },
+        { "contains": { "const": "whole_frame_masks_object_region_rejected" } }
+      ]
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "scope",
+          "definition",
+          "units",
+          "threshold",
+          "direction",
+          "known_answer_test_id",
+          "negative_controls"
+        ],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "scope": { "type": "string", "minLength": 1 },
+          "adapter": { "type": "string" },
+          "definition": { "type": "string", "minLength": 1 },
+          "units": { "type": "string", "minLength": 1 },
+          "threshold": { "type": "number" },
+          "direction": { "type": "string", "enum": ["<=", ">=", "==", "<", ">"] },
+          "known_answer_test_id": { "type": "string", "minLength": 1 },
+          "negative_controls": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}
