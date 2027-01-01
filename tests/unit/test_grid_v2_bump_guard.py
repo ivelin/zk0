@@ -27,6 +27,7 @@ def _load_bump_guard_with_stubs(monkeypatch, tmp_path):
     cv2_stub.SOLVEPNP_ITERATIVE = 0
     cv2_stub.imread = lambda p: np.zeros((16, 16, 3), dtype=np.uint8)
     cv2_stub.cvtColor = lambda im, code: im[:, :, 0]
+    cv2_stub.undistort = lambda im, K, dist: im
     cv2_stub.solvePnPGeneric = lambda op, ip, K, dist, flags=0: (1, [np.zeros((3, 1))], [np.array([[0.0], [0.0], [0.5]])], None)
     cv2_stub.solvePnP = lambda op, ip, K, dist, rv, tv, useExtrinsicGuess=True, flags=0: (True, rv, tv)
 
@@ -47,6 +48,7 @@ def _load_bump_guard_with_stubs(monkeypatch, tmp_path):
     kornia_stub.feature = kf_stub
 
     torch_stub = types.ModuleType("torch")
+    torch_stub.Tensor = type("Tensor", (), {})
     torch_stub.cuda = types.SimpleNamespace(is_available=lambda: False, empty_cache=lambda: None)
     torch_stub.device = lambda s: s
 
@@ -264,3 +266,53 @@ def test_run_all_grid_v2_shell_syntax_parity_and_so3_chirality():
     assert abs(s - 2.0) < 1e-6 and abs(np.linalg.det(R) - 1.0) < 1e-6
     with pytest.raises(RuntimeError, match="Chirality/hemisphere check failed"):
         align_fn(pts_w, pts_w, np.array([0.05, 0.05, -0.40]))
+
+
+def test_bump_guard_undistorts_ultrawide_before_loftr_and_uses_zero_dist_ippe(monkeypatch, tmp_path):
+    """Verify ultra-wide radial distortion is removed BEFORE LoFTR/saddles & IPPE runs in dist=0 space."""
+    bg, cv2_stub = _load_bump_guard_with_stubs(monkeypatch, tmp_path)
+    calib_p = _write_dummy_calib(tmp_path)
+    calib = json.loads(calib_p.read_text(encoding="utf-8"))
+    # Inject strong ultra-wide radial distortion on low_opp
+    calib["cameras"]["low_opp"]["dist"] = [-0.36, 0.14, 0.0, 0.0, 0.0]
+    calib_p.write_text(json.dumps(calib), encoding="utf-8")
+
+    # 1. Verify _measure_camera_drift_and_saddles calls cv2.undistort on both ref & live frames
+    undist_calls = []
+    cv2_stub.undistort = lambda im, K, dist: (undist_calls.append(np.asarray(dist).tolist()), im)[1]
+    cv2_stub.perspectiveTransform = lambda pts, H: np.tile(np.array([[[100.0, 100.0]]]), (len(pts), 1, 1))
+    bg.C1.run_loftr_homography = lambda matcher, r, l, dev, **kw: (
+        np.eye(3), 100, np.zeros((100, 2)), np.zeros((100, 2))
+    )
+    bg.C1.refine_saddle_sym180 = lambda im, u, v, **kw: (u, v, 0.8, 30.0)
+    bg.C1.board_saddle_3d = lambda r, f: np.array([(r - 3.0) * 0.0301, (3.0 - f) * 0.0301, 0.0])
+    proj_dists = []
+    bg.C1.project_points = lambda op, T, K, dist: (
+        proj_dists.append(np.asarray(dist).tolist()), np.full((len(op), 2), 100.0)
+    )[1]
+
+    img = np.zeros((16, 16, 3), dtype=np.uint8)
+    chk = bg._measure_camera_drift_and_saddles("low_opp", img, img, calib["cameras"]["low_opp"], None, "cpu")
+    assert chk["ok"] is True
+    assert len(undist_calls) == 2 and undist_calls[0][0] == pytest.approx(-0.36)
+    assert proj_dists and all(abs(v) == 0.0 for v in proj_dists[-1])
+
+    # 2. Verify online IPPE refit passes dist=zeros(5) (undistorted space) even when calib has non-zero dist
+    ippe_dists = []
+    cv2_stub.solvePnPGeneric = lambda op, ip, K, dist, flags=0: (
+        ippe_dists.append(np.asarray(dist).tolist()),
+        (1, [np.zeros((3, 1))], [np.array([[0.0], [0.0], [0.5]])], None),
+    )[1]
+    monkeypatch.setattr(
+        bg,
+        "_measure_camera_drift_and_saddles",
+        lambda *a, **kw: {
+            "ok": True, "n_loftr_inliers": 500, "loftr_disp_med_px": 15.0,
+            "n_live_saddles": 12, "keys": [(i, 0) for i in range(12)],
+            "op": np.zeros((12, 3)), "ip": np.full((12, 2), 100.0),
+            "before_rms_px": 15.0, "before_med_px": 15.0,
+        },
+    )
+    rep = bg.check_and_absorb_bumps({"top": img, "side": img, "low_opp": img}, calib_path=calib_p)
+    assert rep["allow_real_motion"] is True
+    assert ippe_dists and all(all(abs(v) == 0.0 for v in d) for d in ippe_dists)

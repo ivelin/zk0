@@ -84,15 +84,24 @@ def _measure_camera_drift_and_saddles(
     ref_gray = cv2.cvtColor(ref_bgr, cv2.COLOR_BGR2GRAY)
     live_gray = cv2.cvtColor(live_bgr, cv2.COLOR_BGR2GRAY)
 
-    # Local LoFTR static-scene + board match from ref -> live
+    # Undistort both frames with calibrated (K, dist) FIRST so radial distortion on ultra-wide lenses
+    # (e.g. low_opp) is removed before LoFTR homography & planar saddle refinement. In undistorted space:
+    #   - H_b2ref = K @ [r1, r2, t] is mathematically exact (dist = 0),
+    #   - any rigid camera knock is an exact 2D homography H_r2l,
+    #   - recovered 3D extrinsics T_board_to_cam are identical to distorted space.
+    ref_und = cv2.undistort(ref_gray, K, dist)
+    live_und = cv2.undistort(live_gray, K, dist)
+    dist_zero = np.zeros(5, dtype=np.float64)
+
+    # Local LoFTR static-scene + board match from ref_und -> live_und
     H_r2l, n_inl, k0, k1 = C1.run_loftr_homography(
-        matcher, ref_gray, live_gray, device, max_side=832, conf_thresh=0.40
+        matcher, ref_und, live_und, device, max_side=832, conf_thresh=0.40
     )
     if H_r2l is None or n_inl < 12:
         # Try CLAHE fallback
         clahe = cv2.createCLAHE(clipLimit=2.5, tileGridSize=(8, 8))
         H_r2l, n_inl, k0, k1 = C1.run_loftr_homography(
-            matcher, clahe.apply(ref_gray), clahe.apply(live_gray), device, max_side=832, conf_thresh=0.32
+            matcher, clahe.apply(ref_und), clahe.apply(live_und), device, max_side=832, conf_thresh=0.32
         )
     if H_r2l is None or n_inl < 10:
         return {"ok": False, "reason": f"LoFTR ref->live match failed (inliers={n_inl})", "n_loftr_inliers": int(n_inl)}
@@ -100,7 +109,7 @@ def _measure_camera_drift_and_saddles(
     loftr_disp_med_px = float(np.median(np.linalg.norm(k1 - k0, axis=1)))
     H_b2live_est = H_r2l @ H_b2ref
 
-    # Refine visible unoccluded saddles in LIVE frame around H_b2live_est
+    # Refine visible unoccluded saddles in LIVE undistorted frame around H_b2live_est
     world_xy = np.array([[(r - 3.0) * SQ_M, (3.0 - f) * SQ_M] for f in range(7) for r in range(7)], dtype=np.float64)
     proj_est = cv2.perspectiveTransform(world_xy.reshape(-1, 1, 2), H_b2live_est).reshape(-1, 2)
     saddles_live = {}
@@ -112,7 +121,7 @@ def _measure_camera_drift_and_saddles(
             k += 1
             if not (24 <= u0 < IMG_W - 24 and 24 <= v0 < IMG_H - 24):
                 continue
-            ur, vr, sym, cont = C1.refine_saddle_sym180(live_gray, u0, v0, H_b2v=H_b2live_est, world_xy_pt=(wx, wy))
+            ur, vr, sym, cont = C1.refine_saddle_sym180(live_und, u0, v0, H_b2v=H_b2live_est, world_xy_pt=(wx, wy))
             sym_min = 0.42 if cam_name in ("top", "side") else 0.30
             cont_min = 14.0 if cam_name in ("top", "side") else 12.0
             if sym >= sym_min and cont >= cont_min:
@@ -126,12 +135,10 @@ def _measure_camera_drift_and_saddles(
             "loftr_disp_med_px": round(loftr_disp_med_px, 2),
         }
 
-    # Pre-filter piece-occluded saddle outliers cleanly via tight planar homography RANSAC (<= 3.5 px)
+    # Pre-filter piece-occluded saddle outliers cleanly via LoFTR-propagated gate + homography RANSAC
     all_keys = sorted(saddles_live.keys())
     w_all = np.array([[(r - 3.0) * SQ_M, (3.0 - f) * SQ_M] for (r, f) in all_keys], dtype=np.float64)
     p_all = np.array([[saddles_live[k][0], saddles_live[k][1]] for k in all_keys], dtype=np.float64)
-    # Also compute exact H_r2l-propagated reference saddles (since 3000+ LoFTR static-scene inliers
-    # define the rigid camera bump to < 0.3 px!) and cross-gate sym180 saddles within 3.8 px to drop piece-occluded corners!
     pr_loftr = cv2.perspectiveTransform(w_all.reshape(-1, 1, 2), H_b2live_est).reshape(-1, 2)
     keep_l = np.linalg.norm(pr_loftr - p_all, axis=1) <= 3.8
     if int(keep_l.sum()) >= 6:
@@ -140,10 +147,10 @@ def _measure_camera_drift_and_saddles(
         _, inl_h = cv2.findHomography(w_all, p_all, cv2.RANSAC, 3.5)
         keys = [all_keys[i] for i, ok in enumerate(inl_h.ravel() > 0) if ok] if (inl_h is not None and int(inl_h.sum()) >= 5) else all_keys
 
-    # Measure BEFORE-refit reprojection error against stored T_ref!
+    # Measure BEFORE-refit reprojection error against stored T_ref in undistorted coordinates
     op = np.array([C1.board_saddle_3d(r, f) for (r, f) in keys], dtype=np.float64)
     ip = np.array([[saddles_live[k][0], saddles_live[k][1]] for k in keys], dtype=np.float64)
-    pr_ref = C1.project_points(op, T_ref, K, dist)
+    pr_ref = C1.project_points(op, T_ref, K, dist_zero)
     errs_before = np.linalg.norm(pr_ref - ip, axis=1)
     before_rms = float(np.sqrt(np.mean(errs_before ** 2)))
     before_med = float(np.median(errs_before))
@@ -244,9 +251,9 @@ def check_and_absorb_bumps(
 
         if stale:
             report["any_bump_detected"] = True
-            # Refit extrinsics (R, t) online locally on 75% TRAIN saddles, verify on 25% HELD-OUT!
+            # Refit extrinsics (R, t) online locally on 75% TRAIN saddles (undistorted space -> dist=0!), verify on 25% HELD-OUT!
             K = np.array(cdict["K"], dtype=np.float64)
-            dist = np.array(cdict["dist"], dtype=np.float64)
+            dist = np.zeros(5, dtype=np.float64)
             T_old = np.array(cdict["T_board_to_cam"], dtype=np.float64)
             n = len(chk["keys"])
             ho_idx = [i for i in range(n) if i % 4 == 3]
