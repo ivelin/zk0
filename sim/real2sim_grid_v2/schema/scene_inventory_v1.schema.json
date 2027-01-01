@@ -1,0 +1,669 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://zk0.bot/schemas/scene_inventory_v1.schema.json",
+  "title": "zk0 Familiar-Scene Object Inventory v1.2 (DT-2026-12-31-009 + DT-2026-12-31-011 Panel Locked)",
+  "description": "Machine-checkable, provenance-tracked object, physics, cached knowledge-prior, and dynamic task-fidelity inventory for any familiar robotic workcell/scene (zero raw real frames in training, hard onboarding-vs-sealed-eval SHA-256 split, decoupled geometry/physics/task-fidelity axes, strict offline Tier 2/3 lookup boundary).",
+  "type": "object",
+  "required": [
+    "schema",
+    "scene_id",
+    "inventory_revision",
+    "updated_utc",
+    "parity_label",
+    "workspace_bounds_m",
+    "frame_split_lock",
+    "adapter_binding",
+    "retrain_policy",
+    "objects"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": "zk0-scene-inventory-v1" },
+    "scene_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$",
+      "description": "Stable identifier for the familiar scene (e.g. 'so101-chess-wegiel30-desk')."
+    },
+    "inventory_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Monotonically increasing revision bumped whenever any confirmed object, mesh, prior, or physics field changes."
+    },
+    "updated_utc": { "type": "string", "format": "date-time" },
+    "parity_label": { "type": "string" },
+    "description": { "type": "string" },
+    "camera_rig_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "calib_path": { "type": "string" },
+        "calib_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "camera_ids": { "type": "array", "items": { "type": "string" } },
+        "non_grazing_elevation_deg_min": { "type": "number", "minimum": 0, "maximum": 90 }
+      }
+    },
+    "workspace_bounds_m": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["x_min", "x_max", "y_min", "y_max", "z_min", "z_max"],
+      "properties": {
+        "x_min": { "type": "number" }, "x_max": { "type": "number" },
+        "y_min": { "type": "number" }, "y_max": { "type": "number" },
+        "z_min": { "type": "number" }, "z_max": { "type": "number" }
+      }
+    },
+    "reach_envelope_guard": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Deterministic kinematic guard governing Tier C (F_C_BACKGROUND) eligibility (all-link swept hull over verified hardware stops + payload/base/calib/flex/floor margins).",
+      "required": [
+        "robot_mjcf_sha256",
+        "joint_limits_source",
+        "joint_margin_deg",
+        "max_payload_radius_m",
+        "base_anchored",
+        "base_slip_margin_m",
+        "calib_pos_margin_m",
+        "flex_overshoot_margin_m",
+        "tier_c_floor_margin_m",
+        "tier_c_hysteresis_m",
+        "envelope_spec_kind"
+      ],
+      "properties": {
+        "robot_mjcf_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "joint_limits_source": { "const": "verified_hw_stops" },
+        "joint_margin_deg": { "type": "number", "minimum": 2.0 },
+        "max_payload_radius_m": { "type": "number", "minimum": 0.0 },
+        "base_anchored": { "type": "boolean" },
+        "base_slip_margin_m": { "type": "number", "minimum": 0.005 },
+        "calib_pos_margin_m": { "type": "number", "minimum": 0.010 },
+        "flex_overshoot_margin_m": { "type": "number", "minimum": 0.010 },
+        "tier_c_floor_margin_m": { "type": "number", "minimum": 0.050 },
+        "tier_c_hysteresis_m": { "type": "number", "minimum": 0.030 },
+        "workspace_roll_basin_bounds_m": { "$ref": "#/properties/workspace_bounds_m" },
+        "envelope_spec_kind": { "type": "string", "enum": ["all_link_swept_capsule_grid", "exact_kinematic_voxel_bound"] }
+      }
+    },
+    "frame_split_lock": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Hard anti-leakage boundary enforced by validator: onboarding_frame_sha256s and prior_derivation_frame_sha256s MUST be strictly disjoint from sealed_eval_frame_sha256s.",
+      "required": ["onboarding_frame_sha256s", "sealed_eval_frame_sha256s", "eval_frames_read_blocked_in_train"],
+      "properties": {
+        "onboarding_frame_sha256s": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "prior_derivation_frame_sha256s": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "sealed_eval_frame_sha256s": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        },
+        "eval_frames_read_blocked_in_train": { "const": true }
+      }
+    },
+    "knowledge_cache_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "3T Doctrine offline-vs-online boundary for 3-tier knowledge lookup cascade (Tier 0 local JSON + Tier 1 read-only Org/RoboKB mirror online; Tier 2/3 strictly offline).",
+      "required": ["allow_live_network_in_ooda", "tier1_mirror_id", "default_ttl_seconds", "max_tier3_cost_usd_per_batch"],
+      "properties": {
+        "allow_live_network_in_ooda": { "const": false },
+        "tier1_mirror_id": { "type": "string" },
+        "tier1_mirror_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "default_ttl_seconds": { "type": "integer", "minimum": 3600 },
+        "max_tier3_lookups_per_batch": { "type": "integer", "minimum": 1, "maximum": 25 },
+        "max_tier3_cost_usd_per_batch": { "type": "number", "minimum": 0, "maximum": 5.0 }
+      }
+    },
+    "prior_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Existence-firewalled Bayesian prior policy (Addendum 2, DT-2026-12-31-011). Priors narrow attention and break identity ties only; NEVER enter the existence gate.",
+      "required": [
+        "priors_mode",
+        "max_hop_depth",
+        "min_anchor_conf_calibrated",
+        "min_non_grazing_views",
+        "min_view_llr_nats",
+        "min_sum_llr_nats",
+        "min_local_delta_iou",
+        "max_log_odds_boost_nats",
+        "ood_escape_enabled",
+        "apply_train_prior_debias"
+      ],
+      "properties": {
+        "priors_mode": { "type": "string", "enum": ["OFF", "ON_BOUNDED"] },
+        "max_hop_depth": { "const": 1 },
+        "min_anchor_conf_calibrated": { "type": "number", "minimum": 0.90, "maximum": 1.0 },
+        "min_non_grazing_views": { "type": "integer", "minimum": 2 },
+        "min_view_llr_nats": { "type": "number", "minimum": 1.0 },
+        "min_sum_llr_nats": { "type": "number", "minimum": 3.5 },
+        "min_local_delta_iou": { "type": "number", "minimum": 0.03, "maximum": 0.5 },
+        "max_log_odds_boost_nats": { "type": "number", "minimum": 0.0, "maximum": 1.5 },
+        "ood_escape_enabled": { "const": true },
+        "apply_train_prior_debias": { "const": true }
+      }
+    },
+    "co_occurrence_priors": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/coOccurrencePrior" }
+    },
+    "adapter_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "adapter_id",
+        "base_backbone",
+        "backbone_family",
+        "s8_ref_family",
+        "backbone_license_spdx",
+        "adapter_kind",
+        "trained_on_inventory_revision",
+        "n_real_frames_in_train",
+        "merge_mode",
+        "status"
+      ],
+      "properties": {
+        "adapter_id": { "type": "string" },
+        "base_backbone": { "type": "string" },
+        "backbone_family": {
+          "type": "string",
+          "description": "Detector/segmenter family (e.g. 'libreyolo26+dinov2'). Validator enforces backbone_family != s8_ref_family."
+        },
+        "s8_ref_family": {
+          "type": "string",
+          "description": "Independent S8 reference mask family (e.g. 'grounding_dino+sam2.1'). Must never overlap backbone_family."
+        },
+        "backbone_license_spdx": {
+          "type": "string",
+          "enum": ["Apache-2.0", "MIT", "BSD-3-Clause", "BSD-2-Clause", "CC-BY-4.0"]
+        },
+        "companion_adapters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["backbone", "backbone_family", "license_spdx", "adapter_kind", "merge_mode"],
+            "properties": {
+              "backbone": { "type": "string" },
+              "backbone_family": { "type": "string" },
+              "license_spdx": {
+                "type": "string",
+                "enum": ["Apache-2.0", "MIT", "BSD-3-Clause", "BSD-2-Clause", "CC-BY-4.0"]
+              },
+              "adapter_kind": { "type": "string", "enum": ["lora_merged", "full_ft_scene_specialist", "none_yet"] },
+              "lora_rank": { "type": ["integer", "null"], "minimum": 1 },
+              "lora_alpha": { "type": ["number", "null"] },
+              "merge_mode": { "type": "string", "enum": ["merged_w_plus_ba", "full_weights", "none"] },
+              "checkpoint_path": { "type": ["string", "null"] },
+              "checkpoint_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        },
+        "adapter_kind": {
+          "type": "string",
+          "enum": ["lora_merged", "full_ft_scene_specialist", "paired_specialist_plus_lora_merged", "none_yet"]
+        },
+        "lora_rank": { "type": ["integer", "null"], "minimum": 1 },
+        "lora_alpha": { "type": ["number", "null"] },
+        "checkpoint_path": { "type": ["string", "null"] },
+        "checkpoint_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "trained_on_inventory_revision": { "type": "integer", "minimum": 0 },
+        "synth_dataset_manifest": { "type": ["string", "null"] },
+        "n_real_frames_in_train": {
+          "const": 0,
+          "description": "HARD INVARIANT: raw real camera frames NEVER enter adapter training (sealed eval only)."
+        },
+        "merge_mode": { "type": "string", "enum": ["merged_w_plus_ba", "full_weights", "none"] },
+        "scene_switch_ms": { "type": ["number", "null"], "minimum": 0, "maximum": 500 },
+        "warm_inference_overhead_ms": { "type": ["number", "null"], "minimum": 0 },
+        "peak_vram_mb": { "type": ["number", "null"], "minimum": 0, "maximum": 2500 },
+        "status": { "type": "string", "enum": ["untrained", "stale_retrain_queued", "trained_self_check", "blind_verified_pass", "frozen_plateau"] }
+      }
+    },
+    "retrain_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "min_geom_tier_for_train",
+        "min_rc_iou_for_train",
+        "scale_agreement_max_pct",
+        "scale_agreement_floor_mm",
+        "bulk_density_min_g_cm3",
+        "bulk_density_max_g_cm3",
+        "rebuild_from_frozen_base",
+        "replay_full_inventory_on_update",
+        "include_unlabeled_distractors",
+        "unknown_rigid_hull_inflation_mm",
+        "plateau_cycles_max",
+        "residual_stop_delta_iou",
+        "residual_stop_max_unmodeled_area_frac"
+      ],
+      "properties": {
+        "min_overall_conf_for_train": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "min_geom_tier_for_train": { "type": "string", "enum": ["G2_VERIFIED"] },
+        "min_certification_tier_for_train": { "type": "string", "enum": ["T2_VERIFIED", "T3_CERTIFIED"] },
+        "min_rc_iou_for_train": { "type": "number", "minimum": 0.65, "maximum": 1.0 },
+        "scale_agreement_max_pct": { "type": "number", "maximum": 5.0 },
+        "scale_agreement_floor_mm": { "type": "number", "maximum": 3.0 },
+        "bulk_density_min_g_cm3": { "type": "number", "minimum": 0.05 },
+        "bulk_density_max_g_cm3": { "type": "number", "maximum": 22.0 },
+        "rebuild_from_frozen_base": { "const": true },
+        "replay_full_inventory_on_update": { "const": true },
+        "replay_new_vs_old_ratio": { "type": "number", "minimum": 0.2, "maximum": 0.7 },
+        "include_unlabeled_distractors": { "const": true },
+        "unknown_rigid_hull_inflation_mm": { "type": "number", "minimum": 5.0 },
+        "tier_b_allowed_in_positive_train": { "const": false },
+        "tier_c_excluded_from_contact_and_train": { "const": true },
+        "tier_b_default_margin_mm": { "type": "number", "minimum": 8.0 },
+        "residual_stop_scope": { "type": "string", "enum": ["tier_a_only", "all_workspace"] },
+        "plateau_cycles_max": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "residual_stop_delta_iou": { "type": "number", "minimum": 0.005, "maximum": 0.05 },
+        "residual_stop_max_unmodeled_area_frac": { "type": "number", "minimum": 0.005, "maximum": 0.05 }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/sceneObject" }
+    }
+  },
+  "$defs": {
+    "provenanceEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "ref", "retrieved_utc"],
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "detection",
+            "community_asset",
+            "web_search",
+            "vendor_spec",
+            "oss_kb",
+            "cad_parametric",
+            "physical_measurement",
+            "real2sim_contact_replay",
+            "co_occurrence_prior"
+          ]
+        },
+        "source_tier": { "type": ["integer", "null"], "enum": [0, 1, 2, 3, null] },
+        "ref": { "type": "string", "description": "Symbolic URI, Asset Index ID@version, datasheet ID, or DT trace. NEVER raw eval frame paths." },
+        "ref_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "fields_supported": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "license_spdx": { "type": ["string", "null"] },
+        "ttl_seconds": { "type": ["integer", "null"], "minimum": 0 },
+        "cost_usd": { "type": ["number", "null"], "minimum": 0 },
+        "lookup_latency_ms": { "type": ["number", "null"], "minimum": 0 },
+        "retrieved_utc": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      }
+    },
+    "coOccurrencePrior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edge_id",
+        "anchor_object_id",
+        "expected_object_id",
+        "p_given_anchor",
+        "p_basis",
+        "scope",
+        "spatial_relation",
+        "cardinality_hint",
+        "evidence_required",
+        "provenance"
+      ],
+      "properties": {
+        "edge_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]{2,96}$" },
+        "anchor_object_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_@.-]{1,80}$" },
+        "expected_object_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_@.-]{1,80}$" },
+        "set_group_id": { "type": ["string", "null"] },
+        "p_given_anchor": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "p_basis": {
+          "type": "string",
+          "enum": ["catalog_retail_spec", "oss_kb_frequency", "scene_empirical_beta", "user_declared_prior"]
+        },
+        "beta_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["present", "absent_clean"],
+          "properties": {
+            "present": { "type": "integer", "minimum": 0 },
+            "absent_clean": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "scope": { "type": "string", "enum": ["catalog_portable", "scene_local_only"] },
+        "spatial_relation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "frame"],
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": ["on_top_of", "adjacent_to", "attached_to", "inside", "within_workspace_radius", "near_zone"]
+            },
+            "frame": { "type": "string", "enum": ["anchor_local", "world_table"] },
+            "radius_m": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+            "offset_xyz_m": {
+              "type": ["array", "null"], "items": { "type": "number" }, "minItems": 3, "maxItems": 3
+            },
+            "z_band_m": {
+              "type": ["array", "null"], "items": { "type": "number" }, "minItems": 2, "maxItems": 2
+            }
+          }
+        },
+        "cardinality_hint": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min_legal", "partial_set_allowed", "hard_upper_bound"],
+          "properties": {
+            "min_legal": { "type": "integer", "minimum": 0 },
+            "mode_full_set": { "type": ["integer", "null"], "minimum": 0 },
+            "max_legal": { "type": ["integer", "null"], "minimum": 1 },
+            "partial_set_allowed": { "const": true },
+            "hard_upper_bound": { "type": "boolean" }
+          }
+        },
+        "evidence_required": { "const": true },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/provenanceEntry" }
+        }
+      }
+    },
+    "taskFidelityPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Orthogonal task-relevance fidelity tiering (F_A/F_B/F_C). Inventory stores default_tier & tier_floor; runtime computes fidelity_tier_active = max(task, reach, dynamic_risk) in scene_state.json.",
+      "required": [
+        "default_tier",
+        "tier_floor",
+        "tier_role_tag",
+        "no_contact_authorized",
+        "topple_risk",
+        "optical_hazard",
+        "collision_proxy"
+      ],
+      "properties": {
+        "default_tier": { "type": "string", "enum": ["F_A_INTERACTION", "F_B_COLLISION_ONLY", "F_C_BACKGROUND"] },
+        "tier_floor": { "type": "string", "enum": ["F_A_INTERACTION", "F_B_COLLISION_ONLY", "F_C_BACKGROUND"] },
+        "tier_role_tag": {
+          "type": "string",
+          "enum": [
+            "manipulated_target",
+            "support_surface",
+            "collision_only_static",
+            "collision_only_movable",
+            "perception_anchor",
+            "background_unreachable"
+          ]
+        },
+        "no_contact_authorized": { "type": "boolean" },
+        "topple_risk": { "type": "boolean" },
+        "optical_hazard": { "type": "string", "enum": ["none", "transparent", "specular", "thin_wire", "dark_low_contrast"] },
+        "inside_reach_envelope": { "type": "boolean" },
+        "collision_proxy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["proxy_kind", "margin_mm_anisotropic", "max_volume_inflation_ratio"],
+          "properties": {
+            "proxy_kind": {
+              "type": "string",
+              "enum": ["multi_view_visual_hull", "extruded_depth_prism", "swept_cylinder", "swept_aabb", "coarse_voxel_occupancy", "none"]
+            },
+            "occlusion_mesh_path": { "type": ["string", "null"] },
+            "margin_mm_anisotropic": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["xy_near", "ray_occluded", "z_up", "z_down"],
+              "properties": {
+                "xy_near": { "type": "number", "minimum": 0.0 },
+                "ray_occluded": { "type": "number", "minimum": 0.0 },
+                "z_up": { "type": "number", "minimum": 0.0 },
+                "z_down": { "const": 0 }
+              }
+            },
+            "max_volume_inflation_ratio": { "type": "number", "minimum": 1.0, "maximum": 3.0 },
+            "s8_containment_min": { "type": "number", "minimum": 0.995, "maximum": 1.0 },
+            "s8_max_contiguous_protrusion_px": { "const": 3 },
+            "containment_verified_utc": { "type": ["string", "null"], "format": "date-time" }
+          }
+        },
+        "promotion_rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "corridor_block_promotes_to_A": { "type": "boolean" },
+            "contact_residual_mm_trigger": { "type": "number", "minimum": 1.0, "maximum": 10.0 },
+            "demotion_hysteresis_mm": { "type": "number", "minimum": 20.0 }
+          }
+        }
+      }
+    },
+    "knowledgeLookupCache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cache_key", "source_tier", "cache_hit", "spdx", "payload_sha256", "ttl_seconds", "cost_usd", "lookup_latency_ms"],
+      "properties": {
+        "cache_key": { "type": "string" },
+        "source_tier": { "type": "integer", "enum": [0, 1, 2, 3] },
+        "cache_hit": { "type": "boolean" },
+        "spdx": {
+          "type": "string",
+          "enum": ["Apache-2.0", "MIT", "BSD-3-Clause", "BSD-2-Clause", "CC-BY-4.0", "CC0-1.0", "UNLICENSED_PROXY_ONLY"]
+        },
+        "payload_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+        "ttl_seconds": { "type": "integer", "minimum": 0 },
+        "expires_utc": { "type": ["string", "null"], "format": "date-time" },
+        "cost_usd": { "type": "number", "minimum": 0 },
+        "lookup_latency_ms": { "type": "number", "minimum": 0 }
+      }
+    },
+    "sceneObject": {
+      "type": "object",
+      "required": [
+        "object_id",
+        "semantic_class",
+        "role",
+        "status",
+        "instance_bounds",
+        "asset",
+        "geometry",
+        "physics",
+        "confidence",
+        "provenance",
+        "last_verified_utc"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "object_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_@.-]{1,80}$" },
+        "display_name": { "type": "string" },
+        "semantic_class": { "type": "string" },
+        "colorways": { "type": "array", "items": { "type": "string" } },
+        "role": {
+          "type": "string",
+          "enum": [
+            "articulated_robot",
+            "static_fixture",
+            "manipulable_rigid",
+            "manipulable_articulated",
+            "container",
+            "unknown_rigid",
+            "distractor_unlabeled"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["unmodeled_residual", "provisional", "conflict_quarantined", "confirmed", "deprecated"]
+        },
+        "task_fidelity_policy": { "$ref": "#/$defs/taskFidelityPolicy" },
+        "knowledge_lookup_cache": { "$ref": "#/$defs/knowledgeLookupCache" },
+        "instance_bounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "integer", "minimum": 0 },
+            "max": { "type": ["integer", "null"], "minimum": 1 },
+            "observed_last": { "type": ["integer", "null"], "minimum": 0 }
+          }
+        },
+        "asset": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["asset_index_id", "license_spdx", "mesh_source", "stl_headers_scrubbed"],
+          "properties": {
+            "asset_index_id": { "type": ["string", "null"], "description": "RoboKB / Asset Index canonical ID@semver." },
+            "mesh_source": { "type": "string", "enum": ["asset_index_stl", "mjcf_primitive", "urdf_mjcf_fork", "unknown_rigid_hull", "none"] },
+            "visual_mesh_path": { "type": ["string", "null"] },
+            "visual_mesh_sha256": { "type": ["string", "null"], "pattern": "^[0-9a-f]{64}$" },
+            "collision_mesh_paths": { "type": "array", "items": { "type": "string" } },
+            "stl_headers_scrubbed": { "type": "boolean" },
+            "license_spdx": {
+              "type": "string",
+              "enum": ["Apache-2.0", "MIT", "BSD-3-Clause", "BSD-2-Clause", "CC-BY-4.0", "CC0-1.0", "UNLICENSED_PROXY_ONLY"]
+            }
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bbox_m", "scale_xyz", "origin_convention", "scale_check_2source_passed"],
+          "properties": {
+            "bbox_m": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0 },
+              "minItems": 3, "maxItems": 3,
+              "description": "[dx, dy, dz] bounding box in meters."
+            },
+            "scale_xyz": {
+              "type": "array",
+              "items": { "type": "number", "exclusiveMinimum": 0 },
+              "minItems": 3, "maxItems": 3
+            },
+            "origin_convention": {
+              "type": "string",
+              "enum": ["base_center_z0", "geometric_centroid", "center_of_mass", "urdf_root_frame", "hull_base_z0"]
+            },
+            "com_local_m": {
+              "type": ["array", "null"],
+              "items": { "type": "number" },
+              "minItems": 3, "maxItems": 3
+            },
+            "mesh_com_xy_by_pose_m": {
+              "type": ["object", "null"],
+              "description": "Precomputed rotated visual center-of-mass [cx, cy] in meters per stable pose class (prevents 12-32 mm base-origin offset on fallen objects)."
+            },
+            "stable_poses_ref": { "type": ["string", "null"] },
+            "scale_uncertainty_pct": { "type": "number", "minimum": 0 },
+            "scale_check_2source_passed": { "type": "boolean" },
+            "rc_iou_unoccluded": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "hull_inflation_mm": { "type": "number", "minimum": 0 }
+          }
+        },
+        "physics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mass_kg",
+            "mass_interval_kg",
+            "friction_slide_spin_roll",
+            "mu_interval",
+            "restitution",
+            "material_class",
+            "bulk_density_g_cm3",
+            "physics_verified_by_replay"
+          ],
+          "properties": {
+            "mass_kg": { "type": ["number", "null"], "minimum": 0 },
+            "mass_interval_kg": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0 },
+              "minItems": 2, "maxItems": 2,
+              "description": "[mass_min_kg, mass_max_kg] uncertainty interval."
+            },
+            "inertia_diag_kgm2": {
+              "type": ["array", "null"],
+              "items": { "type": "number", "minimum": 0 },
+              "minItems": 3, "maxItems": 3
+            },
+            "friction_slide_spin_roll": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0 },
+              "minItems": 3, "maxItems": 3
+            },
+            "mu_interval": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0 },
+              "minItems": 2, "maxItems": 2,
+              "description": "[mu_min, mu_max] sliding friction interval."
+            },
+            "restitution": { "type": "number", "minimum": 0, "maximum": 1 },
+            "solref": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+            "solimp": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 5 },
+            "material_class": { "type": "string" },
+            "bulk_density_g_cm3": {
+              "type": ["number", "null"],
+              "minimum": 0.05,
+              "maximum": 22.0,
+              "description": "Sanity-checked against [0.05, 22.0] g/cm^3 AND cross-checked vs mass_kg / bbox_volume."
+            },
+            "physics_verified_by_replay": { "type": "boolean" }
+          }
+        },
+        "confidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "identity",
+            "geometry",
+            "physics",
+            "overall",
+            "geom_tier",
+            "physics_tier",
+            "certification_tier",
+            "eligible_for_adapter_train"
+          ],
+          "properties": {
+            "identity": { "type": "number", "minimum": 0, "maximum": 1 },
+            "geometry": { "type": "number", "minimum": 0, "maximum": 1 },
+            "physics": { "type": "number", "minimum": 0, "maximum": 1 },
+            "overall": { "type": "number", "minimum": 0, "maximum": 1 },
+            "geom_tier": {
+              "type": "string",
+              "enum": ["G0_RESIDUAL", "G1_PROVISIONAL", "G2_VERIFIED"],
+              "description": "Decoupled geometry verification tier. G2_VERIFIED required for positive adapter training."
+            },
+            "physics_tier": {
+              "type": "string",
+              "enum": ["P0_UNKNOWN", "P1_PRIOR", "P2_OBSERVED", "P3_PROBED"],
+              "description": "Decoupled physics verification tier. P3_PROBED required for autonomous contact manipulation, NOT visual adapter training."
+            },
+            "certification_tier": {
+              "type": "string",
+              "enum": ["T0_UNTRUSTED", "T1_PROVISIONAL", "T2_VERIFIED", "T3_CERTIFIED"]
+            },
+            "eligible_for_adapter_train": { "type": "boolean" }
+          }
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/provenanceEntry" }
+        },
+        "last_verified_utc": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
