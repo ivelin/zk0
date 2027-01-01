@@ -16,6 +16,12 @@ Reusable Python tooling for the `zk0` nested 3-tier (`Planner` / `Navigator` / `
 - `render_3t_ooda_infographic.py` — Mobile-portrait top-down nested 3T OODA infographic generator.
 - `sync_public_bench_status.py` — Privacy- & bystander-gated 2×/day publisher to `hf:datasets/zk0bot/3t-ooda-assets` (stages to `--out-dir`; `--dry-run` writes nothing).
 
+- `first_responder_recovery.py` — Task-agnostic 5-stage freeze-first crash recovery (`FREEZE_IN_PLACE` -> triage -> consensus -> bounded micro-recovery -> human escalation), `ReflexCapabilities` / `ContactFrame` (`SO-101` + `tx101_sim_screening_profile()`), and scene-derived `compute_safe_hover_z()`.
+- `spatial_3d_worker.py` — Persistent Apache-2.0 `AF_UNIX` 3D spatial worker (`SAM 2.1` + `Depth-Anything-V2-Small-hf` / `DA3` / `map-anything-apache`), fail-closed `Spatial3DClient` (500 ms timeout, 600 ms staleness, 0.5 deg motion guard), 10 mm `VETO_ONLY` demotion, and `normalize_low_light_linear()`.
+- `visual_clearance_gate.py` — Two-scale 1:1 cropping (`K_crop`, 560 px windows), 4 physics self-consistency laws, hybrid 2D-fast-path + doubt-threshold -> 0 deg/s stationary hold + 3D spatial escalation, and fail-closed veto-only VLM parser.
+- `view_aware_planner.py` — Zero-new-sensor occlusion handling (`RETRACT_AND_REOBSERVE` look-then-act, `visibility_cost` approach ranking, single-camera-sufficient best-view fusion).
+- `charuco_dual_cam_calib.py` — Zero-contact dual-camera ChArUco pinhole `(K, dist, R, t)` calibration and stereo triangulation verifier (`< 1.5 px` RMS, `<= 10 mm` 3D error).
+
 ## Quick CLI
 ```bash
 ZK0_ASSETS_DIR=/path/to/3t-ooda-assets/assets python ooda/asset_registry.py --info
